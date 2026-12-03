@@ -815,22 +815,22 @@
    "hue": 8,
    "tag": "لعبة مصارعة عربي: انزل الحلبة وواجه خصومك.",
    "note": "ملحوظة: الشخصيات مرسومة بشكل تخيلي (stylized) ومش لاعيبة حقيقيين.",
-   "ver": "1.1.1",
+   "ver": "1.2.0",
    "apk": {
-    "id": "1EF8dcxonsS9dzpe0Zep5To_pR3HUjYje",
-    "file": "RingLegends-1.1.1.apk",
+    "id": "1-CtdzFx1f6NMs5rC-h5Hz3M4duNwuR2q",
+    "file": "RingLegends-1.2.0.apk",
     "mb": 0.2,
     "at": "2026-12-04"
    },
    "pc": {
-    "id": "1B5_NhsRgWC6FDQFTy-85gQAo8Tn8YnJC",
-    "file": "RingLegends-PC-1.1.1.zip",
+    "id": "1QBfvtsiwlGvDfZbJjyZj-uDCh65o0b4U",
+    "file": "RingLegends-PC-1.2.0.zip",
     "mb": 0.4,
     "at": "2026-12-04"
    },
-   "pcver": "1.1.1",
+   "pcver": "1.2.0",
    "web": "play/ringlegends.html",
-   "webver": "1.1.1",
+   "webver": "1.2.0",
    "land": true
   },
   {
