@@ -65,8 +65,17 @@ canvas#cv{position:fixed;inset:0;width:100%;height:100%;display:block}
 .set label{min-width:110px;text-align:right}
 input[type=range]{width:180px;touch-action:auto}
 .stat{font-size:14px;opacity:.8}
-#sc{position:fixed;inset:0;z-index:5}
+#sc{position:fixed;inset:0;z-index:5;pointer-events:none}#sc .ov,.ov{pointer-events:auto}
+
+#rot{position:fixed;inset:0;z-index:99;background:#0b0f17f2;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;font-size:20px;font-weight:800;padding:20px}
+#rot .ph{font-size:64px;display:inline-block;width:70px;height:110px;border:5px solid #fff;border-radius:14px;animation:rt 2s infinite}
+@keyframes rt{0%,30%{transform:rotate(0)}70%,100%{transform:rotate(-90deg)}}
+#rot button{font:inherit;padding:12px 26px;border-radius:14px;border:0;background:#e53935;color:#fff;pointer-events:auto}
+@media (orientation:portrait){#rot{display:flex}}
+#joyhint{position:absolute;left:14%;bottom:14%;width:110px;height:110px;margin:0 0 0 -55px;border-radius:50%;border:2px dashed #fff5;background:#fff1;pointer-events:none;display:flex;align-items:center;justify-content:center;font-size:12px;color:#fffb}
+@media (max-height:440px){#mini{width:100px;height:100px}#top{font-size:13px}#zoneinfo{top:38px;font-size:12px}#navbox{top:62px;font-size:14px;padding:4px 12px}.slot{width:48px;height:40px;font-size:10px}#bars{bottom:52px;width:190px}#bfire{width:80px;height:80px;right:24px;bottom:24px}#bjump{right:120px}}
 </style></head><body>
+<div id="rot"><div class="ph"></div><div>لف الموبايل بالعرض عشان تلعب</div><button id="rotb">ملء الشاشة وتدوير تلقائي</button></div>
 <canvas id="cv"></canvas>
 <div id="hud" class="hide">
  <canvas id="mini" width="264" height="264"></canvas>
@@ -80,7 +89,7 @@ input[type=range]{width:180px;touch-action:auto}
  <div id="slots"></div>
 </div>
 <div id="tc" class="hide">
- <div id="joyz"></div><div id="lookz"></div>
+ <div id="joyhint">حرّك هنا</div><div id="joyz"></div><div id="lookz"></div>
  <div id="joyb"><div id="joyk"></div></div>
  <div class="tb" id="bfire">نار</div>
  <div class="tb" id="bjump">قفز</div>
@@ -686,7 +695,7 @@ function outsideZone(b){return Math.hypot(b.pos.x-Z.cx,b.pos.z-Z.cz)>Z.r*.85}
 // ---------- player ----------
 const I={mx:0,mz:0,fire:false,firePress:false,aim:false,sprint:false,jump:false,reload:false,heal:false,swap:0,slot:-1,hint:false,dx:0,dy:0};
 let aimK=0,bob=0;
-function playerLook(dx,dy){const s=.0026*S.sens*(IS_TOUCH()?1.6:1)*(aimK>.5?(WP[P.cur].zoom?.3:.6):1);P.yaw-=dx*s;P.pitch=clamp(P.pitch-dy*s*(IS_TOUCH()?.85:1),-1.3,1.3)}
+function playerLook(dx,dy){const s=.0026*S.sens*(IS_TOUCH()?1.6:1)*(aimK>.5?(WP[P.cur].zoom?.3:.6):1);P.yaw-=dx*s;P.lastLook=G.t;const lo=G.state==='air'?-1.35:-1.1,hi=G.state==='air'?-.35:.55;P.pitch=clamp(P.pitch-dy*s*(IS_TOUCH()?.85:1),lo,hi)}
 function selectSlot(i){
  const t=WORDER[i];if(!t||!P.w[t])return;if(P.cur===t)return;P.cur=t;setGun(P,t);P.rl=0;P.cd=.2;
 }
@@ -799,6 +808,7 @@ function updateCamera(dt){
  if(G.state==='menu'){const t=G.t*.08;camera.position.set(Math.cos(t)*260,95,Math.sin(t)*260);camera.lookAt(0,5,0);camera.fov=60;camera.updateProjectionMatrix();return}
  if(G.state==='plane'){
   const back=PL.dir.clone().multiplyScalar(-50);camera.position.set(PL.pos.x+back.x,PL.pos.y+16,PL.pos.z+back.z);camera.lookAt(PL.pos);camera.fov=70;camera.updateProjectionMatrix();return}
+ if(G.state==='air'){p.pitch=clamp(p.pitch,-1.35,-.35)}else if(p.alive&&G.t-(p.lastLook||0)>1.2&&p.pitch>.3)p.pitch=lerp(p.pitch,.15,Math.min(1,dt*2));else if(p.pitch>.55)p.pitch=.55;
  let yaw=p.yaw,pitch=p.pitch;
  if(!p.alive){yaw+=Math.sin(G.t*.3)*.002;}
  const head=new T.Vector3(p.pos.x,p.pos.y+1.6,p.pos.z);
@@ -955,9 +965,9 @@ document.addEventListener('pointerlockchange',()=>{if(!document.pointerLockEleme
 // touch
 {
  const joyz=$('#joyz'),lookz=$('#lookz'),jb=$('#joyb'),jk=$('#joyk');let jid=null,jc={x:0,y:0},lid=null,ll={x:0,y:0};
- joyz.addEventListener('pointerdown',e=>{if(jid!==null)return;jid=e.pointerId;joyz.setPointerCapture(jid);jc={x:e.clientX,y:e.clientY};jb.style.display='block';jb.style.left=e.clientX+'px';jb.style.top=e.clientY+'px';jk.style.transform='translate(0,0)'});
+ joyz.addEventListener('pointerdown',e=>{if(jid!==null)return;jid=e.pointerId;joyz.setPointerCapture(jid);jc={x:e.clientX,y:e.clientY};jb.style.display='block';$('#joyhint').style.display='none';jb.style.left=e.clientX+'px';jb.style.top=e.clientY+'px';jk.style.transform='translate(0,0)'});
  joyz.addEventListener('pointermove',e=>{if(e.pointerId!==jid)return;let dx=e.clientX-jc.x,dy=e.clientY-jc.y;const l=Math.hypot(dx,dy),m=60;if(l>m){dx*=m/l;dy*=m/l}jk.style.transform=`translate(${dx}px,${dy}px)`;const L=Math.hypot(dx,dy),dz=.1*m;if(L<dz){I.mx=I.mz=0}else{const k=(L-dz)/(m-dz);I.mx=dx/L*k;I.mz=-dy/L*k}});
- const jend=e=>{if(e.pointerId!==jid)return;jid=null;I.mx=I.mz=0;jb.style.display='none'};joyz.addEventListener('pointerup',jend);joyz.addEventListener('pointercancel',jend);
+ const jend=e=>{if(e.pointerId!==jid)return;jid=null;I.mx=I.mz=0;jb.style.display='none';$('#joyhint').style.display='flex'};joyz.addEventListener('pointerup',jend);joyz.addEventListener('pointercancel',jend);
  lookz.addEventListener('pointerdown',e=>{if(lid!==null)return;lid=e.pointerId;lookz.setPointerCapture(lid);ll={x:e.clientX,y:e.clientY}});
  lookz.addEventListener('pointermove',e=>{if(e.pointerId!==lid)return;I.dx+=(e.clientX-ll.x)*1.2;I.dy+=(e.clientY-ll.y)*1.2;ll={x:e.clientX,y:e.clientY}});
  const lend=e=>{if(e.pointerId===lid)lid=null};lookz.addEventListener('pointerup',lend);lookz.addEventListener('pointercancel',lend);
@@ -994,4 +1004,6 @@ function loop(ts){
 }
 window.BR={cycleTarget,navUpdate,beacon,stepSim,terrain,water,G,S,ST,actors,PICKS,Z,PL,startGame,jumpFromPlane,I,get P(){return P},HOUSES,VILL,endGame,hgt,toMenu,camera,scene,renderer,applyDamage,fireWeapon,WP,castShot};
 menuScreen();requestAnimationFrame(loop);
+
+$('#rotb').onclick=async()=>{try{await document.documentElement.requestFullscreen()}catch(e){}try{await screen.orientation.lock('landscape')}catch(e){}};
 </script></body></html>
