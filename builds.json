@@ -32,15 +32,15 @@
    "tag": "مدينة ساحلية مفتوحة بعربيات كبيرة وحرية حركة وبحر.",
    "ver": "0.3.1",
    "apk": {
-    "id": "1jh-5LbOoLGIfsrF6hlFPf_PtSq7HCoCY",
-    "file": "HaramiCars-0.3.1.apk",
-    "mb": 0.3,
+    "id": "1E1_KrFmcYBaGHgWwuSxGzl_HRD30ej3J",
+    "file": "",
+    "mb": 0,
     "at": "2026-12-03"
    },
    "pc": {
-    "id": "1o6R7ZsISXZEBW56x48sAomE3lufaSlGv",
-    "file": "HaramiCars-PC-0.3.1.zip",
-    "mb": 0.3,
+    "id": "19v3uTKVPhYVqPdsP97I-NY20peTNtcm4",
+    "file": "",
+    "mb": 0,
     "at": "2026-12-03"
    },
    "pcver": "0.3.1",
@@ -733,6 +733,30 @@
     "at": "2026-12-03"
    },
    "pcver": "1.0.0"
+  },
+  {
+   "slug": "tarneeb",
+   "name": "طرنيب حرفوشة",
+   "cat": "cards",
+   "emoji": "🃏",
+   "hue": 350,
+   "tag": "كوتشينة بلدي، انت وحرفوشة ضد عنترة وشلمو.",
+   "ver": "1.0.0",
+   "apk": {
+    "id": "1PDaF-C7KWAxZ5YnSaUWLsWC1VrzJJDcE",
+    "file": "TarneebHarafosha-1.0.0.apk",
+    "mb": 0.1,
+    "at": "2026-12-03"
+   },
+   "pc": {
+    "id": "1uZbvlrDPNm_Ubai8AWmbI7xjY2XsmX6g",
+    "file": "TarneebHarafosha-PC-1.0.0.zip",
+    "mb": 0.1,
+    "at": "2026-12-03"
+   },
+   "pcver": "1.0.0",
+   "web": "play/tarneeb.html",
+   "webver": "1.0.0"
   }
  ]
 }
