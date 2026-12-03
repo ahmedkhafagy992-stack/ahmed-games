@@ -42,6 +42,7 @@ h1 small{display:block;font-size:.34em;font-weight:600;color:#f6c453;margin-top:
 #bG{right:max(18px,env(safe-area-inset-right));background:rgba(70,200,100,.3);border-color:rgba(120,255,150,.7);width:min(24vh,150px);height:min(24vh,150px);font-size:min(4.4vh,22px);font-weight:800}
 #bB{right:calc(max(18px,env(safe-area-inset-right)) + min(24vh,150px) + 20px);background:rgba(230,70,60,.3);border-color:rgba(255,130,120,.7);font-size:min(4vh,20px);font-weight:800}
 #bH{right:max(18px,env(safe-area-inset-right));bottom:calc(max(16px,env(safe-area-inset-bottom)) + min(24vh,150px) + 12px);width:min(11vh,64px);height:min(11vh,64px);font-size:min(3.2vh,15px);font-weight:800}
+#bF{display:none;right:max(18px,env(safe-area-inset-right));bottom:calc(max(16px,env(safe-area-inset-bottom)) + min(24vh,150px) + 12px);width:min(16vh,96px);height:min(16vh,96px);background:rgba(240,170,40,.3);border-color:rgba(255,200,90,.8);font-size:min(3.6vh,18px);font-weight:800}
 #bE{left:calc(max(18px,env(safe-area-inset-left)) + min(36vh,210px) + 16px);bottom:max(16px,env(safe-area-inset-bottom));width:min(15vh,90px);height:min(15vh,90px);background:rgba(80,140,230,.32);border-color:rgba(140,180,255,.7);font-size:min(4vh,20px);font-weight:800;display:none}
 #pauseBtn{position:absolute;left:50%;top:10px;transform:translateX(-50%);width:min(8vh,44px);height:min(8vh,44px);border-radius:12px;background:rgba(10,14,22,.55);border:1px solid rgba(255,255,255,.25);pointer-events:auto;font-size:min(4vh,20px);display:flex;align-items:center;justify-content:center;touch-action:none}
 .panel{background:rgba(10,14,22,.86);border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:22px 28px;min-width:min(70vw,460px);max-width:90vw;display:flex;flex-direction:column;gap:12px;text-align:center}
@@ -67,7 +68,7 @@ h1 small{display:block;font-size:.34em;font-weight:600;color:#f6c453;margin-top:
 <div id="ctl">
   <div id="stick"><div id="stickKnob"></div></div>
   <div id="wheel"><svg viewBox="-100 -100 200 200" id="wsvg"><circle r="86" fill="none" stroke="#15171a" stroke-width="20"/><circle r="86" fill="none" stroke="#3a3f46" stroke-width="14"/><circle r="86" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="3" transform="translate(0,-2)"/><path d="M-80,6 L-22,10 L-14,28 L14,28 L22,10 L80,6 L80,18 L28,24 L18,44 L8,86 L-8,86 L-18,44 L-28,24 L-80,18 Z" fill="#23272c" stroke="#555" stroke-width="2"/><circle r="22" fill="#1b1e22" stroke="#666" stroke-width="3"/><circle r="9" fill="#d33"/><rect x="-6" y="-92" width="12" height="20" rx="3" fill="#e8c14a"/></svg></div>
-  <div class="pad" id="bB">فرامل</div><div class="pad" id="bG">بنزين</div><div class="pad" id="bH">كلاكس</div><div class="pad" id="bE">اركب</div>
+  <div class="pad" id="bB">فرامل</div><div class="pad" id="bG">بنزين</div><div class="pad" id="bH">كلاكس</div><div class="pad" id="bF">اضرب</div><div class="pad" id="bE">اركب</div>
   <div id="pauseBtn">❚❚</div>
 </div>
 <div class="ov show" id="menu"><div class="box">
@@ -77,7 +78,7 @@ h1 small{display:block;font-size:.34em;font-weight:600;color:#f6c453;margin-top:
   <div class="row" id="colors"></div>
   <div class="row" id="qual"><div class="chip" data-q="low">جودة: خفيفة</div><div class="chip" data-q="med">متوسطة</div><div class="chip" data-q="high">عالية</div></div>
   <div class="row"><div class="chip" id="muteBtn">الصوت: شغال</div><div class="chip" id="helpBtn">إزاي ألعب</div></div>
-</div><div id="ver">v0.1.0</div></div>
+</div><div id="ver">v0.3.1</div></div>
 <div class="ov" id="pause"><div class="panel"><h2>الإيقاف المؤقت</h2><button class="btn main" id="resume">كمّل</button><button class="btn" id="menuP">القائمة الرئيسية</button></div></div>
 <div class="ov" id="help"><div class="panel"><h2>إزاي ألعب</h2><p>امشي في المدينة، اركب أي عربية واقفة أو واقفة قدامك، وقود بحرية في الشوارع أو انزل اعوم في البحر.<br>الموبايل: الطارة للتوجيه، «بنزين» للسرعة والجري، «فرامل» وللرجوع للخلف، «اركب/انزل» لما تكون جنب عربية، 📯 للكلاكس.<br>الكمبيوتر: الأسهم أو WASD، E أو Enter للركوب والنزول، H للكلاكس، Esc للإيقاف.<br>خد بالك من الحيطان والعربيات، العربية بتبوظ لو خبطت كتير.. ولو نزلت البحر بالعربية هتغرق!</p><button class="btn main" id="helpOk">تمام</button></div></div>
 <div class="ov show" id="load"><div style="font-size:30px;font-weight:800">جاري تحميل المدينة…</div></div>
@@ -13923,6 +13924,126 @@ h1 small{display:block;font-size:.34em;font-weight:600;color:#f6c453;margin-top:
       return new _BoxGeometry(data.width, data.height, data.depth, data.widthSegments, data.heightSegments, data.depthSegments);
     }
   };
+  var CapsuleGeometry = class _CapsuleGeometry extends BufferGeometry {
+    /**
+     * Constructs a new capsule geometry.
+     *
+     * @param {number} [radius=1] - Radius of the capsule.
+     * @param {number} [height=1] - Height of the middle section.
+     * @param {number} [capSegments=4] - Number of curve segments used to build each cap.
+     * @param {number} [radialSegments=8] - Number of segmented faces around the circumference of the capsule. Must be an integer >= 3.
+     * @param {number} [heightSegments=1] - Number of rows of faces along the height of the middle section. Must be an integer >= 1.
+     */
+    constructor(radius = 1, height = 1, capSegments = 4, radialSegments = 8, heightSegments = 1) {
+      super();
+      this.type = "CapsuleGeometry";
+      this.parameters = {
+        radius,
+        height,
+        capSegments,
+        radialSegments,
+        heightSegments
+      };
+      height = Math.max(0, height);
+      capSegments = Math.max(1, Math.floor(capSegments));
+      radialSegments = Math.max(3, Math.floor(radialSegments));
+      heightSegments = Math.max(1, Math.floor(heightSegments));
+      const indices = [];
+      const vertices = [];
+      const normals = [];
+      const uvs = [];
+      const halfHeight = height / 2;
+      const capArcLength = Math.PI / 2 * radius;
+      const cylinderPartLength = height;
+      const totalArcLength = 2 * capArcLength + cylinderPartLength;
+      const numVerticalSegments = capSegments * 2 + heightSegments;
+      const verticesPerRow = radialSegments + 1;
+      const normal = new Vector3();
+      const vertex2 = new Vector3();
+      for (let iy = 0; iy <= numVerticalSegments; iy++) {
+        let currentArcLength = 0;
+        let profileY = 0;
+        let profileRadius = 0;
+        let normalYComponent = 0;
+        if (iy <= capSegments) {
+          const segmentProgress = iy / capSegments;
+          const angle = segmentProgress * Math.PI / 2;
+          profileY = -halfHeight - radius * Math.cos(angle);
+          profileRadius = radius * Math.sin(angle);
+          normalYComponent = -radius * Math.cos(angle);
+          currentArcLength = segmentProgress * capArcLength;
+        } else if (iy <= capSegments + heightSegments) {
+          const segmentProgress = (iy - capSegments) / heightSegments;
+          profileY = -halfHeight + segmentProgress * height;
+          profileRadius = radius;
+          normalYComponent = 0;
+          currentArcLength = capArcLength + segmentProgress * cylinderPartLength;
+        } else {
+          const segmentProgress = (iy - capSegments - heightSegments) / capSegments;
+          const angle = segmentProgress * Math.PI / 2;
+          profileY = halfHeight + radius * Math.sin(angle);
+          profileRadius = radius * Math.cos(angle);
+          normalYComponent = radius * Math.sin(angle);
+          currentArcLength = capArcLength + cylinderPartLength + segmentProgress * capArcLength;
+        }
+        const v = Math.max(0, Math.min(1, currentArcLength / totalArcLength));
+        let uOffset = 0;
+        if (iy === 0) {
+          uOffset = 0.5 / radialSegments;
+        } else if (iy === numVerticalSegments) {
+          uOffset = -0.5 / radialSegments;
+        }
+        for (let ix = 0; ix <= radialSegments; ix++) {
+          const u = ix / radialSegments;
+          const theta = u * Math.PI * 2;
+          const sinTheta = Math.sin(theta);
+          const cosTheta = Math.cos(theta);
+          vertex2.x = -profileRadius * cosTheta;
+          vertex2.y = profileY;
+          vertex2.z = profileRadius * sinTheta;
+          vertices.push(vertex2.x, vertex2.y, vertex2.z);
+          normal.set(
+            -profileRadius * cosTheta,
+            normalYComponent,
+            profileRadius * sinTheta
+          );
+          normal.normalize();
+          normals.push(normal.x, normal.y, normal.z);
+          uvs.push(u + uOffset, v);
+        }
+        if (iy > 0) {
+          const prevIndexRow = (iy - 1) * verticesPerRow;
+          for (let ix = 0; ix < radialSegments; ix++) {
+            const i1 = prevIndexRow + ix;
+            const i2 = prevIndexRow + ix + 1;
+            const i3 = iy * verticesPerRow + ix;
+            const i4 = iy * verticesPerRow + ix + 1;
+            indices.push(i1, i2, i3);
+            indices.push(i2, i4, i3);
+          }
+        }
+      }
+      this.setIndex(indices);
+      this.setAttribute("position", new Float32BufferAttribute(vertices, 3));
+      this.setAttribute("normal", new Float32BufferAttribute(normals, 3));
+      this.setAttribute("uv", new Float32BufferAttribute(uvs, 2));
+    }
+    copy(source) {
+      super.copy(source);
+      this.parameters = Object.assign({}, source.parameters);
+      return this;
+    }
+    /**
+     * Factory method for creating an instance of this class from the given
+     * JSON object.
+     *
+     * @param {Object} data - A JSON object representing the serialized geometry.
+     * @return {CapsuleGeometry} A new instance.
+     */
+    static fromJSON(data) {
+      return new _CapsuleGeometry(data.radius, data.height, data.capSegments, data.radialSegments, data.heightSegments);
+    }
+  };
   var CylinderGeometry = class _CylinderGeometry extends BufferGeometry {
     /**
      * Constructs a new cylinder geometry.
@@ -14071,6 +14192,43 @@ h1 small{display:block;font-size:.34em;font-weight:600;color:#f6c453;margin-top:
      */
     static fromJSON(data) {
       return new _CylinderGeometry(data.radiusTop, data.radiusBottom, data.height, data.radialSegments, data.heightSegments, data.openEnded, data.thetaStart, data.thetaLength);
+    }
+  };
+  var ConeGeometry = class _ConeGeometry extends CylinderGeometry {
+    /**
+     * Constructs a new cone geometry.
+     *
+     * @param {number} [radius=1] - Radius of the cone base.
+     * @param {number} [height=1] - Height of the cone.
+     * @param {number} [radialSegments=32] - Number of segmented faces around the circumference of the cone.
+     * @param {number} [heightSegments=1] - Number of rows of faces along the height of the cone.
+     * @param {boolean} [openEnded=false] - Whether the base of the cone is open or capped.
+     * @param {number} [thetaStart=0] - Start angle for first segment, in radians.
+     * @param {number} [thetaLength=Math.PI*2] - The central angle, often called theta, of the circular sector, in radians.
+     * The default value results in a complete cone.
+     */
+    constructor(radius = 1, height = 1, radialSegments = 32, heightSegments = 1, openEnded = false, thetaStart = 0, thetaLength = Math.PI * 2) {
+      super(0, radius, height, radialSegments, heightSegments, openEnded, thetaStart, thetaLength);
+      this.type = "ConeGeometry";
+      this.parameters = {
+        radius,
+        height,
+        radialSegments,
+        heightSegments,
+        openEnded,
+        thetaStart,
+        thetaLength
+      };
+    }
+    /**
+     * Factory method for creating an instance of this class from the given
+     * JSON object.
+     *
+     * @param {Object} data - A JSON object representing the serialized geometry.
+     * @return {ConeGeometry} A new instance.
+     */
+    static fromJSON(data) {
+      return new _ConeGeometry(data.radius, data.height, data.radialSegments, data.heightSegments, data.openEnded, data.thetaStart, data.thetaLength);
     }
   };
   var Curve = class {
@@ -32736,77 +32894,143 @@ void main() {
   var BODY_COLORS = [13093324, 1776928, 15329766, 9051164, 2047864, 8224901, 12100218, 2972474, 14276044, 6044206];
 
   // src/people.js
-  function makePerson(shirt = 12597547, shorts = 15790316, skin = 13209183) {
+  var SKINS = [15845797, 14462594, 13209183, 11036991, 8210987];
+  var HAIRS = [1314828, 2366744, 3811868, 5916210, 7829367];
+  var PED_SKINS = SKINS;
+  var PED_HAIRS = HAIRS;
+  function makePerson(a = {}, shorts, skinArg) {
+    const o = typeof a === "number" ? { shirt: a, kit: true, shorts, skin: skinArg } : a;
+    const shirt = o.shirt ?? 12597547, skin = o.skin ?? 13209183, hair = o.hair ?? 2366744;
+    const kit = !!o.kit, robe = !!o.robe, longSleeve = !!o.longSleeve;
+    const pants = o.pants ?? 2041651, shortsC = o.shorts ?? 15790316, sockC = 15790316, shoeC = o.shoe ?? (kit ? 1381653 : 2301980);
     const g = new Group();
-    const mat = (c) => new MeshStandardMaterial({ color: c, roughness: 0.85 });
-    const mSkin = mat(skin), mShirt = mat(shirt), mShorts = mat(shorts), mSock = mat(15790316), mBoot = mat(1710618), mHair = mat(2366744);
-    const torso = new Mesh(new BoxGeometry(0.48, 0.6, 0.27), mShirt);
-    torso.position.y = 1.08;
-    torso.castShadow = true;
+    const mat = (c, r = 0.85) => new MeshStandardMaterial({ color: c, roughness: r });
+    const mSkin = mat(skin, 0.7), mShirt = mat(shirt), mPants = mat(kit ? shortsC : pants), mShin = mat(kit ? sockC : pants), mShoe = mat(shoeC, 0.6), mHair = mat(hair, 0.9);
+    const cap = (r, len, m, sx = 1, sz = 1) => {
+      const mesh = new Mesh(new CapsuleGeometry(r, len, 3, 8), m);
+      mesh.scale.set(sx, 1, sz);
+      mesh.castShadow = true;
+      return mesh;
+    };
+    const torso = cap(0.165, 0.3, mShirt, 1.25, 0.74);
+    torso.position.y = 1.2;
     g.add(torso);
+    const pelvis = cap(0.15, 0.08, kit ? mPants : mat(pants), 1.2, 0.8);
+    pelvis.position.y = 0.96;
+    g.add(pelvis);
+    const neck = new Mesh(new CylinderGeometry(0.045, 0.05, 0.1, 8), mSkin);
+    neck.position.y = 1.5;
+    g.add(neck);
+    if (robe) {
+      const rb = new Mesh(new CylinderGeometry(0.2, 0.3, 0.95, 14, 1, true), mat(o.robeColor ?? 15328470, 0.9));
+      rb.position.y = 0.88;
+      rb.material.side = DoubleSide;
+      g.add(rb);
+      const top = cap(0.16, 0.26, rb.material, 1.2, 0.76);
+      top.position.y = 1.22;
+      g.add(top);
+    }
     const headG = new Group();
-    headG.position.y = 1.55;
-    const head = new Mesh(new BoxGeometry(0.3, 0.34, 0.28), mSkin);
-    head.position.y = 0.18;
+    headG.position.y = 1.58;
+    const head = new Mesh(new SphereGeometry(0.115, 16, 12), mSkin);
+    head.scale.set(0.92, 1.14, 1);
+    head.position.y = 0.14;
     head.castShadow = true;
     headG.add(head);
-    const hair = new Mesh(new BoxGeometry(0.32, 0.11, 0.3), mHair);
-    hair.position.y = 0.37;
-    headG.add(hair);
-    const mWhite = mat(16118506), mEye = mat(1314828), mMouth = mat(9056034);
-    for (const ex of [-0.075, 0.075]) {
-      const white = new Mesh(new BoxGeometry(0.08, 0.08, 0.02), mWhite);
-      white.position.set(ex, 0.22, -0.145);
-      headG.add(white);
-      const pupil = new Mesh(new BoxGeometry(0.038, 0.045, 0.025), mEye);
-      pupil.position.set(ex, 0.215, -0.15);
-      headG.add(pupil);
+    const jaw = new Mesh(new SphereGeometry(0.08, 10, 8), mSkin);
+    jaw.scale.set(0.95, 0.8, 0.95);
+    jaw.position.set(0, 0.05, -0.012);
+    headG.add(jaw);
+    const hairM = new Mesh(new SphereGeometry(0.112, 14, 10, 0, Math.PI * 2, 0, Math.PI * 0.64), mHair);
+    hairM.scale.set(0.97, 1.12, 1.05);
+    hairM.position.set(0, 0.135, 0.014);
+    headG.add(hairM);
+    const mWhite = mat(16250351, 0.4), mPupil = mat(1182986, 0.3), mBrow = mat(hair, 0.9), mLip = mat(9058864, 0.6);
+    for (const ex of [-0.04, 0.04]) {
+      const w = new Mesh(new SphereGeometry(0.019, 8, 6), mWhite);
+      w.scale.set(1.2, 0.75, 0.5);
+      w.position.set(ex, 0.155, -0.098);
+      headG.add(w);
+      const pu = new Mesh(new SphereGeometry(0.0105, 8, 6), mPupil);
+      pu.scale.set(1, 1, 0.6);
+      pu.position.set(ex, 0.155, -0.108);
+      headG.add(pu);
+      const br = new Mesh(new BoxGeometry(0.045, 0.01, 0.012), mBrow);
+      br.position.set(ex, 0.185, -0.097);
+      br.rotation.z = ex > 0 ? -0.1 : 0.1;
+      headG.add(br);
+      const ear = new Mesh(new SphereGeometry(0.02, 6, 6), mSkin);
+      ear.scale.set(0.5, 1, 0.8);
+      ear.position.set(ex * 2.45, 0.13, 0);
+      headG.add(ear);
     }
-    const mouth = new Mesh(new BoxGeometry(0.12, 0.04, 0.02), mMouth);
-    mouth.position.set(0, 0.08, -0.145);
+    const nose = new Mesh(new ConeGeometry(0.014, 0.04, 6), mSkin);
+    nose.rotation.x = -Math.PI / 2 - 0.25;
+    nose.position.set(0, 0.12, -0.112);
+    headG.add(nose);
+    const mouth = new Mesh(new BoxGeometry(0.05, 0.011, 0.012), mLip);
+    mouth.position.set(0, 0.067, -0.1);
     headG.add(mouth);
     g.add(headG);
     const arms = [];
     for (const sd of [-1, 1]) {
       const piv = new Group();
-      piv.position.set(sd * 0.31, 1.36, 0);
-      const up = new Mesh(new BoxGeometry(0.14, 0.3, 0.16), mShirt);
-      up.position.y = -0.14;
-      up.castShadow = true;
+      piv.position.set(sd * 0.215, 1.4, 0);
+      const sh = new Mesh(new SphereGeometry(0.052, 8, 6), mShirt);
+      piv.add(sh);
+      const up = cap(0.052, 0.2, mShirt);
+      up.position.y = -0.16;
       piv.add(up);
       const el = new Group();
-      el.position.y = -0.3;
+      el.position.y = -0.31;
       piv.add(el);
-      const lo = new Mesh(new BoxGeometry(0.11, 0.32, 0.12), mSkin);
-      lo.position.y = -0.16;
+      const lo = cap(0.038, 0.2, longSleeve ? mShirt : mSkin);
+      lo.position.y = -0.15;
       el.add(lo);
+      const hand = new Mesh(new SphereGeometry(0.04, 8, 6), mSkin);
+      hand.scale.set(0.85, 1.15, 0.7);
+      hand.position.y = -0.31;
+      el.add(hand);
       g.add(piv);
-      arms.push({ piv, el });
+      arms.push({ piv, el, hand });
     }
     const legs = [];
     for (const sd of [-1, 1]) {
       const piv = new Group();
-      piv.position.set(sd * 0.14, 0.8, 0);
-      const up = new Mesh(new BoxGeometry(0.18, 0.34, 0.2), mShorts);
-      up.position.y = -0.16;
-      up.castShadow = true;
-      piv.add(up);
+      piv.position.set(sd * 0.095, 0.93, 0);
+      if (kit) {
+        const u1 = cap(0.088, 0.13, mPants);
+        u1.position.y = -0.12;
+        piv.add(u1);
+        const u2 = cap(0.07, 0.12, mSkin);
+        u2.position.y = -0.31;
+        piv.add(u2);
+      } else {
+        const up = cap(0.085, 0.28, mPants);
+        up.position.y = -0.21;
+        piv.add(up);
+      }
       const kn = new Group();
-      kn.position.y = -0.36;
+      kn.position.y = -0.43;
       piv.add(kn);
-      const lo = new Mesh(new BoxGeometry(0.14, 0.32, 0.15), mSock);
-      lo.position.y = -0.16;
+      const lo = cap(0.062, 0.28, mShin);
+      lo.position.y = -0.2;
       kn.add(lo);
-      const boot2 = new Mesh(new BoxGeometry(0.15, 0.1, 0.27), mBoot);
-      boot2.position.set(0, -0.36, -0.04);
-      kn.add(boot2);
+      const shoe = new Mesh(new BoxGeometry(0.1, 0.075, 0.27), mShoe);
+      shoe.position.set(0, -0.395, -0.05);
+      shoe.castShadow = true;
+      kn.add(shoe);
+      const toe = new Mesh(new SphereGeometry(0.05, 8, 6), mShoe);
+      toe.scale.set(1, 0.7, 1);
+      toe.position.set(0, -0.385, -0.17);
+      kn.add(toe);
       g.add(piv);
       legs.push({ piv, kn });
     }
-    return { group: g, torso, headG, arms, legs, phase: 0 };
+    return { group: g, torso, headG, arms, legs, phase: 0, robe };
   }
   function animPerson(p, mode, speed, dt) {
-    p.phase += dt * (mode === "run" ? 12 : mode === "walk" ? 7 : mode === "swim" ? 6 : 2);
+    p.phase += dt * (mode === "run" ? 11 : mode === "walk" ? 6.6 : mode === "swim" ? 6 : 1.6);
     const s = Math.sin(p.phase), c = Math.cos(p.phase);
     if (mode === "swim") {
       p.group.rotation.x = -Math.PI / 2 + 0.25;
@@ -32816,26 +33040,30 @@ void main() {
       p.arms[1].el.rotation.x = -0.3;
       p.legs[0].piv.rotation.x = s * 0.5;
       p.legs[1].piv.rotation.x = -s * 0.5;
-      p.legs[0].kn.rotation.x = Math.max(0, -s) * 0.5;
-      p.legs[1].kn.rotation.x = Math.max(0, s) * 0.5;
-      p.torso.position.y = 1.08;
-    } else {
-      p.group.rotation.x = 0;
-      const run = mode === "run", walk = mode === "walk";
-      const legAmp = run ? 0.95 : walk ? 0.55 : 0.05;
-      const armAmp = run ? 0.85 : walk ? 0.45 : 0.05;
-      p.arms[0].piv.rotation.x = s * armAmp;
-      p.arms[1].piv.rotation.x = -s * armAmp;
-      p.arms[0].el.rotation.x = run ? 1.15 : 0.12;
-      p.arms[1].el.rotation.x = run ? 1.15 : 0.12;
-      p.legs[0].piv.rotation.x = -s * legAmp;
-      p.legs[1].piv.rotation.x = s * legAmp;
-      const kneeAmp = run ? 1.5 : walk ? 0.7 : 0;
-      p.legs[0].kn.rotation.x = -Math.max(0, s) * kneeAmp;
-      p.legs[1].kn.rotation.x = -Math.max(0, -s) * kneeAmp;
-      p.torso.position.y = 1.08 + Math.abs(c) * 0.03 * (mode === "stand" ? 0.3 : 1);
-      p.group.rotation.x = run ? -0.12 : 0;
+      p.legs[0].kn.rotation.x = -Math.max(0, -s) * 0.5;
+      p.legs[1].kn.rotation.x = -Math.max(0, s) * 0.5;
+      p.torso.position.y = 1.2;
+      return;
     }
+    p.group.rotation.x = 0;
+    const run = mode === "run", walk = mode === "walk";
+    const A = run ? 0.9 : walk ? 0.42 : 0.02, K = run ? 1.45 : walk ? 0.75 : 0;
+    p.legs[0].piv.rotation.x = -s * A;
+    p.legs[1].piv.rotation.x = s * A;
+    p.legs[0].kn.rotation.x = -Math.max(0, -c) * K;
+    p.legs[1].kn.rotation.x = -Math.max(0, c) * K;
+    const B = run ? 0.75 : walk ? 0.34 : 0.02;
+    p.arms[0].piv.rotation.x = s * B;
+    p.arms[1].piv.rotation.x = -s * B;
+    p.arms[0].piv.rotation.z = 0.06;
+    p.arms[1].piv.rotation.z = -0.06;
+    const eb = run ? 1.25 : walk ? 0.28 : 0.1;
+    p.arms[0].el.rotation.x = eb + (run ? Math.max(0, s) * 0.3 : 0);
+    p.arms[1].el.rotation.x = eb + (run ? Math.max(0, -s) * 0.3 : 0);
+    p.torso.rotation.y = s * (run ? 0.16 : walk ? 0.07 : 0);
+    p.headG.rotation.y = -s * (run ? 0.1 : walk ? 0.04 : 0);
+    p.group.rotation.x = run ? -0.13 : walk ? -0.04 : 0;
+    p.headG.rotation.x = run ? 0.1 : 0;
   }
 
   // src/main.js
@@ -33023,6 +33251,18 @@ void main() {
       g.connect(AC.destination);
       s.start();
     }
+    if (type === "shot") {
+      const b = AC.createBuffer(1, AC.sampleRate * 0.18, AC.sampleRate), d = b.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 3);
+      const s = AC.createBufferSource();
+      s.buffer = b;
+      const g = AC.createGain();
+      g.gain.value = 0.5;
+      s.connect(g);
+      g.connect(AC.destination);
+      s.start(t);
+      return;
+    }
     if (type === "splash") {
       const b = AC.createBuffer(1, AC.sampleRate * 0.5, AC.sampleRate), d = b.getChannelData(0);
       for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 1.5);
@@ -33087,7 +33327,7 @@ void main() {
       if (sir) eng.o3.frequency.value = Math.floor(performance.now() / 340) % 2 ? 720 : 950;
     }
   }
-  var POOL_N = { sedan: 6, hatch: 4, taxi: 5, van: 4, tuk: 8, bus: 2, suv: 5, pickup: 4, bike: 5 };
+  var POOL_N = { sedan: 8, hatch: 4, taxi: 5, van: 4, tuk: 8, bus: 2, suv: 8, pickup: 6, bike: 5 };
   var SPEEDS = { suv: [9, 15], pickup: [8, 13], sedan: [10, 16], hatch: [9, 15], taxi: [10, 15], van: [8, 13], tuk: [5, 8], bus: [7, 11] };
   var pool = {};
   var traffic = [];
@@ -33111,18 +33351,53 @@ void main() {
     if (v) v.group.visible = true;
     return v;
   }
+  function takeOrSteal(kind, ax, az) {
+    let v = takeFromPool(kind);
+    if (v) return v;
+    let i = -1, bd = -1;
+    traffic.forEach((t, j) => {
+      if (t.kind === kind) {
+        const dd = Math.hypot(t.x - ax, t.z - az);
+        if (dd > bd) {
+          bd = dd;
+          i = j;
+        }
+      }
+    });
+    if (i >= 0) {
+      freeToPool(traffic[i].v);
+      traffic.splice(i, 1);
+      return takeFromPool(kind);
+    }
+    bd = -1;
+    parked.forEach((t, j) => {
+      if (t.kind === kind) {
+        const dd = Math.hypot(t.x - ax, t.z - az);
+        if (dd > bd) {
+          bd = dd;
+          i = j;
+        }
+      }
+    });
+    if (i >= 0 && bd > 60) {
+      freeToPool(parked[i].v);
+      parked.splice(i, 1);
+      return takeFromPool(kind);
+    }
+    return null;
+  }
   function freeToPool(v) {
     v.group.visible = false;
   }
-  function spawnTraffic(nearX, nearZ) {
+  function spawnTraffic(nearX, nearZ, dmin = 180, dvar = 80, kk0) {
     const kinds = ["sedan", "sedan", "hatch", "taxi", "taxi", "van", "tuk", "bus", "suv", "pickup"];
     const k = kinds[Math.floor(Math.random() * kinds.length)];
-    const vertical = Math.random() < 0.5;
+    const vertical = kk0 !== void 0 || Math.random() < 0.5;
     let x, z, h;
     if (vertical) {
-      const kk = Math.floor(Math.random() * N_X);
+      const kk = kk0 !== void 0 ? kk0 : Math.floor(Math.random() * N_X);
       x = streetX(kk);
-      z = nearZ + (Math.random() < 0.5 ? -1 : 1) * (180 + Math.random() * 80);
+      z = nearZ + (Math.random() < 0.5 ? -1 : 1) * (dmin + Math.random() * dvar);
       z = Math.max(CITY_MINZ + 10, Math.min(CITY_MAXZ - 10, z));
       h = z > nearZ ? -Math.PI / 2 : Math.PI / 2;
       x += 2.8 * (h > 0 ? 1 : -1) * -1;
@@ -33134,7 +33409,7 @@ void main() {
       h = x > nearX ? Math.PI : 0;
       z += 2.8 * (h === 0 ? -1 : 1) * -1;
     }
-    const v = takeFromPool(k);
+    const v = kk0 !== void 0 ? takeOrSteal(k, nearX, nearZ) : takeFromPool(k);
     if (!v) return;
     const sp = SPEEDS[k];
     const speed = sp[0] + Math.random() * (sp[1] - sp[0]);
@@ -33170,21 +33445,35 @@ void main() {
         if (fw > 0 && fw < 14 && lat < 2.4) want = Math.min(want, Math.max(0, o.speed - (fw < 6 ? 3 : 0)));
       }
       {
-        const adx = P.x - t.x, adz = P.z - t.z;
-        const fw = adx * Math.cos(t.h) + adz * Math.sin(t.h);
-        const lat = Math.abs(-adx * Math.sin(t.h) + adz * Math.cos(t.h));
-        if (fw > 0 && fw < 12 && lat < 2.6) {
-          want = 0;
-          if (t.speed < 1) {
-            t.honk -= dt;
-            if (t.honk <= 0) {
-              t.honk = 2.5 + Math.random();
-              sfx("ai");
-            }
+        const ch = Math.cos(t.h), sh = Math.sin(t.h);
+        let gap = 1e9, hornNeed = false;
+        const chk = (ox, oz, latMax) => {
+          const adx = ox - t.x, adz = oz - t.z;
+          const fw = adx * ch + adz * sh;
+          if (fw <= -0.5 || fw > 28) return;
+          const lat = Math.abs(-adx * sh + adz * ch);
+          if (lat < latMax && fw < gap) gap = fw;
+        };
+        chk(P.x, P.z, P.mode === "drive" ? 2.6 : 2.3);
+        for (const d of peds) if (d.on) chk(d.x, d.z, 2);
+        if (gap < 1e9) {
+          const allowed = Math.sqrt(2 * 8 * Math.max(0, gap - 3.4));
+          want = Math.min(want, allowed);
+          if (gap < 26 && (t.speed > 2 || gap < 9)) hornNeed = true;
+          if (gap < 2.4) t.speed = 0;
+        }
+        t.braking = want < t.speed - 0.5 || gap < 1e9 && t.speed < 1;
+        if (hornNeed) {
+          t.honk -= dt;
+          if (t.honk <= 0) {
+            t.honk = 2.2 + Math.random();
+            if (Math.hypot(P.x - t.x, P.z - t.z) < 60) sfx("ai");
           }
         }
       }
-      t.speed += (want - t.speed) * Math.min(1, dt * 2);
+      if (want < t.speed) t.speed = Math.max(want, t.speed - 15 * dt);
+      else t.speed += (want - t.speed) * Math.min(1, dt * 2);
+      if (t.v.tailMat) t.v.tailMat.emissiveIntensity = t.braking ? 2.4 : 0.5;
       const wax = t.x + Math.cos(t.h) * 10, waz = t.z + Math.sin(t.h) * 10;
       if (groundAt(wax, waz).type === "water") {
         t.h += Math.PI;
@@ -33241,7 +33530,7 @@ void main() {
     }
   }
   var pv = null;
-  var P = { x: SEA_WALK + 6, z: 0, h: Math.PI, v: 0, steer: 0, hp: 100, mode: "foot" };
+  var P = { x: SEA_WALK + 6, z: 0, h: Math.PI, v: 0, steer: 0, hp: 100, fhp: 100, mode: "foot" };
   var person = makePerson(12597547);
   scene.add(person.group);
   var state = "load";
@@ -33249,9 +33538,12 @@ void main() {
   var camH = Math.PI;
   var brakeOn = false;
   var inp = { thr: 0, brk: 0, left: 0, right: 0 };
+  var lastLeft = null;
+  var lastLeftT = 0;
   function nearestCar(maxD) {
     let best = null, bd = maxD * maxD;
     for (const t of parked) {
+      if (t === lastLeft && performance.now() - lastLeftT < 1e4) continue;
       const dx = t.x - P.x, dz = t.z - P.z, d = dx * dx + dz * dz;
       if (d < bd) {
         bd = d;
@@ -33270,10 +33562,11 @@ void main() {
   }
   function tryEnter() {
     if (P.mode === "drive") return;
-    const c = nearestCar(3.6);
+    const c = nearestCar(5.5);
     if (!c) return;
     const idx = c.arr.indexOf(c.t);
     if (idx >= 0) c.arr.splice(idx, 1);
+    if (c.arr === traffic) spawnDriver(c.t, P.x, P.z);
     pv = c.t.v;
     pv.bodyMat.color.setHex(PLAYER_COLORS[cfgS.color]);
     pv.group.traverse((o) => {
@@ -33291,8 +33584,10 @@ void main() {
     updateEnterBtn();
   }
   function tryExit() {
-    if (P.mode !== "drive" || Math.abs(P.v) > 2) return;
+    if (P.mode !== "drive") return;
     parked.push({ v: pv, kind: pv.kind, x: P.x, z: P.z, h: P.h });
+    lastLeft = parked[parked.length - 1];
+    lastLeftT = performance.now();
     pv = null;
     P.mode = "foot";
     P.v = 0;
@@ -33310,7 +33605,7 @@ void main() {
     inp.thr = keys.ArrowUp || keys.w || keys.W ? 1 : 0;
     inp.brk = keys.ArrowDown || keys.s || keys.S || keys[" "] ? 1 : 0;
   }
-  var touch = { gas: 0, brk: 0 };
+  var touch = { gas: 0, brk: 0, fire: 0 };
   var WHEEL_MAX = 110;
   var wheelEl = $("wheel");
   var wsvg = $("wsvg");
@@ -33425,6 +33720,7 @@ void main() {
   }
   bindPad("bG", "gas");
   bindPad("bB", "brk");
+  bindPad("bF", "fire");
   $("bH").addEventListener("pointerdown", (e) => {
     e.preventDefault();
     hornPress();
@@ -33445,17 +33741,18 @@ void main() {
   }
   function updateEnterBtn() {
     const b = $("bE");
-    b.style.display = P.mode === "drive" || nearestCar(3.6) ? "flex" : "none";
+    b.style.display = P.mode === "drive" || nearestCar(5.5) ? "flex" : "none";
     b.textContent = P.mode === "drive" ? "\u0627\u0646\u0632\u0644" : "\u0627\u0631\u0643\u0628";
     const drv = P.mode === "drive";
     $("bG").textContent = drv ? "\u0628\u0646\u0632\u064A\u0646" : P.mode === "swim" ? "\u0627\u0639\u0648\u0645" : "\u0627\u062C\u0631\u064A";
     $("bB").textContent = drv ? "\u0641\u0631\u0627\u0645\u0644" : "\u0627\u0645\u0634\u064A";
     $("bB").style.display = P.mode === "swim" ? "none" : "";
     $("bH").style.display = drv ? "" : "none";
+    $("bF").style.display = P.mode === "foot" ? "flex" : "none";
     wheelEl.style.display = drv ? "" : "none";
     stickEl.style.display = drv ? "none" : "block";
   }
-  var ui = { sv: $("sv"), dv: $("dv"), dmgBox: $("dmgBox"), banner: $("banner"), vig: $("dmgVig"), mm: $("mm"), stars: $("stars") };
+  var ui = { dmgLbl: document.querySelector("#dmgBox span"), sv: $("sv"), dv: $("dv"), dmgBox: $("dmgBox"), banner: $("banner"), vig: $("dmgVig"), mm: $("mm"), stars: $("stars") };
   function show(id, on = true) {
     $(id).classList.toggle("show", on);
   }
@@ -33519,24 +33816,28 @@ void main() {
   $("resume").onclick = togglePause;
   $("menuP").onclick = toMenu;
   function spawnStartVehicles() {
-    const sx = streetX(0) - 2.8;
+    const cx = streetX(0), sx = cx - 5.6;
     for (let i = parked.length - 1; i >= 0; i--) {
       const t = parked[i];
-      if (Math.abs(t.x - sx) < 6 && t.z > -40 && t.z < 40) {
+      if (Math.abs(t.x - cx) < 9 && t.z > -70 && t.z < 70) {
         freeToPool(t.v);
         parked.splice(i, 1);
       }
     }
-    for (const [kind, z, own] of [[cfgS.car, 6, true], ["tuk", -10, false], ["bike", -20, false], ["bike", 17, false]]) {
-      const v = takeFromPool(kind);
+    const list = [[cfgS.car, sx, 3.5, true], ["tuk", sx, -10], ["bike", sx, -20], ["bike", sx, 17], ["sedan", cx + 5.6, 14], ["taxi", cx + 5.6, -6], ["pickup", sx, 32], ["hatch", cx + 5.6, -30], ["suv", cx + 5.6, 36]];
+    for (const [kind, x, z, own] of list) {
+      const v = takeOrSteal(kind, x, z);
       if (!v) continue;
       if (own) v.bodyMat.color.setHex(PLAYER_COLORS[cfgS.color]);
       v.group.traverse((o) => {
         if (o.isMesh) o.castShadow = true;
       });
-      parked.push({ v, kind, x: sx, z, h: Math.PI / 2 });
-      placeCarV(v, sx, z, Math.PI / 2, 0);
+      parked.push({ v, kind, x, z, h: Math.PI / 2 });
+      placeCarV(v, x, z, Math.PI / 2, 0);
     }
+    let near = 0;
+    for (const t of traffic) if (Math.hypot(t.x - P.x, t.z - P.z) < 110) near++;
+    for (let i = near; i < 4; i++) spawnTraffic(P.x, P.z, 35, 60, 0);
   }
   function startGame() {
     audioInit();
@@ -33548,6 +33849,9 @@ void main() {
     escapeT = 0;
     blockT = 0;
     crimeCd = 0;
+    P.fhp = 100;
+    gun.ammo = 12;
+    gun.rel = 0;
     P.x = SEA_WALK + 6;
     P.z = 0;
     P.h = Math.PI;
@@ -33723,6 +34027,7 @@ void main() {
     }
   }
   var sinking = [];
+  var fhpT = 0;
   function stepFoot(dt, swim) {
     const run = Math.max(inp.thr, touch.gas) > 0;
     if (stick.active && stick.mag > 0.2) {
@@ -33769,6 +34074,21 @@ void main() {
     person.group.position.set(P.x, gy, P.z);
     person.group.rotation.y = -P.h - Math.PI / 2;
     animPerson(person, P.mode === "swim" ? "swim" : spd > 4 ? "run" : spd > 0 ? "walk" : "stand", spd, dt);
+    gun.cd -= dt;
+    if (gun.rel > 0) {
+      gun.rel -= dt;
+      if (gun.rel <= 0) gun.ammo = 12;
+    }
+    gun.t -= dt;
+    fhpT -= dt;
+    if (fhpT < 0 && P.fhp < 100) P.fhp = Math.min(100, P.fhp + 4 * dt);
+    if (!swim && (touch.fire || keys.f || keys.F)) fireGun();
+    person.gun.visible = !swim;
+    if (gun.t > 0 && !swim) {
+      person.arms[1].piv.rotation.x = 1.5;
+      person.arms[1].el.rotation.x = 0.08;
+      person.arms[1].piv.rotation.z = -0.02;
+    }
     if (P.mode === "swim") person.group.position.y = Math.max(WATER_Y - 0.12, gi.y + 0.05);
   }
   function updateSinking(dt) {
@@ -33897,8 +34217,15 @@ void main() {
     wanted = Math.min(3, Math.max(0, wanted + n));
     escapeT = 0;
   }
-  function busted() {
-    banner("\u0627\u062A\u0645\u0633\u0643\u062A! \u{1F694}", "#ff6b5a", 3200);
+  function busted(msg) {
+    banner(msg || "\u0627\u062A\u0645\u0633\u0643\u062A! \u{1F694}", "#ff6b5a", 3200);
+    P.fhp = 100;
+    for (const d of peds) if (d.on && (d.state === "chase" || d.state === "swing")) {
+      d.state = "flee";
+      d.t = 5;
+      d.armed = false;
+      d.p.bat.visible = false;
+    }
     sfx("door");
     if (P.mode === "drive" && pv) {
       parked.push({ v: pv, kind: pv.kind, x: P.x, z: P.z, h: P.h });
@@ -33916,6 +34243,7 @@ void main() {
     P.h = Math.PI;
     person.group.visible = true;
     world.update(P.x, P.z, 999);
+    spawnStartVehicles();
     state = "foot";
     updateEnterBtn();
   }
@@ -34015,6 +34343,7 @@ void main() {
       if (P.mode === "drive") stepDrive(dt);
       else stepFoot(dt, P.mode === "swim");
       updateTraffic(dt);
+      updatePeds(dt);
       updatePolice(dt);
       updateSinking(dt);
       world.update(P.x, P.z, 2);
@@ -34024,8 +34353,9 @@ void main() {
       if (hudT <= 0) {
         hudT = 0.08;
         ui.sv.textContent = Math.round(Math.abs(P.v) * 3.6);
-        ui.dv.style.width = P.hp + "%";
-        ui.dmgBox.style.display = P.mode === "drive" ? "" : "none";
+        ui.dv.style.width = (P.mode === "drive" ? P.hp : P.fhp) + "%";
+        ui.dmgLbl.textContent = P.mode === "drive" ? "\u062D\u0627\u0644\u0629 \u0627\u0644\u0639\u0631\u0628\u064A\u0629" : "\u0635\u062D\u062A\u0643";
+        $("bF").textContent = gun.rel > 0 ? "\u23F3" : "\u0627\u0636\u0631\u0628 " + gun.ammo;
         ui.stars.style.display = wanted ? "" : "none";
         if (wanted) ui.stars.textContent = "\u2605".repeat(wanted);
         updateEnterBtn();
@@ -34038,9 +34368,287 @@ void main() {
     audioUpdate();
     renderer.render(scene, camera);
   }
+  var gun = { ammo: 12, rel: 0, cd: 0, t: 0 };
+  var PED_CAP = { low: 5, med: 7, high: 10 };
+  var peds = [];
+  var SHIRTS = [3104138, 9056047, 3894090, 13682872, 5592410, 13081146, 6965898, 2041651, 15262938];
+  var PANTSC = [2041651, 2896960, 4866102, 2434341, 5925762, 7036235];
+  var rnd2 = (a) => a[Math.floor(Math.random() * a.length)];
+  var matD = (c, r = 0.6) => new MeshStandardMaterial({ color: c, roughness: r });
+  function addBat(p) {
+    const b = new Mesh(new CylinderGeometry(0.022, 0.042, 0.68, 8), matD(9067051, 0.7));
+    b.position.y = -0.62;
+    p.arms[1].el.add(b);
+    b.visible = false;
+    p.bat = b;
+  }
+  function addGun(p) {
+    const gg = new Group();
+    const slide = new Mesh(new BoxGeometry(0.034, 0.21, 0.05), matD(1842464, 0.35));
+    slide.position.set(0, -0.43, 0);
+    const grip = new Mesh(new BoxGeometry(0.032, 0.1, 0.04), matD(1184274, 0.7));
+    grip.position.set(0, -0.35, 0.03);
+    grip.rotation.x = -0.25;
+    gg.add(slide, grip);
+    p.arms[1].el.add(gg);
+    p.gun = gg;
+  }
+  addGun(person);
+  function buildPeds() {
+    for (let i = 0; i < 12; i++) {
+      const p = makePerson({ shirt: rnd2(SHIRTS), pants: rnd2(PANTSC), skin: rnd2(PED_SKINS), hair: rnd2(PED_HAIRS), robe: i % 4 === 3, robeColor: rnd2([15328470, 13616816, 10135477, 3815994]), longSleeve: Math.random() < 0.4 });
+      p.group.visible = false;
+      p.group.rotation.order = "YXZ";
+      p.group.traverse((o) => {
+        if (o.isMesh) o.castShadow = false;
+      });
+      scene.add(p.group);
+      addBat(p);
+      peds.push({ p, on: false, x: 0, z: 0, h: 0, state: "walk", t: 0, spd: 1.3, armed: false, hostile: false, cd: 0, swing: 0, hit: false });
+    }
+  }
+  var pedGround = (x, z) => groundAt(x, z).type;
+  function freePed(avoidFar) {
+    let d = peds.find((q) => !q.on);
+    if (!d && avoidFar) {
+      let best = null, bd = -1;
+      for (const q of peds) {
+        if (q.state === "chase" || q.state === "swing") continue;
+        const dd = Math.hypot(q.x - P.x, q.z - P.z);
+        if (dd > bd) {
+          bd = dd;
+          best = q;
+        }
+      }
+      d = best;
+    }
+    return d;
+  }
+  function placePed(d, x, z, h, state2) {
+    d.on = true;
+    d.x = x;
+    d.z = z;
+    d.h = h;
+    d.state = state2;
+    d.t = 3 + Math.random() * 6;
+    d.spd = 1.15 + Math.random() * 0.4;
+    d.armed = false;
+    d.hostile = false;
+    d.cd = 0;
+    d.hit = false;
+    d.p.bat.visible = false;
+    d.p.group.visible = true;
+    d.p.group.rotation.x = 0;
+  }
+  function spawnPed() {
+    const d = freePed(false);
+    if (!d) return;
+    for (let k = 0; k < 14; k++) {
+      const a = Math.random() * Math.PI * 2, r = 28 + Math.random() * 70, x = P.x + Math.cos(a) * r, z = P.z + Math.sin(a) * r;
+      if (pedGround(x, z) === "walk") {
+        placePed(d, x, z, Math.floor(Math.random() * 4) * Math.PI / 2, "walk");
+        return;
+      }
+    }
+  }
+  function spawnDriver(t, px2, pz2) {
+    const d = freePed(true);
+    if (!d) return;
+    let dx = px2 - t.x, dz = pz2 - t.z;
+    const l = Math.hypot(dx, dz) || 1;
+    dx /= l;
+    dz /= l;
+    const x = t.x + dx * 1.7, z = t.z + dz * 1.7;
+    const armed = Math.random() < 0.4;
+    placePed(d, x, z, Math.atan2(dz, dx), armed ? "chase" : "flee");
+    d.t = armed ? 26 : 7;
+    d.armed = armed;
+    d.hostile = armed;
+    d.cd = 0.9;
+    d.p.bat.visible = armed;
+    banner(armed ? "\u0627\u0644\u0633\u0648\u0627\u0642 \u0646\u0632\u0644 \u0648\u0645\u0639\u0627\u0647 \u0639\u0635\u0627\u064A\u0629! \u{1F3CF}" : "\u0627\u0644\u0633\u0648\u0627\u0642 \u0646\u0632\u0644 \u0648\u062C\u0631\u064A! \u{1F631}", armed ? "#ffb347" : "#fff", 1800);
+  }
+  function knockPed(d, crime) {
+    d.state = "down";
+    d.t = 2.6;
+    d.armed = false;
+    d.p.bat.visible = false;
+    d.hit = false;
+    if (crime && !d.hostile && crimeCd <= 0) {
+      crimeCd = 6;
+      addWanted(1, "\u0627\u062A\u0635\u0627\u0628\u062A \u0648\u0627\u062D\u062F! \u{1F694}");
+    }
+    d.hostile = false;
+    sfx("crash");
+  }
+  function pedHitPlayer() {
+    sfx("crash");
+    shake = Math.min(1, shake + 0.45);
+    if (P.mode === "drive") {
+      damage(7);
+      banner("\u0628\u064A\u0636\u0631\u0628\u0648\u0627 \u0627\u0644\u0639\u0631\u0628\u064A\u0629! \u{1F3CF}", "#ffb347", 900);
+      return;
+    }
+    P.fhp -= 16;
+    fhpT = 6;
+    ui.vig.style.opacity = 0.7;
+    setTimeout(() => ui.vig.style.opacity = P.fhp < 35 ? 0.3 : 0, 260);
+    banner("\u0636\u0631\u0628\u0648\u0643 \u0628\u0627\u0644\u0639\u0635\u0627\u064A\u0629! \u{1F3CF}", "#ffb347", 900);
+    if (P.fhp <= 0) busted("\u0648\u0642\u0639\u062A \u0645\u0646 \u0627\u0644\u0636\u0631\u0628! \u0631\u062C\u0639\u0646\u0627\u0643 \u0645\u0646 \u0627\u0644\u0623\u0648\u0644 \u{1F635}");
+  }
+  function fireGun() {
+    if (P.mode !== "foot" || gun.cd > 0 || gun.rel > 0) return;
+    if (gun.ammo <= 0) {
+      gun.rel = 1.3;
+      return;
+    }
+    gun.ammo--;
+    gun.cd = 0.3;
+    gun.t = 0.28;
+    sfx("shot");
+    let best = null, bd = 1e9;
+    for (const d of peds) {
+      if (!d.on || d.state === "down") continue;
+      const dx = d.x - P.x, dz = d.z - P.z, dist = Math.hypot(dx, dz);
+      if (dist > 45) continue;
+      let da = Math.atan2(dz, dx) - P.h;
+      while (da > Math.PI) da -= 2 * Math.PI;
+      while (da < -Math.PI) da += 2 * Math.PI;
+      if (Math.abs(da) < 0.2 && dist < bd) {
+        bd = dist;
+        best = d;
+      }
+    }
+    const hx = P.x + Math.cos(P.h) * 0.8, hz = P.z + Math.sin(P.h) * 0.8;
+    spark(hx, 1.25, hz, 4);
+    if (best) {
+      P.h = Math.atan2(best.z - P.z, best.x - P.x);
+      spark(best.x, 1.1, best.z, 3);
+      knockPed(best, true);
+    }
+  }
+  function updatePeds(dt) {
+    let n = 0;
+    for (const d of peds) if (d.on) n++;
+    if (n < PED_CAP[cfgS.q] && Math.random() < dt * 2) spawnPed();
+    for (const d of peds) {
+      if (!d.on) continue;
+      const dx = d.x - P.x, dz = d.z - P.z, dist = Math.hypot(dx, dz);
+      if (dist > 140 || d.state === "flee" && d.t <= 0 && dist > 30) {
+        d.on = false;
+        d.p.group.visible = false;
+        continue;
+      }
+      d.t -= dt;
+      d.cd -= dt;
+      let mode = "stand", spd = 0;
+      if (d.state === "walk") {
+        spd = d.spd;
+        mode = "walk";
+        if (d.t <= 0) {
+          d.t = 3 + Math.random() * 7;
+          const alt = d.h + (Math.random() < 0.5 ? 1 : -1) * Math.PI / 2;
+          if (pedGround(d.x + Math.cos(alt) * 2.5, d.z + Math.sin(alt) * 2.5) === "walk") d.h = alt;
+        }
+        if (pedGround(d.x + Math.cos(d.h) * 1.5, d.z + Math.sin(d.h) * 1.5) !== "walk") {
+          let ok = false;
+          for (const da of [Math.PI / 2, -Math.PI / 2, Math.PI]) {
+            const a = d.h + da;
+            if (pedGround(d.x + Math.cos(a) * 1.5, d.z + Math.sin(a) * 1.5) === "walk") {
+              d.h = a;
+              ok = true;
+              break;
+            }
+          }
+          if (!ok) {
+            spd = 0;
+            mode = "stand";
+          }
+        }
+      } else if (d.state === "flee") {
+        spd = 5.2;
+        mode = "run";
+        if (d.t > 5.8) d.h = Math.atan2(d.z - P.z, d.x - P.x);
+      } else if (d.state === "chase") {
+        let da = Math.atan2(-dz, -dx) - d.h;
+        while (da > Math.PI) da -= 2 * Math.PI;
+        while (da < -Math.PI) da += 2 * Math.PI;
+        d.h += Math.max(-6 * dt, Math.min(6 * dt, da));
+        if (dist > 1.7) {
+          spd = 4.6;
+          mode = "run";
+        }
+        if (dist < 1.95 && d.cd <= 0 && P.mode !== "swim") {
+          d.state = "swing";
+          d.swing = 0.6;
+          d.hit = false;
+        }
+        if (d.t <= 0 || dist > 85) {
+          d.state = "flee";
+          d.t = 6;
+          d.armed = false;
+          d.hostile = false;
+          d.p.bat.visible = false;
+        }
+      } else if (d.state === "swing") {
+        d.swing -= dt;
+        if (!d.hit && d.swing < 0.32) {
+          d.hit = true;
+          if (dist < 2.4) pedHitPlayer();
+        }
+        if (d.swing <= 0) {
+          d.state = "chase";
+          d.cd = 1.5;
+        }
+      } else if (d.state === "down") {
+        if (d.t <= 0) {
+          d.state = "flee";
+          d.t = 7;
+          d.h = Math.atan2(d.z - P.z, d.x - P.x);
+        }
+      }
+      if ((d.state === "walk" || d.state === "flee" || d.state === "chase") && P.mode === "drive" && Math.abs(P.v) > 3 && dist < 1.8) knockPed(d, true);
+      if (spd) {
+        let nx = d.x + Math.cos(d.h) * spd * dt, nz = d.z + Math.sin(d.h) * spd * dt;
+        if (pedGround(nx, nz) === "water") {
+          d.h += Math.PI * 0.7;
+          nx = d.x;
+          nz = d.z;
+        }
+        const col = world.collide(nx, nz, 0.4);
+        if (col) {
+          nx += col.x;
+          nz += col.z;
+        }
+        d.x = nx;
+        d.z = nz;
+      }
+      const g = d.p.group, gi = groundAt(d.x, d.z);
+      g.position.set(d.x, gi.y, d.z);
+      g.rotation.y = -d.h - Math.PI / 2;
+      if (d.state === "down") {
+        g.rotation.x = -1.45;
+        g.position.y = gi.y + 0.16;
+      } else {
+        animPerson(d.p, mode, spd, dt);
+        if (d.armed && d.p.bat.visible) {
+          const a1 = d.p.arms[1];
+          if (d.state === "swing") {
+            const k = Math.max(0, d.swing / 0.6);
+            a1.piv.rotation.x = k > 0.5 ? 2.7 : 0.4;
+            a1.el.rotation.x = k > 0.5 ? 0.5 : 0.1;
+          } else {
+            a1.piv.rotation.x = 1.9;
+            a1.el.rotation.x = 0.7;
+          }
+        }
+      }
+    }
+  }
   function boot() {
     applyQuality();
     buildPools();
+    buildPeds();
     world.update(P.x, P.z, 999);
     spawnParked();
     for (let i = 0; i < 8; i++) spawnTraffic(P.x, P.z);
@@ -34066,8 +34674,9 @@ void main() {
     if (P.mode === "drive") stepDrive(dt);
     else stepFoot(dt, P.mode === "swim");
     updateTraffic(dt);
+    updatePeds(dt);
     updatePolice(dt);
-  }, groundAt };
+  }, groundAt, peds, fireGun: () => fireGun(), gun };
   setTimeout(boot, 50);
 })();
 /*! Bundled license information:
