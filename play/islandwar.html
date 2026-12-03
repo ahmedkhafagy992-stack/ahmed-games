@@ -53,7 +53,10 @@ canvas#cv{position:fixed;inset:0;width:100%;height:100%;display:block}
 #bswap{right:178px;bottom:158px;width:52px;height:52px}
 #bhint{left:150px;top:10px;width:54px;height:54px}
 #bpause{right:8px;top:8px;width:42px;height:42px;font-size:16px}
-.ov{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:radial-gradient(ellipse at center,#1d2b3add,#06090fee);z-index:10;text-align:center;padding:10px;overflow:auto}
+.ov{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:10px;background:radial-gradient(ellipse at center,#1d2b3add,#06090fee);z-index:10;text-align:center;padding:10px;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;overscroll-behavior:contain}
+.ov::before,.ov::after{content:'';display:block;margin:auto}
+.ov *{touch-action:pan-y}
+.ov input[type=range]{touch-action:auto}
 .ov h1{margin:0;font-size:44px;letter-spacing:1px;text-shadow:0 3px 0 #b3261e}
 .ov h2{margin:0;font-size:24px}
 .ov p{margin:0;max-width:640px;line-height:1.6;font-size:15px}
@@ -221,7 +224,7 @@ const terrain=(function(){
  g.setAttribute('color',new T.BufferAttribute(col,3));g.computeVertexNormals();
  const m=new T.Mesh(g,new T.MeshLambertMaterial({vertexColors:true,map:detailTex()}));m.receiveShadow=true;scene.add(m);return m;
 })();
-const water=new T.Mesh(new T.PlaneGeometry(4000,4000).rotateX(-Math.PI/2),new T.MeshPhongMaterial({color:0x2b7aa8,transparent:true,opacity:.82,shininess:90,specular:0x99bbdd}));
+const water=new T.Mesh(new T.PlaneGeometry(4000,4000).rotateX(-Math.PI/2),new T.MeshPhongMaterial({color:0x2b7aa8,transparent:true,opacity:.82,shininess:S.quality==='high'?170:90,specular:S.quality==='high'?0xbcd8f0:0x99bbdd}));
 water.position.y=-.35;scene.add(water);
 // ---------- obstacles ----------
 const BOXES=[],CIRCS=[],HOUSES=[];
@@ -304,7 +307,7 @@ VILL.forEach((v,vi)=>{
 // trees & rocks
 const TREES=[];
 {
- const qn=S.quality==='low'?500:S.quality==='med'?900:1300;
+ const qn=S.quality==='low'?500:S.quality==='med'?900:1500;
  let n=0,tries=0;
  while(n<qn&&tries<20000){tries++;
   const x=(WR()*2-1)*R,z=(WR()*2-1)*R,h=hgt(x,z);
@@ -334,10 +337,10 @@ const TREES=[];
  mkInst(jitB(new T.IcosahedronGeometry(1.8,1).translate(-1.4,5.3,-.8),.22,6),leafM,oaks,base,(t,c)=>c.setRGB(.17+t.c*.08,.36+t.c*.1,.11));
  TREES.forEach(t=>regCirc({x:t.x,z:t.z,r:.45*t.s,y0:t.h-1,y1:t.h+30,tree:true}));
  // bushes + grass tufts (visual only)
- {const r=mulberry(404),bl=[];let k=0;while(bl.length<(S.quality==='low'?250:600)&&k++<9000){const x=(r()*2-1)*R,z=(r()*2-1)*R,h=hgt(x,z);if(h<2||h>26)continue;if(fbm(x*.012+30,z*.012)<.42)continue;bl.push({x,z,h,s:.5+r()*.8,c:r()})}
+ {const r=mulberry(404),bl=[];let k=0;while(bl.length<(S.quality==='low'?250:S.quality==='med'?600:800)&&k++<9000){const x=(r()*2-1)*R,z=(r()*2-1)*R,h=hgt(x,z);if(h<2||h>26)continue;if(fbm(x*.012+30,z*.012)<.42)continue;bl.push({x,z,h,s:.5+r()*.8,c:r()})}
   mkInst(jitB(new T.IcosahedronGeometry(1,1),.2,7),leafM,bl,(t,sc,p)=>{sc.set(t.s*1.2,t.s*.8,t.s*1.1);p.set(t.x,t.h+t.s*.3,t.z)},(t,c)=>c.setRGB(.18+t.c*.12,.33+t.c*.14,.12));
   const gt=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),rr=mulberry(12);for(let i=0;i<16;i++){const bx0=6+rr()*52,hh=18+rr()*40,lean=(rr()-.5)*16;x.strokeStyle='rgb('+(70+rr()*60|0)+','+(110+rr()*70|0)+','+(40+rr()*30|0)+')';x.lineWidth=2+rr()*1.5;x.beginPath();x.moveTo(bx0,64);x.quadraticCurveTo(bx0+lean*.3,64-hh*.6,bx0+lean,64-hh);x.stroke()}return new T.CanvasTexture(c)})();
-  const gl=[];k=0;const gmax=S.quality==='low'?1500:S.quality==='med'?3500:6000;while(gl.length<gmax&&k++<60000){const x=(r()*2-1)*R*.9,z=(r()*2-1)*R*.9,h=hgt(x,z);if(h<2.2||h>27)continue;gl.push({x,z,h,s:.6+r()*.7,c:r()})}
+  const gl=[];k=0;const gmax=S.quality==='low'?1500:S.quality==='med'?3500:8000;while(gl.length<gmax&&k++<60000){const x=(r()*2-1)*R*.9,z=(r()*2-1)*R*.9,h=hgt(x,z);if(h<2.2||h>27)continue;gl.push({x,z,h,s:.6+r()*.7,c:r()})}
   const ggeo=(()=>{const a=new T.PlaneGeometry(1.1,.9).translate(0,.45,0),b=a.clone().rotateY(Math.PI/2);const m=new T.BufferGeometry();const pa=[...a.attributes.position.array,...b.attributes.position.array],na=[...a.attributes.normal.array,...b.attributes.normal.array],ua=[...a.attributes.uv.array,...b.attributes.uv.array];m.setAttribute('position',new T.Float32BufferAttribute(pa,3));m.setAttribute('normal',new T.Float32BufferAttribute(na.map((v,i)=>i%3===1?1:0),3));m.setAttribute('uv',new T.Float32BufferAttribute(ua,2));m.setIndex([0,1,2,2,1,3,4,5,6,6,5,7]);return m})();
   const gm=mkInst(ggeo,new T.MeshLambertMaterial({map:gt,alphaTest:.45,side:T.DoubleSide}),gl,(t,sc,p)=>{sc.set(t.s,t.s,t.s);p.set(t.x,t.h-.05,t.z)},(t,c)=>c.setRGB(.7+t.c*.4,.8+t.c*.3,.55+t.c*.2));gm.castShadow=false}
 
@@ -527,10 +530,12 @@ const CAMOS=[
  camoTex('#6c7459',['#4b5340','#8b8a6a','#3a3d30'],13), // olive multicam
  camoTex('#4a4f52',['#2f3336','#6a6f70','#1f2224'],14)  // urban grey
 ];
-const CLOTHM=CAMOS.map(t=>new T.MeshLambertMaterial({map:t,color:0xffffff}));
-const NAVYM=new T.MeshLambertMaterial({map:noiseTex('#2a3547',16,21),color:0xffffff});
-const GEARM=new T.MeshLambertMaterial({vertexColors:true,map:noiseTex('#e8e8e8',34,22)});
-const METALM=new T.MeshPhongMaterial({vertexColors:true,shininess:55,specular:0x444444});
+const HQ=S.quality!=='low';
+const CLOTHM=CAMOS.map(t=>HQ?new T.MeshStandardMaterial({map:t,color:0xffffff,roughness:.85,metalness:0}):new T.MeshLambertMaterial({map:t,color:0xffffff}));
+const _ntNavy=noiseTex('#2a3547',16,21),_ntGear=noiseTex('#e8e8e8',34,22);
+const NAVYM=HQ?new T.MeshStandardMaterial({map:_ntNavy,color:0xffffff,roughness:.85}):new T.MeshLambertMaterial({map:_ntNavy,color:0xffffff});
+const GEARM=HQ?new T.MeshStandardMaterial({vertexColors:true,map:_ntGear,roughness:.7}):new T.MeshLambertMaterial({vertexColors:true,map:_ntGear});
+const METALM=HQ?new T.MeshStandardMaterial({vertexColors:true,roughness:.45,metalness:.6}):new T.MeshPhongMaterial({vertexColors:true,shininess:55,specular:0x444444});
 const _tmpM=new T.Matrix4(),_tmpQ=new T.Quaternion(),_tmpE=new T.Euler(),_tmpV=new T.Vector3(),_tmpS=new T.Vector3(),_tmpC=new T.Color();
 class PB{constructor(){this.a=[]}
  add(geo,x,y,z,c,o){o=o||{};const g=geo.index?geo.toNonIndexed():geo.clone();const s=o.s||[1,1,1],r=o.r||[0,0,0];
@@ -582,6 +587,7 @@ function gunMesh(type){
  }
  const m=b.build(METALM);g.add(m);
  const fl=new T.Mesh(new T.PlaneGeometry(.3,.3),new T.MeshBasicMaterial({color:0xffd27a,transparent:true,opacity:.95,side:T.DoubleSide,depthWrite:false}));fl.position.z=-w.len-.35;fl.visible=false;g.add(fl);g.userData.flash=fl;
+ const fg=new T.Sprite(new T.SpriteMaterial({map:glowTex([[0,'rgba(255,230,160,1)'],[.4,'rgba(255,180,80,.55)'],[1,'rgba(255,150,50,0)']],64),transparent:true,depthWrite:false,blending:T.AdditiveBlending}));fg.scale.set(.9,.9,1);fg.position.z=-w.len-.35;fg.visible=false;g.add(fg);g.userData.flashGlow=fg;
  return g;
 }
 const SKIN2=[0xe0b090,0xc68a64,0x8d5a3c,0xf0c8a4],PACKC=[0x3b3b36,0x4a4a3a,0x5a5240,0x2e3030],HELMC=[0x3b4a33,0x5a5038,0x3a3f45,0x4a4f3a];
@@ -677,7 +683,7 @@ function fireWeapon(a,org,dirBase,spreadMul=1){
  for(const b of actors)if(b!==a&&b.alive&&!b.isPlayer&&b.mode==='ground'){const d=Math.hypot(b.pos.x-a.pos.x,b.pos.z-a.pos.z);if(d<140&&!b.tgt)b.alert={x:a.pos.x,z:a.pos.z,t:G.t}}
  const dp=Math.hypot(P.pos.x-a.pos.x,P.pos.z-a.pos.z);
  snd(a.cur,a.isPlayer?1:Math.max(0,1-dp/420)*.9);
- const u=a.model.userData;if(u.gun&&u.gun.userData.flash){u.gun.userData.flash.visible=true;u.flashT=.05;u.gun.userData.flash.rotation.z=Math.random()*3}
+ const u=a.model.userData;if(u.gun&&u.gun.userData.flash){u.gun.userData.flash.visible=true;if(u.gun.userData.flashGlow)u.gun.userData.flashGlow.visible=true;u.flashT=.05;u.gun.userData.flash.rotation.z=Math.random()*3}
  const muzzle=new T.Vector3();
  for(let i=0;i<w.pel;i++){
   const d=_t1.copy(dirBase);const s=w.spr*spreadMul;d.x+=(Math.random()-.5)*2*s;d.y+=(Math.random()-.5)*2*s;d.z+=(Math.random()-.5)*2*s;d.normalize();
@@ -696,7 +702,7 @@ function finishReload(a){const st=a.w[a.cur],w=WP[a.cur];const need=w.mag-st.mag
 function actorTick(a,dt){
  if(a.cd>0)a.cd-=dt;
  if(a.rl>0){a.rl-=dt;if(a.rl<=0){a.rl=0;finishReload(a)}}
- const u=a.model.userData;if(u.flashT>0){u.flashT-=dt;if(u.flashT<=0&&u.gun)u.gun.userData.flash.visible=false}
+ const u=a.model.userData;if(u.flashT>0){u.flashT-=dt;if(u.flashT<=0&&u.gun){u.gun.userData.flash.visible=false;if(u.gun.userData.flashGlow)u.gun.userData.flashGlow.visible=false}}
 }
 // ---------- movement ----------
 function moveGround(a,vx,vz,dt){
