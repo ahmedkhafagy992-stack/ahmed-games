@@ -788,23 +788,23 @@
    "cat": "arcade",
    "emoji": "🪂",
    "hue": 150,
-   "tag": "انزل بالمظلة، دوّر على أسلحة، واكسب آخر واحد يفضل.",
-   "ver": "1.0.2",
+   "tag": "انزل بالمظلة في وسط حرب بين جيشين.",
+   "ver": "1.1.0",
    "apk": {
-    "id": "1w5HJSUAmwTYvNZMUS0-NHz9Zg6Plapn7",
-    "file": "IslandWar-1.0.2.apk",
+    "id": "1yGgzmJRNq9qOaJnI1OCiDOgp6uaa8cHV",
+    "file": "IslandWar-1.1.0.apk",
     "mb": 0.2,
     "at": "2026-12-03"
    },
    "pc": {
-    "id": "11L8O9aeFX6g95-JmiOCTwGVLnrGYfO_h",
-    "file": "IslandWar-PC-1.0.2.zip",
+    "id": "1kY_5StITg7mpuMqM-xEXi8kzHIimjgLe",
+    "file": "IslandWar-PC-1.1.0.zip",
     "mb": 0.2,
     "at": "2026-12-03"
    },
-   "pcver": "1.0.2",
+   "pcver": "1.1.0",
    "web": "play/islandwar.html",
-   "webver": "1.0.2",
+   "webver": "1.1.0",
    "land": true
   }
  ]
