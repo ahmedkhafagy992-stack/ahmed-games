@@ -30,21 +30,20 @@
    "emoji": "🚓",
    "hue": 190,
    "tag": "مدينة ساحلية مفتوحة بعربيات كبيرة وحرية حركة وبحر.",
-   "ver": "0.2.1",
+   "ver": "0.2.2",
    "apk": {
-    "id": "13BlhwFCM5XfffatLTs-U75_lA0wZNBpn",
+    "id": "1-HbZmcUbNaQpn3O8WzY090XJKUh1bBNI",
     "file": "",
     "mb": 0,
     "at": "2026-12-03"
    },
    "pc": {
-    "id": "1u0r5btLDTLwIuvzhpuGHJqQQpseBFcH5",
+    "id": "11QjXCd1X2zQ2WhomPLXYFjYdPDg4YKWQ",
     "file": "",
     "mb": 0,
     "at": "2026-12-03"
    },
-   "pcver": "0.2.1",
-   "note": "قيد التحديث الآن"
+   "pcver": "0.2.2"
   },
   {
    "slug": "harafish",
