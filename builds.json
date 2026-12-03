@@ -789,22 +789,22 @@
    "emoji": "🪂",
    "hue": 150,
    "tag": "انزل بالمظلة، دوّر على أسلحة، واكسب آخر واحد يفضل.",
-   "ver": "1.0.1",
+   "ver": "1.0.2",
    "apk": {
-    "id": "1GfEmleScXZtoZE35vBS9E2DVWZWlQGdh",
-    "file": "IslandWar-1.0.1.apk",
+    "id": "1w5HJSUAmwTYvNZMUS0-NHz9Zg6Plapn7",
+    "file": "IslandWar-1.0.2.apk",
     "mb": 0.2,
     "at": "2026-12-03"
    },
    "pc": {
-    "id": "1K78WvtsGEANyPMIWtHZgu9sDDj9xM0Pa",
-    "file": "IslandWar-PC-1.0.1.zip",
+    "id": "11L8O9aeFX6g95-JmiOCTwGVLnrGYfO_h",
+    "file": "IslandWar-PC-1.0.2.zip",
     "mb": 0.2,
     "at": "2026-12-03"
    },
-   "pcver": "1.0.1",
+   "pcver": "1.0.2",
    "web": "play/islandwar.html",
-   "webver": "1.0.1",
+   "webver": "1.0.2",
    "land": true
   }
  ]
