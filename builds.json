@@ -832,6 +832,31 @@
    "web": "play/ringlegends.html",
    "webver": "1.0.0",
    "land": true
+  },
+  {
+   "slug": "anagoal",
+   "name": "ANAGOAL (أنا جول)",
+   "cat": "football",
+   "emoji": "📋",
+   "hue": 125,
+   "tag": "سبورة خطط كورة 11 ضد 11: اسحب اللاعبين وارسم التمريرات والجري وشغّل الخطة.",
+   "ver": "1.0.13",
+   "apk": {
+    "id": "19pFzH4hkV8nGnd9hVfhljbRyuRCiHXTE",
+    "file": "anagoal-1.0.13.apk",
+    "mb": 0.2,
+    "at": "2026-11-26"
+   },
+   "pc": {
+    "id": "1yB1_Qe-Dl3xuFl_h3g4QrSNJrnSXLfq5",
+    "file": "ANAGOAL-windows-1.1.6.zip",
+    "mb": 0.3,
+    "at": "2026-11-26"
+   },
+   "pcver": "1.1.6",
+   "web": "play/anagoal.html",
+   "webver": "1.0.13",
+   "land": true
   }
  ]
 }
