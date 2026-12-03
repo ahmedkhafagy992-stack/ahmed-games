@@ -1,0 +1,180 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><title>مدير الأهلي</title>
+<style>:root{color-scheme:dark}select,option{direction:ltr}
+:root{--r:#d71920;--rd:#8f0f14;--bg:#0b0b0d;--c:#17171b;--c2:#202026;--l:#2e2e36;--tx:#f4f2ee;--mu:#9a9aa6;--gd:#e8c25a;--ok:#3ecf8e;--w:#f0a53c}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{height:100%;margin:0;overflow:hidden}
+body{background:var(--bg);color:var(--tx);font-family:system-ui,"Droid Arabic Naskh",sans-serif;font-size:15px;display:flex;flex-direction:column}
+#top{display:flex;align-items:center;gap:12px;padding:6px 12px;background:linear-gradient(90deg,var(--rd),var(--r));flex:0 0 auto}
+#top b{font-size:18px}#top .sp{flex:1}.pill{background:#0006;border-radius:99px;padding:3px 10px;font-size:13px}
+#app{flex:1;display:flex;min-height:0}
+#nav{width:92px;background:var(--c);border-inline-end:1px solid var(--l);display:flex;flex-direction:column;flex:0 0 auto}
+#nav button{flex:1;background:none;border:0;border-bottom:1px solid var(--l);color:var(--mu);font:inherit;font-size:13px;padding:4px}#nav button.on{color:#fff;background:var(--c2);box-shadow:inset -3px 0 var(--r)}
+#nav i{display:block;font-style:normal;font-size:20px}
+#main{flex:1;overflow:auto;padding:10px;min-width:0}
+.card{background:var(--c);border:1px solid var(--l);border-radius:12px;padding:10px;margin-bottom:10px}
+h2{margin:0 0 8px;font-size:16px;color:var(--gd)}.mu{color:var(--mu);font-size:13px}
+.btn{background:var(--c2);color:var(--tx);border:1px solid var(--l);border-radius:10px;padding:9px 14px;font:inherit}.btn.pri{background:var(--r);border-color:var(--r);font-weight:700}.btn.big{padding:13px 22px;font-size:17px}.btn:disabled{opacity:.4}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.g3{display:grid;grid-template-columns:1.3fr 1fr;gap:10px}
+.pitch{position:relative;background:repeating-linear-gradient(90deg,#1b6b34 0 10%,#1e7539 10% 20%);border:2px solid #fff4;border-radius:10px;height:min(62vh,330px);min-height:230px}
+.pitch:before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:2px solid #fff4}
+.sl{position:absolute;transform:translate(-50%,-50%);width:62px;text-align:center;background:#000a;border:2px solid #fff6;border-radius:10px;padding:2px 1px;font-size:11px;line-height:1.2}.sl.sel{border-color:var(--gd);box-shadow:0 0 0 3px #e8c25a66}.sl b{display:block;font-size:13px}
+.pr{display:grid;grid-template-columns:34px 1fr 40px 46px;gap:6px;align-items:center;padding:6px 2px;border-bottom:1px solid var(--l)}.pr:last-child{border:0}.pr.dim{opacity:.45}
+.ps{font-size:11px;border-radius:6px;text-align:center;padding:2px 0;font-weight:700;color:#111}.GK{background:#ebd54a}.DEF{background:#4ac8eb}.MID{background:#6be28f}.FWD{background:#f0707c}
+.r{font-weight:800;text-align:center;font-size:16px}.fit{height:5px;background:#333;border-radius:3px;overflow:hidden;margin-top:3px}.fit i{display:block;height:100%}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:5px 3px;text-align:center}td:nth-child(2),th:nth-child(2){text-align:right}tr.me{background:#d7192033;font-weight:700}tr.top td:first-child{box-shadow:inset -3px 0 var(--ok)}
+.score{display:flex;align-items:center;justify-content:center;gap:16px;font-size:34px;font-weight:800;padding:6px}.score small{font-size:14px;font-weight:400;display:block;text-align:center;color:var(--mu)}
+.feed{height:min(36vh,230px);overflow:auto;font-size:14px}.feed div{padding:4px 0;border-bottom:1px solid var(--l)}.feed .g{color:var(--gd);font-weight:700}.feed .y{color:var(--w)}.feed .rd{color:#ff5a63}
+.bar{height:8px;background:#333;border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--r)}
+select{background:var(--c2);color:var(--tx);border:1px solid var(--l);border-radius:8px;padding:8px;font:inherit}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+@media (orientation:portrait){#nav{width:64px}.g2,.g3{grid-template-columns:1fr}}
+</style></head><body>
+<div id="top"><b>⚽ مدير الأهلي</b><span class="pill" id="tS"></span><span class="sp"></span><span class="pill" id="tB"></span><span class="pill" id="tM"></span></div>
+<div id="app"><div id="nav"></div><div id="main"></div></div>
+<script>
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const rnd=(a,b)=>a+Math.random()*(b-a),ri=(a,b)=>Math.floor(rnd(a,b+1)),pick=a=>a[Math.floor(Math.random()*a.length)];
+const SQUAD=[['محمد الشناوي','GK',82,35],['مصطفى شوبير','GK',76,26],['محمد هاني','DEF',77,29],['ياسر إبراهيم','DEF',77,32],['رامي ربيعة','DEF',77,32],['محمد عبد المنعم','DEF',75,26],['أشرف داري','DEF',74,24],['علي معلول','DEF',76,36],['يحيى عطية الله','DEF',72,26],
+['مروان عطية','MID',79,27],['إمام عاشور','MID',80,25],['أليو ديانج','MID',79,29],['محمد علي بن رمضان','MID',77,30],['طاهر محمد طاهر','MID',74,25],['أحمد نبيل كوكا','MID',75,31],['حسين الشحات','MID',79,33],['أحمد سيد زيزو','MID',80,29],
+['وسام أبو علي','FWD',82,29],['محمود تريزيجيه','FWD',80,32],['بيرسي تاو','FWD',78,31],['أشرف بن شرقي','FWD',77,30],['محمود كهربا','FWD',75,31],['حمدي فتحي','FWD',74,30]];
+const POOL=[['مصطفى محمد','FWD',77,28],['محمد النني','MID',76,34],['رمضان صبحي','MID',74,29],['أحمد فتوح','DEF',74,27],['أحمد حجازي','DEF',72,34],['محمد صبحي','GK',73,29],['محمود حمادة','MID',73,26],['أيمن أشرف','DEF',73,27],['عبد الله السعيد','MID',74,34],['مروان حمدي','FWD',73,27],['صلاح محسن','FWD',75,29],['محمد حمدي','DEF',71,26],['إسلام عيسى','MID',72,26],['أحمد رفعت','MID',72,26],['طارق حامد','MID',71,37],['كريم فؤاد','DEF',72,28]];
+const FN='محمد أحمد محمود مصطفى عمر يوسف كريم حسن علي إبراهيم خالد طارق ياسر مازن زياد'.split(' '),LN='سعيد فؤاد جمال صلاح نصر عبد الله حمدان فتحي رضا عادل منصور شريف لطفي'.split(' ');
+const TEAMS=[['الزمالك',78],['بيراميدز',80],['سيراميكا كليوباترا',72],['المصري',70],['الإسماعيلي',68],['سموحة',68],['بتروجت',66],['إنبي',66],['فيوتشر',71],['مودرن سبورت',69],['طلائع الجيش',66],['زد',67],['البنك الأهلي',65],['بلدية المحلة',63],['الجونة',64],['حرس الحدود',63],['الاتحاد السكندري',68]];
+const FORM={'4-3-3':{s:[[6,50,'GK'],[24,14,'DEF'],[24,38,'DEF'],[24,62,'DEF'],[24,86,'DEF'],[50,25,'MID'],[46,50,'MID'],[50,75,'MID'],[80,18,'FWD'],[86,50,'FWD'],[80,82,'FWD']],a:2,d:0},
+'4-2-3-1':{s:[[6,50,'GK'],[24,14,'DEF'],[24,38,'DEF'],[24,62,'DEF'],[24,86,'DEF'],[42,35,'MID'],[42,65,'MID'],[64,18,'MID'],[66,50,'MID'],[64,82,'MID'],[88,50,'FWD']],a:0,d:1},
+'4-4-2':{s:[[6,50,'GK'],[24,14,'DEF'],[24,38,'DEF'],[24,62,'DEF'],[24,86,'DEF'],[50,14,'MID'],[50,38,'MID'],[50,62,'MID'],[50,86,'MID'],[82,35,'FWD'],[82,65,'FWD']],a:0,d:0},
+'3-5-2':{s:[[6,50,'GK'],[24,25,'DEF'],[24,50,'DEF'],[24,75,'DEF'],[46,10,'MID'],[46,30,'MID'],[52,50,'MID'],[46,70,'MID'],[46,90,'MID'],[82,35,'FWD'],[82,65,'FWD']],a:1,d:-2},
+'5-3-2':{s:[[6,50,'GK'],[22,10,'DEF'],[24,30,'DEF'],[24,50,'DEF'],[24,70,'DEF'],[22,90,'DEF'],[50,25,'MID'],[50,50,'MID'],[50,75,'MID'],[82,35,'FWD'],[82,65,'FWD']],a:-2,d:3}};
+const TAC={balanced:['متوازن',1,1],attack:['هجومي',1.05,.95],defend:['دفاعي',.95,1.05],press:['ضغط عالي',1.03,1.0]};
+const val=r=>Math.round(((r-60)**2*.045+.5)*10)/10;
+let G=store.get('save',null),SEL=null,TAB='home',MS=null;
+function mkp(n,pos,r,age){return{id:Math.random().toString(36).slice(2,9),n,pos,r,age,fit:100,inj:0,g:0,a:0,ap:0}}
+function rounds(){const t=[...TEAMS.map(x=>x[0]),'الأهلي'];const n=t.length,out=[];let arr=[...t];
+ for(let r=0;r<n-1;r++){const p=[];for(let i=0;i<n/2;i++){let a=arr[i],b=arr[n-1-i];if(i===0&&r%2)[a,b]=[b,a];else if(i>0&&(r+i)%2)[a,b]=[b,a];p.push([a,b])}out.push(p);arr=[arr[0],arr[n-1],...arr.slice(1,n-1)]}
+ return [...out,...out.map(r=>r.map(([a,b])=>[b,a]))]}
+const START_BUDGET=40;
+function newGame(){const sq=SQUAD.map(x=>mkp(...x));G={season:1,round:0,budget:START_BUDGET,morale:70,squad:sq,form:'4-3-3',tac:'balanced',titles:0,hist:[],tbl:{},fx:rounds(),market:[],log:[],last:null};
+ [...TEAMS.map(x=>x[0]),'الأهلي'].forEach(t=>G.tbl[t]={p:0,w:0,d:0,l:0,gf:0,ga:0,pts:0});autoLineup();refreshMarket();save()}
+function save(){store.set('save',G)}
+const byId=id=>G.squad.find(p=>p.id===id);
+function eff(p,slot){let r=p.r*(.7+.3*p.fit/100)*(.97+.06*G.morale/100);if(slot&&p.pos!==slot){const o=[p.pos,slot].sort().join();r*=(p.pos==='GK'||slot==='GK')?.6:(o==='DEF,FWD'?.84:.92)}return r}
+function autoLineup(){const sl=FORM[G.form].s;const used=new Set();G.lineup=[];sl.forEach(([x,y,pos],i)=>{const c=G.squad.filter(p=>!used.has(p.id)&&!p.inj).sort((a,b)=>eff(b,pos)-eff(a,pos))[0];G.lineup[i]=c.id;used.add(c.id)})}
+function fixLineup(){const sl=FORM[G.form].s;G.lineup.forEach((id,i)=>{const p=byId(id);if(!p||p.inj){const used=new Set(G.lineup);const c=G.squad.filter(q=>!used.has(q.id)&&!q.inj).sort((a,b)=>eff(b,sl[i][2])-eff(a,sl[i][2]))[0];if(c)G.lineup[i]=c.id}})}
+function lines(lineup,form){const sl=FORM[form].s;const L={GK:[],DEF:[],MID:[],FWD:[]};lineup.forEach((id,i)=>{const p=byId(id);if(p)L[sl[i][2]].push(eff(p,sl[i][2]))});const av=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:50;return{gk:av(L.GK),d:av(L.DEF),m:av(L.MID),f:av(L.FWD)}}
+function strength(lineup,form,tac){const l=lines(lineup,form),F=FORM[form],T=TAC[tac];return{atk:(l.f*.55+l.m*.35+l.d*.1)*T[1]+F.a,def:(l.d*.5+l.m*.2+l.gk*.3)*T[2]+F.d,mid:l.m}}
+function oppStr(r){const b=TEAMS.find(t=>t[0]===r)[1];return{atk:b+6,def:b+4,mid:b+4}}
+function table(){return Object.entries(G.tbl).sort((a,b)=>b[1].pts-a[1].pts||(b[1].gf-b[1].ga)-(a[1].gf-a[1].ga)||b[1].gf-a[1].gf)}
+function pois(l){let L=Math.exp(-l),k=0,p=1;do{k++;p*=Math.random()}while(p>L);return k-1}
+function quick(a,b){const sa=a==='الأهلي'?teamNow():TEAMS.find(t=>t[0]===a)[1],sb=b==='الأهلي'?teamNow():TEAMS.find(t=>t[0]===b)[1];return[pois(1.3*Math.pow(sa/sb,2.2)*1.1),pois(1.3*Math.pow(sb/sa,2.2)*.9)]}
+function teamNow(){const s=strength(G.lineup,G.form,G.tac);return(s.atk+s.def)/2}
+function apply(h,a,gh,ga){const H=G.tbl[h],A=G.tbl[a];H.p++;A.p++;H.gf+=gh;H.ga+=ga;A.gf+=ga;A.ga+=gh;if(gh>ga){H.w++;A.l++;H.pts+=3}else if(gh<ga){A.w++;H.l++;A.pts+=3}else{H.d++;A.d++;H.pts++;A.pts++}}
+// ---- match
+function fixture(){const r=G.fx[G.round];if(!r)return null;const m=r.find(x=>x[0]==='الأهلي'||x[1]==='الأهلي');return{home:m[0]==='الأهلي',opp:m[0]==='الأهلي'?m[1]:m[0],m}}
+function startMatch(){fixLineup();const f=fixture();MS={f,min:0,gm:0,go:0,half:1,feed:[],sh:[0,0],pos:[0,0],ycs:[],subs:0,done:false,timer:null,speed:1,scorers:[]};
+ MS.me=()=>strength(G.lineup,G.form,G.tac);MS.op=oppStr(f.opp);TAB='match';render()}
+function stepMin(){const m=MS;m.min++;const me=m.me(),op=m.op;const hb=m.f.home?1.03:1,ob=m.f.home?1:1.03;
+ const pm=(me.mid*hb)/(me.mid*hb+op.mid*ob);m.pos[0]+=pm;m.pos[1]+=1-pm;
+ const mine=[ [me.atk*hb,op.def*ob,true,pm],[op.atk*ob,me.def*hb,false,1-pm] ];
+ mine.forEach(([a,d,isMe,pp])=>{const p=.158*(pp*2)*Math.pow(a/d,1.3);if(Math.random()<p){const gp=Math.min(.3,Math.max(.04,.105+(a-d)/300));
+   (isMe?m.sh:m.sh)[isMe?0:1]++;
+   if(Math.random()<gp){if(isMe)m.gm++;else m.go++;scorer(isMe)}else{near(isMe)}}});
+ if(Math.random()<.011){const mineC=Math.random()<.5;const p=mineC?pick(G.lineup.map(byId)):null;m.feed.push(['y',m.min+"' بطاقة صفراء ل"+(mineC?p.n:'لاعب '+m.f.opp)])}
+ if(Math.random()<.0009){m.feed.push(['rd',m.min+"' بطاقة حمراء!"+(Math.random()<.5?' على لاعب الأهلي':' على لاعب '+m.f.opp)])}
+ if(m.min===45){m.half=2;m.feed.push(['',"⏸ نهاية الشوط الأول "+(m.f.home?m.gm+'-'+m.go:m.go+'-'+m.gm)]);pause()}
+ if(m.min>=90){finish()}}
+function scorer(isMe){const m=MS;if(isMe){const sl=FORM[G.form].s;const c=G.lineup.map((id,i)=>({p:byId(id),w:{GK:0,DEF:.07,MID:.3,FWD:1}[sl[i][2]]*Math.pow(byId(id).r/75,4)})).filter(x=>x.p);let t=c.reduce((a,x)=>a+x.w,0),u=Math.random()*t,s=c[0].p;for(const x of c){u-=x.w;if(u<=0){s=x.p;break}}
+  const as=pick(c.filter(x=>x.p!==s&&x.w>.2)).p;s.g++;as.a++;m.scorers.push([m.min,s.n]);m.feed.push(['g',m.min+"' ⚽ جوووول للأهلي! "+s.n+" (صناعة "+as.n+")"])}
+ else{m.feed.push(['g',m.min+"' ⚽ "+m.f.opp+" يسجل"+(Math.random()<.5?' من هجمة سريعة':' من كرة ثابتة')])}}
+function near(isMe){if(Math.random()<.45)return;const m=MS;m.feed.push(['',m.min+"' "+(isMe?pick(['فرصة خطيرة للأهلي والكرة جنب القائم','تصدي رائع من حارس '+m.f.opp,'تسديدة قوية تعلو العارضة','الدفاع ينقذ على الخط']):pick(['هجمة لـ'+m.f.opp+' والشناوي بيمسكها','تسديدة ضعيفة بره','الدفاع يشتتها في آخر لحظة']))])}
+function runLoop(){clearInterval(MS.timer);MS.timer=setInterval(()=>{if(MS.done||MS.paused){clearInterval(MS.timer);return}stepMin();renderMatch()},MS.speed===0?0:Math.max(30,300/MS.speed))}
+function pause(){MS.paused=true;clearInterval(MS.timer);MS.subsOut=null}
+function finish(){const m=MS;clearInterval(m.timer);m.done=true;m.paused=true;const f=m.f,gm=m.gm,go=m.go;
+ m.feed.push(['',"🏁 نهاية الماتش: الأهلي "+gm+" - "+go+" "+f.opp]);
+ const [h,a]=f.home?[ 'الأهلي',f.opp]:[f.opp,'الأهلي'];const [gh,ga]=f.home?[gm,go]:[go,gm];apply(h,a,gh,ga);
+ G.fx[G.round].forEach(x=>{if(x!==f.m){const [q,w]=quick(x[0],x[1]);apply(x[0],x[1],q,w)}});
+ const res=gm>go?'w':gm<go?'l':'d';G.morale=Math.max(20,Math.min(100,G.morale+(res==='w'?5:res==='d'?-1:-7)));
+ const inc=1.5+(res==='w'?1:0)+(f.home?.5:0);G.budget=Math.round((G.budget+inc)*10)/10;
+ G.lineup.forEach(id=>{const p=byId(id);p.fit=Math.max(10,p.fit-rnd(11,16));p.ap++});
+ G.squad.forEach(p=>{if(!G.lineup.includes(p.id))p.fit=Math.min(100,p.fit+8);if(p.inj>0)p.inj--;});
+ const hurt=[];G.lineup.forEach(id=>{if(Math.random()<.035){const p=byId(id);p.inj=ri(1,4);hurt.push(p)}});
+ G.squad.forEach(p=>{p.fit=Math.min(100,p.fit+10)});
+ G.last={f,gm,go,res,inc,hurt:hurt.map(p=>p.n+' ('+p.inj+' ماتش)'),sc:m.scorers};G.round++;G.market.splice(0,2);addMarket(2);
+ if(G.round>=G.fx.length)endSeason();save();renderMatch()}
+function endSeason(){const t=table(),pos=t.findIndex(x=>x[0]==='الأهلي')+1;if(pos===1)G.titles++;G.hist.push({s:G.season,pos,pts:G.tbl['الأهلي'].pts});G.over={pos}}
+function newSeason(){G.season++;G.round=0;G.fx=rounds();Object.keys(G.tbl).forEach(t=>G.tbl[t]={p:0,w:0,d:0,l:0,gf:0,ga:0,pts:0});
+ G.squad.forEach(p=>{p.age++;p.g=0;p.a=0;p.ap=0;p.fit=100;p.inj=0;if(p.age<=24)p.r=Math.min(90,p.r+ri(0,2));else if(p.age>=32)p.r=Math.max(55,p.r-ri(0,2))});
+ G.over=null;G.last=null;G.budget+=10;G.morale=70;save();TAB='home';render()}
+// ---- market
+function addMarket(n){const have=new Set(G.market.map(x=>x.n).concat(G.squad.map(x=>x.n)));
+ for(let i=0;i<n;i++){let p;if(Math.random()<.55){const c=POOL.filter(x=>!have.has(x[0]));if(c.length){const x=pick(c);p=mkp(...x)}}
+  if(!p){const nm=pick(FN)+' '+pick(LN);const pos=pick(['GK','DEF','DEF','MID','MID','FWD','FWD']);p=mkp(nm,pos,ri(62,72),ri(18,23));p.young=1}
+  p.price=Math.round(val(p.r+(p.age<=23?3:0))*10)/10+.0;have.add(p.n);G.market.push(p)}}
+function refreshMarket(){G.market=[];addMarket(8)}
+// ---- UI
+const NAV=[['home','🏠','الرئيسية'],['squad','👕','التشكيلة'],['table','🏆','الترتيب'],['market','💰','الانتقالات'],['match','▶️','الماتش']];
+function render(){$('nav').innerHTML=NAV.map(n=>'<button class="'+(TAB===n[0]?'on':'')+'" onclick="go(\''+n[0]+'\')"><i>'+n[1]+'</i>'+n[2]+'</button>').join('');
+ $('tS').textContent='الموسم '+G.season+' · جولة '+Math.min(G.round+1,G.fx.length)+'/'+G.fx.length;$('tB').textContent='💶 '+G.budget.toFixed(1)+' م';$('tM').textContent='الروح '+G.morale+'%';
+ ({home:rHome,squad:rSquad,table:rTable,market:rMarket,match:rMatch})[TAB]()}
+function go(t){if(MS&&!MS.done&&t!=='match'&&MS.min>0&&MS.timer)pause();TAB=t;render();$('main').scrollTop=0}
+function fitC(f){return f>75?'#3ecf8e':f>45?'#f0a53c':'#e8606a'}
+function rHome(){const f=fixture(),t=table(),pos=t.findIndex(x=>x[0]==='الأهلي')+1,me=G.tbl['الأهلي'];
+ if(G.over){const o=G.over;$('main').innerHTML='<div class="card"><h2>نهاية الموسم '+G.season+'</h2><div style="font-size:22px">خلصت الدوري في المركز <b>'+o.pos+'</b> بـ '+me.pts+' نقطة '+(o.pos===1?'🏆 بطل الدوري!':o.pos<=2?'- الإدارة راضية':'- الإدارة مش راضية')+'</div><p class="mu">ألقاب: '+G.titles+'</p><button class="btn pri big" onclick="newSeason()">موسم جديد</button></div>'+histCard();return}
+ const s=strength(G.lineup,G.form,G.tac),os=oppStr(f.opp),derby=f.opp==='الزمالك';
+ $('main').innerHTML='<div class="g3"><div><div class="card"><h2>الماتش الجاي '+(derby?'🔥 القمة':'')+'</h2><div class="score" style="font-size:24px"><span>'+(f.home?'الأهلي':f.opp)+'</span><small>ضد</small><span>'+(f.home?f.opp:'الأهلي')+'</span></div><div class="mu" style="text-align:center">'+(f.home?'على ملعبك':'بره ملعبك')+' · قوة الخصم '+Math.round((os.atk+os.def)/2)+' · قوة فريقك '+Math.round((s.atk+s.def)/2)+'</div><div style="text-align:center;margin-top:10px"><button class="btn pri big" onclick="startMatch()">ابدأ الماتش</button></div></div>'
+ +'<div class="card"><h2>خطة اللعب</h2><div class="row"><select onchange="G.form=this.value;autoLineup();save();render()">'+Object.keys(FORM).map(k=>'<option '+(k===G.form?'selected':'')+'>'+k+'</option>').join('')+'</select><select onchange="G.tac=this.value;save()">'+Object.entries(TAC).map(([k,v])=>'<option value="'+k+'" '+(k===G.tac?'selected':'')+'>'+v[0]+'</option>').join('')+'</select><button class="btn" onclick="autoLineup();save();render()">تشكيلة تلقائية</button></div><p class="mu">تغيير التكتيك بيأثر على الهجوم والدفاع. الإرهاق والإصابات بتأثر على التشكيلة، فريّح اللاعيبة التعبانين.</p></div>'
+ +(G.last?'<div class="card"><h2>آخر ماتش</h2>'+lastHtml()+'</div>':'')+'</div><div><div class="card"><h2>الترتيب: '+pos+' من 18</h2><div style="font-size:18px">'+me.pts+' نقطة · '+me.w+' فوز '+me.d+' تعادل '+me.l+' خسارة</div><div class="mu">أهداف '+me.gf+':'+me.ga+'</div><div class="mu" style="margin-top:6px">هدف الإدارة: المركز الأول أو الثاني</div></div>'+topCard()+'</div></div>'}
+function lastHtml(){const l=G.last;return '<div style="font-size:18px">'+(l.f.home?'الأهلي '+l.gm+' - '+l.go+' '+l.f.opp:l.f.opp+' '+l.go+' - '+l.gm+' الأهلي')+' '+({w:'✅',d:'➖',l:'❌'})[l.res]+'</div><div class="mu">'+(l.sc.length?'الأهداف: '+l.sc.map(x=>x[1]+' '+x[0]+"'").join('، '):'')+'</div>'+(l.hurt.length?'<div class="mu" style="color:#ff8a92">إصابات: '+l.hurt.join('، ')+'</div>':'')+'<div class="mu">إيراد الماتش: '+l.inc+' م</div>'}
+function topCard(){const sc=[...G.squad].filter(p=>p.g+p.a>0).sort((a,b)=>b.g-a.g||b.a-a.a).slice(0,5);return '<div class="card"><h2>الهدافين</h2>'+(sc.length?sc.map(p=>'<div class="pr" style="grid-template-columns:1fr 50px 50px"><span>'+p.n+'</span><span>⚽ '+p.g+'</span><span class="mu">🅰️ '+p.a+'</span></div>').join(''):'<div class="mu">لسه ما حدش سجل.</div>')+'</div>'}
+function histCard(){return G.hist.length?'<div class="card"><h2>تاريخك</h2>'+G.hist.map(h=>'<div>موسم '+h.s+': المركز '+h.pos+' ('+h.pts+' نقطة)</div>').join('')+'</div>':''}
+function pRow(p,slot,extra,click){const e=Math.round(eff(p,slot));return '<div class="pr '+(p.inj?'dim':'')+'" '+(click?'onclick="'+click+'"':'')+'><span class="ps '+p.pos+'">'+p.pos+'</span><div><div>'+p.n+(p.inj?' 🤕'+p.inj:'')+'</div><div class="mu">عمر '+p.age+' · '+(p.g?'⚽'+p.g+' ':'')+(p.a?'🅰️'+p.a+' ':'')+'</div><div class="fit"><i style="width:'+p.fit+'%;background:'+fitC(p.fit)+'"></i></div></div><div class="r">'+p.r+'</div><div class="r" style="color:'+fitC(p.fit)+'">'+e+'</div>'+(extra||'')+'</div>'}
+function rSquad(){fixLineup();const F=FORM[G.form],sl=F.s,s=strength(G.lineup,G.form,G.tac);
+ const pitch='<div class="pitch">'+sl.map(([x,y,pos],i)=>{const p=byId(G.lineup[i]);return '<div class="sl '+(SEL===i?'sel':'')+'" style="left:'+(100-x)+'%;top:'+y+'%" onclick="SEL='+(SEL===i?'null':i)+';render()"><b>'+p.n.split(' ').slice(-1)[0]+'</b>'+pos+' · '+Math.round(eff(p,pos))+'</div>'}).join('')+'</div>';
+ const inXI=new Set(G.lineup);let list=[...G.squad].sort((a,b)=>(SEL!==null?eff(b,sl[SEL][2])-eff(a,sl[SEL][2]):b.r-a.r));
+ $('main').innerHTML='<div class="g2" style="grid-template-columns:1.2fr 1fr"><div><div class="card"><div class="row" style="margin-bottom:8px"><select onchange="G.form=this.value;autoLineup();save();render()">'+Object.keys(FORM).map(k=>'<option '+(k===G.form?'selected':'')+'>'+k+'</option>').join('')+'</select><select onchange="G.tac=this.value;save()">'+Object.entries(TAC).map(([k,v])=>'<option value="'+k+'" '+(k===G.tac?'selected':'')+'>'+v[0]+'</option>').join('')+'</select><button class="btn" onclick="autoLineup();SEL=null;save();render()">تلقائي</button></div>'+pitch+'<div class="mu" style="margin-top:6px">هجوم '+Math.round(s.atk)+' · وسط '+Math.round(s.mid)+' · دفاع '+Math.round(s.def)+'. اضغط مركز ثم اضغط لاعب علشان تبدله.</div></div></div>'
+ +'<div class="card" style="max-height:78vh;overflow:auto"><h2>'+(SEL!==null?'اختار لاعب لمركز '+sl[SEL][2]:'اللاعيبة ('+G.squad.length+')')+'</h2><div class="mu pr" style="grid-template-columns:34px 1fr 40px 46px"><span></span><span></span><span>تقييم</span><span>فعلي</span></div>'+list.map(p=>pRow(p,SEL!==null?sl[SEL][2]:null,(inXI.has(p.id)?'':''),'pickP(\''+p.id+'\')')).join('')+'</div></div>'}
+function pickP(id){if(SEL===null)return;const p=byId(id);if(p.inj){return}const old=G.lineup[SEL],j=G.lineup.indexOf(id);if(j>=0)G.lineup[j]=old;G.lineup[SEL]=id;SEL=null;save();render()}
+function rTable(){const t=table();$('main').innerHTML='<div class="card"><h2>جدول الدوري المصري</h2><table><tr><th>#</th><th>الفريق</th><th>لعب</th><th>ف</th><th>ت</th><th>خ</th><th>له</th><th>عليه</th><th>نقاط</th></tr>'+t.map(([n,x],i)=>'<tr class="'+(n==='الأهلي'?'me ':'')+(i<2?'top':'')+'"><td>'+(i+1)+'</td><td>'+n+'</td><td>'+x.p+'</td><td>'+x.w+'</td><td>'+x.d+'</td><td>'+x.l+'</td><td>'+x.gf+'</td><td>'+x.ga+'</td><td><b>'+x.pts+'</b></td></tr>').join('')+'</table></div>'}
+let MF='ALL',MSORT='fx';
+function powerOf(sq){const cp=sq.map(p=>Object.assign({},p,{fit:100,inj:0}));const sl=FORM[G.form].s,used=new Set(),L={GK:[],DEF:[],MID:[],FWD:[]};
+ sl.forEach(([x,y,pos])=>{let best=null,bv=-1;cp.forEach(p=>{if(used.has(p.id))return;const e=eff(p,pos);if(e>bv){bv=e;best=p}});if(best){used.add(best.id);L[pos].push(bv)}});
+ const av=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:50,T=TAC[G.tac],F=FORM[G.form];
+ const atk=(av(L.FWD)*.55+av(L.MID)*.35+av(L.DEF)*.1)*T[1]+F.a,def=(av(L.DEF)*.5+av(L.MID)*.2+av(L.GK)*.3)*T[2]+F.d;return(atk+def)/2}
+const sellPrice=p=>Math.round(val(p.r)*.75*10)/10;
+function dTxt(d,sell){if(Math.abs(d)<.05)return '<span class="mu">'+(sell?'مش بيفرق':'احتياطي')+'</span>';const x=Math.round(d*10)/10;return x>0?'<b style="color:#3ecf8e">▲ +'+x+'</b>':x<0?'<b style="color:#e8606a">▼ '+x+'</b>':'<b class="mu">= 0</b>'}
+function rMarket(){const base=powerOf(G.squad);const flt=p=>MF==='ALL'||p.pos===MF;
+ const mk=G.market.map((p,i)=>({p,i,d:powerOf([...G.squad,p])-base})).filter(x=>flt(x.p));
+ const sl=G.squad.map(p=>({p,d:powerOf(G.squad.filter(q=>q!==p))-base})).filter(x=>flt(x.p));
+ if(MSORT==='fx'){mk.sort((a,b)=>b.d-a.d);sl.sort((a,b)=>b.d-a.d)}else if(MSORT==='r'){mk.sort((a,b)=>b.p.r-a.p.r);sl.sort((a,b)=>b.p.r-a.p.r)}else{mk.sort((a,b)=>a.p.price-b.p.price);sl.sort((a,b)=>sellPrice(a.p)-sellPrice(b.p))}
+ const bar='<div class="card"><div class="row"><div><div class="mu">الميزانية</div><b style="font-size:22px">'+G.budget.toFixed(1)+' م</b></div><div><div class="mu">قوة الفريق (أفضل تشكيلة بلاعيبة جاهزين)</div><b style="font-size:22px;color:var(--gd)">'+base.toFixed(1)+'</b></div><div><div class="mu">اللاعيبة</div><b style="font-size:22px">'+G.squad.length+'/30</b></div></div>'
+  +'<div class="row" style="margin-top:8px">'+[['ALL','الكل'],['GK','حراس'],['DEF','دفاع'],['MID','وسط'],['FWD','هجوم']].map(x=>'<button class="btn '+(MF===x[0]?'pri':'')+'" onclick="MF=\''+x[0]+'\';render()">'+x[1]+'</button>').join('')+'<select onchange="MSORT=this.value;render()"><option value="fx" '+(MSORT==='fx'?'selected':'')+'>الأكثر تأثيرا</option><option value="r" '+(MSORT==='r'?'selected':'')+'>التقييم</option><option value="p" '+(MSORT==='p'?'selected':'')+'>السعر</option></select></div>'
+  +'<div class="mu" style="margin-top:6px">التأثير = فرق قوة الفريق لو اشتريت أو بعت اللاعب، بعد ما اللعبة تختار أحسن تشكيلة ليك. الدخل بعد كل ماتش حوالي ٢ إلى ٣ م. السوق بيتجدد كل جولة.</div></div>';
+ const buyRow=x=>{const p=x.p;const ok=p.price<=G.budget&&G.squad.length<30;return '<div class="pr" style="grid-template-columns:34px 1fr 40px 90px"><span class="ps '+p.pos+'">'+p.pos+'</span><div><div>'+p.n+(p.young?' <span class="mu">موهبة</span>':'')+'</div><div class="mu">عمر '+p.age+'</div></div><div class="r">'+p.r+'</div><div style="text-align:center;font-size:13px">'+dTxt(x.d)+'</div><button class="btn pri" style="grid-column:1/-1;margin:2px 0 6px" id="b'+p.id+'" '+(ok?'':'disabled')+' onclick="buy('+x.i+')">شراء بـ '+p.price+' م'+(ok?'':(p.price>G.budget?' (الميزانية مش كفاية)':' (الفريق كامل)'))+'</button></div>'};
+ const sellRow=x=>{const p=x.p;return '<div class="pr" style="grid-template-columns:34px 1fr 40px 90px"><span class="ps '+p.pos+'">'+p.pos+'</span><div><div>'+p.n+(p.inj?' 🤕':'')+'</div><div class="mu">عمر '+p.age+' · ⚽'+p.g+'</div></div><div class="r">'+p.r+'</div><div style="text-align:center;font-size:13px">'+dTxt(x.d,1)+'</div><button class="btn" style="grid-column:1/-1;margin:2px 0 6px" id="s'+p.id+'" onclick="sellP(\''+p.id+'\')">بيع بـ '+sellPrice(p)+' م</button></div>'};
+ const lg=(G.tlog||[]).slice(0,5).map(t=>'<div class="mu">'+t+'</div>').join('');
+ $('main').innerHTML=bar+'<div class="g2"><div class="card"><h2>شراء ('+mk.length+')</h2>'+(mk.map(buyRow).join('')||'<div class="mu">مفيش لاعيبة في المركز ده دلوقتي.</div>')+'</div><div class="card"><h2>بيع (٧٥٪ من القيمة)</h2>'+sl.map(sellRow).join('')+(lg?'<h2 style="margin-top:12px">آخر الصفقات</h2>'+lg:'')+'</div></div>'}
+function buy(i){const p=G.market[i];if(!p||p.price>G.budget||G.squad.length>=30)return;const b=$('b'+p.id);
+ if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='تأكيد الشراء بـ '+p.price+' م؟ اضغط تاني';setTimeout(()=>{if(b&&b.dataset.c==='1'){b.dataset.c='';b.textContent='شراء بـ '+p.price+' م'}},3000);return}
+ G.budget=Math.round((G.budget-p.price)*10)/10;(G.tlog=G.tlog||[]).unshift('اشتريت '+p.n+' بـ '+p.price+' م');delete p.price;delete p.young;G.market.splice(i,1);G.squad.push(p);save();render()}
+function sellP(id){const b=$('s'+id),p=byId(id);if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='تأكيد البيع بـ '+sellPrice(p)+' م؟ اضغط تاني';setTimeout(()=>{if(b&&b.dataset.c==='1'){b.dataset.c='';b.textContent='بيع بـ '+sellPrice(p)+' م'}},3000);return}
+ const cnt=G.squad.filter(q=>q.pos===p.pos).length,need={GK:2,DEF:5,MID:5,FWD:3}[p.pos];if(cnt<=need){b.textContent='لازم تسيب '+need+' على الأقل في المركز ده';b.dataset.c='';return}
+ G.budget=Math.round((G.budget+sellPrice(p))*10)/10;(G.tlog=G.tlog||[]).unshift('بعت '+p.n+' بـ '+sellPrice(p)+' م');G.squad=G.squad.filter(q=>q.id!==id);G.lineup=G.lineup.map(x=>x===id?'x':x);fixLineup();save();render()}
+function rMatch(){if(!MS||MS.done&&G.last&&MS.f!==fixture()&&false){}
+ if(!MS){$('main').innerHTML='<div class="card"><h2>الماتش</h2><div class="mu">ابدأ الماتش من الرئيسية.</div><button class="btn pri" onclick="go(\'home\')">رجوع</button></div>';return}
+ $('main').innerHTML='<div id="mm"></div>';renderMatch()}
+function renderMatch(){const m=MS;if(TAB!=='match'||!$('mm'))return;const f=m.f;const H=f.home?'الأهلي':f.opp,A=f.home?f.opp:'الأهلي',gh=f.home?m.gm:m.go,ga=f.home?m.go:m.gm;
+ const tot0=m.pos[0]+m.pos[1]||1;const p0=Math.round(m.pos[0]/tot0*100);
+ let ctl='';if(m.done){ctl='<button class="btn pri big" onclick="MS=null;'+"G.over?go('home'):go('home')"+'">كمّل</button>'}
+ else if(m.min===0)ctl='<button class="btn pri big" onclick="MS.paused=false;runLoop();renderMatch()">ضرب الحكم صافرة البداية</button>';
+ else if(m.paused&&m.half===2&&m.min===45)ctl=subsUi();
+ else ctl='<div class="row"><button class="btn" onclick="MS.paused=false;MS.speed=1;runLoop()">عادي</button><button class="btn" onclick="MS.paused=false;MS.speed=4;runLoop()">سريع</button><button class="btn" onclick="skip()">تخطي للنهاية</button></div>';
+ $('mm').innerHTML='<div class="card"><div class="score"><span>'+H+'</span><span style="color:var(--gd)">'+gh+' - '+ga+'</span><span>'+A+'</span></div><div class="mu" style="text-align:center">الدقيقة '+m.min+'</div><div class="bar"><i style="width:'+(m.min/90*100)+'%"></i></div>'
+ +'<div class="row" style="justify-content:center;margin-top:6px" ><span class="mu">تسديدات الأهلي '+m.sh[0]+' - '+m.sh[1]+' · استحواذ '+p0+'%-'+(100-p0)+'%</span></div></div>'
+ +'<div class="g2" style="grid-template-columns:1.4fr 1fr"><div class="card feed" id="fd">'+[...m.feed].reverse().map(x=>'<div class="'+x[0]+'">'+x[1]+'</div>').join('')+'</div><div class="card">'+ctl+(m.done?'<div style="margin-top:10px">'+lastHtml()+'</div>':'')+'</div></div>'}
+function skip(){MS.paused=false;while(!MS.done&&!MS.paused)stepMin();renderMatch()}
+function subsUi(){const m=MS;const sl=FORM[G.form].s;const bench=G.squad.filter(p=>!G.lineup.includes(p.id)&&!p.inj).sort((a,b)=>b.r-a.r);
+ return '<h2>استراحة: تبديلات ('+m.subs+'/3)</h2><div class="row"><select id="so">'+G.lineup.map((id,i)=>'<option value="'+i+'">'+byId(id).n+' ('+sl[i][2]+')</option>').join('')+'</select><select id="si">'+bench.map(p=>'<option value="'+p.id+'">'+p.n+' ('+p.pos+' '+p.r+')</option>').join('')+'</select><button class="btn" onclick="doSub()" '+(m.subs>=3?'disabled':'')+'>بدّل</button></div><div class="row" style="margin-top:8px"><select onchange="G.tac=this.value">'+Object.entries(TAC).map(([k,v])=>'<option value="'+k+'" '+(k===G.tac?'selected':'')+'>'+v[0]+'</option>').join('')+'</select><button class="btn pri big" onclick="MS.paused=false;MS.feed.push([\'\',\'▶ بداية الشوط التاني\']);runLoop();renderMatch()">كمّل الماتش</button></div>'}
+function doSub(){const i=+$('so').value,id=$('si').value;if(!id||MS.subs>=3)return;const out=byId(G.lineup[i]),inn=byId(id);G.lineup[i]=id;out.fit=Math.max(10,out.fit-6);MS.subs++;MS.feed.push(['',"🔄 تبديل: دخل "+inn.n+" وخرج "+out.n]);save();renderMatch()}
+window.onBack=()=>{if(TAB!=='home'){go('home');return true}return false};
+if(!G||!G.lineup||!G.fx)newGame();else if(G.fx[G.round]===undefined&&!G.over)endSeason();
+render();
+</script></body></html>
