@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>طرنيب حرفوشة</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+html,body{margin:0;height:100%;background:#160c05;overflow:hidden;font-family:"Noto Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;color:#f6e7c8}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.ov{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(16,8,3,.72);z-index:5}
+.ov.on{display:flex}
+.panel{background:linear-gradient(#4a2a14,#2e1a0c);border:3px solid #c9a24d;border-radius:18px;padding:14px 24px;box-shadow:0 10px 40px #000a,inset 0 0 0 2px #00000055;max-height:94vh;overflow:auto;text-align:center;min-width:min(520px,92vw)}
+h1{margin:0;font-size:clamp(32px,8.5vh,60px);color:#ffd36b;text-shadow:0 3px 0 #6b3e00,0 6px 14px #000a;letter-spacing:1px}
+h2{margin:0 0 8px;color:#ffd36b;font-size:clamp(19px,4.8vh,29px)}
+.sub{margin:2px 0 10px;color:#e8cf9a;font-size:clamp(13px,3.1vh,18px)}
+.btn{display:block;width:100%;margin:8px 0;padding:10px 18px;font:inherit;font-size:clamp(16px,3.8vh,22px);font-weight:700;color:#2b1704;background:linear-gradient(#ffe08a,#e2a93a);border:2px solid #7a4d10;border-radius:14px;box-shadow:0 4px 0 #7a4d10;cursor:pointer}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #7a4d10}
+.btn.alt{background:linear-gradient(#8a6a46,#5e4228);color:#f6e7c8;border-color:#2c1a0a;box-shadow:0 4px 0 #2c1a0a}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 0;font-size:clamp(14px,3.4vh,20px)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.chip{padding:6px 12px;border-radius:999px;border:2px solid #c9a24d;background:#2a1709;color:#f6e7c8;font:inherit;font-size:inherit;cursor:pointer}
+.chip.on{background:#ffd36b;color:#2b1704;font-weight:700}
+.chip:disabled{opacity:.35;cursor:default}
+.pair{display:flex;gap:10px}.pair .btn{margin:6px 0}
+.rules{text-align:right;font-size:clamp(13px,3.2vh,17px);line-height:1.65;max-width:660px}
+.rules li{margin-bottom:4px}
+.rules b{color:#ffd36b}
+#hud{position:fixed;top:6px;inset-inline-start:8px;z-index:3;display:none;gap:8px}
+#hud button{font:inherit;font-size:clamp(13px,3.1vh,17px);padding:6px 14px;border-radius:12px;border:2px solid #c9a24d;background:#2a1709cc;color:#ffd36b;font-weight:700}
+#score{position:fixed;top:6px;left:50%;transform:translateX(-50%);z-index:3;display:none;gap:14px;background:#2a1709cc;border:2px solid #c9a24d;border-radius:14px;padding:5px 16px;font-size:clamp(13px,3.2vh,18px);white-space:nowrap}
+#score b{color:#ffd36b}
+#tip{position:fixed;left:50%;bottom:26.5%;transform:translateX(-50%);background:#000a;color:#ffe9b0;padding:5px 18px;border-radius:999px;font-size:clamp(12px,3vh,17px);display:none;z-index:4;pointer-events:none;max-width:60vw;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#toast{position:fixed;left:50%;bottom:26%;transform:translateX(-50%);background:#000c;color:#ffe9b0;padding:8px 20px;border-radius:16px;font-size:clamp(14px,3.6vh,20px);display:none;z-index:4;pointer-events:none;max-width:88vw;text-align:center}
+#toast b{color:#ffd36b}
+.big{font-size:clamp(24px,6.5vh,42px);color:#ffd36b;margin:0 0 6px}
+table{margin:8px auto;border-collapse:collapse;font-size:clamp(14px,3.3vh,19px)}td,th{padding:3px 14px;border-bottom:1px solid #c9a24d55}
+.small{font-size:clamp(12px,2.8vh,15px);color:#d9bf8a}
+.suitbtn{font-size:clamp(34px,9vh,58px)!important;padding:6px 22px!important}
+</style></head><body>
+<canvas id="c"></canvas>
+<div id="hud"><button id="bMenu">⏸ قائمة</button></div>
+<div id="score"></div>
+<div id="tip"></div>
+<div id="toast"></div>
+
+<div id="menu" class="ov on"><div class="panel">
+  <h1>طرنيب حرفوشة</h1>
+  <div class="sub">كوتشينة بلدي 🃏 أنت وحرفوشة ضد عنترة وشلمو</div>
+  <button class="btn" id="mNew">ماتش جديد</button>
+  <button class="btn" id="mResume" style="display:none">كمّل الماتش الواقف</button>
+  <div class="pair"><button class="btn alt" id="mSet">الإعدادات</button><button class="btn alt" id="mHow">طريقة اللعب</button></div>
+  <div class="small" id="statline"></div>
+</div></div>
+
+<div id="settings" class="ov"><div class="panel">
+  <h2>الإعدادات</h2>
+  <div class="row"><span>الفوز عند</span><span class="chips" data-k="target" data-t="n"><button class="chip" data-v="31">٣١</button><button class="chip" data-v="41">٤١</button><button class="chip" data-v="61">٦١</button></span></div>
+  <div class="row"><span>مستوى الكمبيوتر</span><span class="chips" data-k="level" data-t="n"><button class="chip" data-v="0">سهل</button><button class="chip" data-v="1">عادي</button><button class="chip" data-v="2">محترف</button></span></div>
+  <div class="row"><span>سرعة اللعب</span><span class="chips" data-k="speed" data-t="n"><button class="chip" data-v="0">هادي</button><button class="chip" data-v="1">عادي</button><button class="chip" data-v="2">سريع</button></span></div>
+  <div class="row"><span>الصوت</span><span class="chips" data-k="sound" data-t="n"><button class="chip" data-v="1">شغال</button><button class="chip" data-v="0">مكتوم</button></span></div>
+  <div class="row"><span>المساعدة (لمّحلي)</span><span class="chips" data-k="hint" data-t="n"><button class="chip" data-v="1">أيوه</button><button class="chip" data-v="0">لا</button></span></div>
+  <div class="row"><span>لون ظهر الكروت</span><span class="chips" data-k="back" data-t="s"><button class="chip" data-v="red">أحمر</button><button class="chip" data-v="blue">أزرق</button><button class="chip" data-v="green">أخضر</button></span></div>
+  <button class="btn" id="sBack">رجوع</button>
+</div></div>
+
+<div id="how" class="ov"><div class="panel">
+  <h2>طريقة لعب الطرنيب</h2>
+  <ol class="rules">
+    <li><b>الفرق:</b> 4 لاعبين، أنت وحرفوشة فريق ضد عنترة وشلمو. كل واحد ياخد 13 ورقة.</li>
+    <li><b>المزايدة (الطلب):</b> كل واحد بالدور يقول رقم من 7 لحد 13: عدد اللفات اللي واثق إن فريقه هياخدها. اللي يقول رقم أكبر يكسب الطلب، ومش حابب تزايد قول "باس".</li>
+    <li><b>الطرنيب:</b> اللي كسب الطلب يختار "الطرنيب": النوع اللي بقى أقوى من كل الأنواع. أي ورقة طرنيب تكسب أي ورقة تانية.</li>
+    <li><b>اللعب:</b> اللي على يمين صاحب الطلب يلعب أول ورقة. كل واحد لازم ينزل <b>نفس النوع</b> لو معاه. لو مش معاك، تقدر تنزل طرنيب وتكسب اللفة، أو أي ورقة ترميها.</li>
+    <li><b>كسب اللفة:</b> أكبر ورقة من النوع اللي اتلعب تكسب، إلا لو حد لعب طرنيب: ساعتها أكبر طرنيب يكسب. اللي يكسب اللفة يلعب أول ورقة في اللي بعدها.</li>
+    <li><b>النقط:</b> لو فريق صاحب الطلب جاب اللفات اللي قال عليها أو أكتر، ياخد نقط عدد لفاته. لو جاب أقل، يتخصم منه الرقم اللي قاله. الفريق التاني بياخد نقط لفاته عادي.</li>
+    <li><b>الفوز:</b> أول فريق يوصل للرقم المتفق عليه (٤١ مثلاً) يكسب الماتش.</li>
+  </ol>
+  <div class="sub">قوت الورق: A (الآص) أقوى حاجة، بعده K (الكة)، Q (البنت)، J (الولد)، وبعدين 10 لحد 2.</div>
+  <button class="btn" id="hBack">فهمت، يلا</button>
+</div></div>
+
+<div id="bidov" class="ov"><div class="panel">
+  <h2>المزايدة</h2>
+  <div class="sub" id="bidState"></div>
+  <div class="sub" id="bidHint" style="color:#ffe08a"></div>
+  <div class="chips" id="bidChips"></div>
+  <button class="btn alt" id="bPass">باس</button>
+</div></div>
+
+<div id="trumpov" class="ov"><div class="panel">
+  <h2>اختار الطرنيب</h2>
+  <div class="sub" id="trumpHint"></div>
+  <div class="chips" id="trumpChips">
+    <button class="chip suitbtn" data-v="S">♠<br><span class="small">سباتي</span></button>
+    <button class="chip suitbtn" data-v="H" style="color:#ff7b7b">♥<br><span class="small">قلوب</span></button>
+    <button class="chip suitbtn" data-v="D" style="color:#ff7b7b">♦<br><span class="small">ديناري</span></button>
+    <button class="chip suitbtn" data-v="C">♣<br><span class="small">بستوني</span></button>
+  </div>
+</div></div>
+
+<div id="roundov" class="ov"><div class="panel">
+  <div class="big" id="roundTitle"></div>
+  <table id="roundTable"></table>
+  <div class="sub" id="roundNote"></div>
+  <button class="btn" id="rNext">التوزيعة الجاية</button>
+</div></div>
+
+<div id="matchov" class="ov"><div class="panel">
+  <div class="big" id="matchTitle"></div>
+  <div class="sub" id="matchNote"></div>
+  <button class="btn" id="mAgain">ماتش جديد</button>
+  <button class="btn alt" id="mMenu">القايمة الرئيسية</button>
+</div></div>
+
+<script>/* Tarneeb engine — pure logic, no DOM. Loaded in browser (window.TarEngine) and node (module.exports). */
+(function (root) {
+'use strict';
+var SUITS = ['S', 'H', 'D', 'C'];           // سباتي قلوب ديناري بستوني
+var SUIT_AR = { S: 'سباتي', H: 'قلوب', D: 'ديناري', C: 'بستوني' };
+function suitIdx(s) { return SUITS.indexOf(s); }
+function makeDeck() { var d = []; for (var s = 0; s < 4; s++) for (var r = 2; r <= 14; r++) d.push({ s: SUITS[s], r: r, id: s * 15 + r }); return d; }
+function shuffle(a, rng) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(rng() * (i + 1)), x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
+function next(seat) { return (seat + 1) % 4; }
+function teamOf(seat) { return seat % 2; }      // 0+2 فريق، 1+3 فريق
+function sortHand(h) { h.sort(function (a, b) { return suitIdx(a.s) - suitIdx(b.s) || b.r - a.r; }); }
+
+// deal: 13 each, first card to the right of the dealer
+function newRound(rng, dealer) {
+  var d = shuffle(makeDeck(), rng), hands = [[], [], [], []], p = next(dealer);
+  for (var i = 0; i < 52; i++) { hands[p].push(d[i]); p = next(p); }
+  hands.forEach(sortHand);
+  return {
+    hands: hands, dealer: dealer, phase: 'bid',
+    bids: [],                 // {seat, bid} bid=0 -> pass
+    highBid: 0, highSeat: -1, passCount: 0,
+    turn: next(dealer),       // bidding starts right of dealer
+    trump: null, declarer: -1, leadSeat: -1,
+    trick: [],                // {seat, card}
+    tricks: [0, 0],           // per team
+    taken: [[], []],          // won tricks (arrays of 4-card arrays) per team
+    voids: [{}, {}, {}, {}],  // voids[seat][suit]=1 once a seat fails to follow
+    over: false, result: null
+  };
+}
+
+// ---------- bidding ----------
+function suitLens(hand) { var L = { S: 0, H: 0, D: 0, C: 0 }; hand.forEach(function (c) { L[c.s]++; }); return L; }
+function handEval(hand) {
+  // rough trick estimate per suit assuming it is trump
+  var best = { est: 0, suit: 'S' };
+  SUITS.forEach(function (s) {
+    var mine = hand.filter(function (c) { return c.s === s; });
+    var others = hand.filter(function (c) { return c.s !== s; });
+    var est = 0;
+    mine.forEach(function (c) { if (c.r === 14) est += 1; else if (c.r === 13) est += mine.length >= 2 ? 0.85 : 0.4; else if (c.r === 12) est += mine.length >= 3 ? 0.6 : 0.2; });
+    if (mine.length >= 5) est += (mine.length - 4) * 0.9;        // long trump ruffs
+    others.forEach(function (c) { if (c.r === 14) est += 0.9; else if (c.r === 13) est += 0.3; });
+    var bySuit = {};
+    others.forEach(function (c) { bySuit[c.s] = (bySuit[c.s] || 0) + 1; });
+    Object.keys(bySuit).forEach(function (os) { if (bySuit[os] <= 1 && mine.length >= 4) est += 0.5; }); // short side suit + trump length
+    if (est > best.est) { best = { est: est, suit: s }; }
+  });
+  return best;
+}
+function aiBid(st, seat, level, rng) {
+  var hand = st.hands[seat], ev = handEval(hand), est = ev.est * 1.7; // raw winner estimate -> tarneeb scale
+  if (level === 0) est += (rng() - 0.5) * 3.4;                   // سهل: noisy
+  else if (level === 1) est += (rng() - 0.5) * 1.2;              // عادي
+  else est += 0.4;                                               // محترف: backs itself
+  var want = Math.round(est);
+  var need = st.highBid > 0 ? st.highBid + 1 : 7;
+  if (want < need) return 0;
+  if (want > 13) want = 13;
+  // don't jump more than +1 over what is needed unless very strong (pro bids its hand)
+  if (level < 2 && want > need + 1) want = need + (rng() < 0.3 ? 1 : 0);
+  return Math.max(need, Math.min(13, want));
+}
+function applyBid(st, seat, bid) {
+  if (st.phase !== 'bid' || seat !== st.turn) throw new Error('not your bid');
+  if (bid > 0 && (bid < 7 || bid > 13 || bid <= st.highBid)) throw new Error('illegal bid');
+  st.bids.push({ seat: seat, bid: bid });
+  if (bid > 0) { st.highBid = bid; st.highSeat = seat; st.passCount = 0; }
+  else st.passCount++;
+  // bidding ends when a bid exists and 3 passed after it, or all 4 passed (redeal handled by caller)
+  if (st.highSeat >= 0 && st.passCount >= 3) {
+    st.phase = 'trump'; st.declarer = st.highSeat; st.turn = st.highSeat;
+  } else if (st.highSeat < 0 && st.passCount >= 4) {
+    st.phase = 'allpass';
+  } else st.turn = next(seat);
+}
+function chooseTrump(hand) { return handEval(hand).suit; }
+function setTrump(st, suit) {
+  if (st.phase !== 'trump') throw new Error('not trump phase');
+  st.trump = suit; st.phase = 'play';
+  st.leadSeat = next(st.declarer);   // right of the declarer leads
+  st.turn = st.leadSeat;
+}
+
+// ---------- play ----------
+function legalPlays(st, seat) {
+  var h = st.hands[seat];
+  if (!st.trick.length) return h.slice();
+  var led = st.trick[0].card.s, fol = h.filter(function (c) { return c.s === led; });
+  return fol.length ? fol : h.slice();
+}
+function cardBeats(a, b, led, trump) {
+  // does card a beat card b (b currently best)?
+  if (a.s === b.s) return a.r > b.r;
+  if (a.s === trump && b.s !== trump) return true;
+  return false;
+}
+function currentWinner(trick, trump) {
+  var led = trick[0].card.s, w = 0;
+  for (var i = 1; i < trick.length; i++) if (cardBeats(trick[i].card, trick[w].card, led, trump)) w = i;
+  return w;
+}
+function trickWinnerSeat(trick, trump) { return trick[currentWinner(trick, trump)].seat; }
+function applyPlay(st, seat, card) {
+  if (st.phase !== 'play' || seat !== st.turn) throw new Error('not your turn');
+  var legal = legalPlays(st, seat);
+  if (legal.indexOf(card) < 0) throw new Error('must follow suit');
+  var h = st.hands[seat]; h.splice(h.indexOf(card), 1);
+  if (st.trick.length && card.s !== st.trick[0].card.s) st.voids[seat][st.trick[0].card.s] = 1;
+  st.trick.push({ seat: seat, card: card });
+  if (st.trick.length === 4) {
+    var w = trickWinnerSeat(st.trick, trump0(st));
+    st.tricks[teamOf(w)]++;
+    st.taken[teamOf(w)].push(st.trick.map(function (p) { return p.card; }));
+    st.lastTrick = { cards: st.trick, winner: w };
+    st.trick = []; st.turn = w;
+    if (!st.hands[0].length) return finish(st);
+  } else st.turn = next(seat);
+  return null;
+}
+function trump0(st) { return st.trump; }
+function finish(st) {
+  st.over = true; st.phase = 'over';
+  var dt = teamOf(st.declarer), made = st.tricks[dt] >= st.highBid;
+  var pts = [0, 0];
+  if (made) pts[dt] = st.tricks[dt]; else pts[dt] = -st.highBid;
+  pts[1 - dt] = st.tricks[1 - dt];
+  st.result = { made: made, points: pts, declTeam: dt, declTricks: st.tricks[dt], otherTricks: st.tricks[1 - dt], bid: st.highBid, trump: st.trump, declarer: st.declarer };
+  return st.result;
+}
+
+// ---------- play AI ----------
+function aiPlay(st, seat, level, rng) {
+  var legal = legalPlays(st, seat);
+  if (legal.length === 1) return legal[0];
+  if (level === 0) return legal[Math.floor(rng() * legal.length)];
+  var trump = st.trump, trick = st.trick, led = trick.length ? trick[0].card.s : null;
+  var low = legal.slice().sort(function (a, b) { return (a.s === trump ? 100 : 0) + a.r - ((b.s === trump ? 100 : 0) + b.r); });
+  if (!trick.length) return leadCard(st, seat, legal, level, rng);
+  var wIdx = currentWinner(trick, trump), wSeat = trick[wIdx].seat, partnerWinning = (teamOf(wSeat) === teamOf(seat));
+  var canBeat = legal.filter(function (c) { return cardBeats(c, trick[wIdx].card, led, trump); });
+  if (partnerWinning) {
+    if (level >= 2) {
+      // محترف: don't overtake partner unless trick is huge or we are nearly done
+      var pts = trick.reduce(function (s, p) { return s + (p.card.r >= 11 ? 1 : 0); }, 0);
+      if (st.hands[seat].length <= 3 && canBeat.length) return lowestOf(canBeat);
+      return lowestOf(legal.filter(function (c) { return !cardBeats(c, trick[wIdx].card, led, trump); }).concat([low[0]]));
+    }
+    return low[0];
+  }
+  if (canBeat.length) {
+    if (level >= 2) {
+      // win as cheaply as possible; prefer non-trump winners
+      var nt = canBeat.filter(function (c) { return c.s !== trump; });
+      return lowestOf(nt.length ? nt : canBeat);
+    }
+    return lowestOf(canBeat);
+  }
+  // can't win: shed lowest, avoid dumping trump at pro level
+  if (level >= 2) { var ntr = legal.filter(function (c) { return c.s !== trump; }); if (ntr.length) return lowestOf(ntr); }
+  return low[0];
+}
+function lowestOf(cards) { return cards.slice().sort(function (a, b) { return a.r - b.r; })[0]; }
+function leadCard(st, seat, legal, level, rng) {
+  var hand = st.hands[seat], trump = st.trump;
+  if (level === 1) {
+    // lead top of a solid suit, else lowest non-trump
+    var aces = legal.filter(function (c) { return c.r === 14; });
+    if (aces.length) return aces[0];
+    var nt = legal.filter(function (c) { return c.s !== trump; });
+    return lowestOf(nt.length ? nt : legal);
+  }
+  // محترف
+  var isDecl = teamOf(seat) === teamOf(st.declarer);
+  var trumps = legal.filter(function (c) { return c.s === trump; });
+  var myVoids = st.voids;
+  // draw trumps when we hold the contract and trump is high
+  if (isDecl && trumps.length && trumps.some(function (t) { return t.r === 14; })) {
+    var out = 0; for (var s = 0; s < 4; s++) if (SUITS[s] !== trump) { } // noop
+    var trumpOut = 13 - trumps.length - countGone(st, trump);
+    if (trumpOut > 0) return trumps.slice().sort(function (a, b) { return b.r - a.r; })[0];
+  }
+  // lead a suit opponents are void of and partner may be strong in; else longest strong suit
+  var bySuit = {};
+  legal.forEach(function (c) { (bySuit[c.s] = bySuit[c.s] || []).push(c); });
+  var bestC = null, bsc = -1e9;
+  Object.keys(bySuit).forEach(function (su) {
+    var cs = bySuit[su].slice().sort(function (a, b) { return b.r - a.r; }), sc = rng() * 0.5;
+    if (su === trump && !isDecl) sc -= 3;                 // don't lead trump against the contract
+    if (cs[0].r === 14) sc += 4;
+    if (cs[0].r === 13) sc += 2;
+    if (cs.length >= 4) sc += 1.5;
+    var opp1 = next(seat), opp2 = (seat + 3) % 4;
+    if (myVoids[opp1][su] || myVoids[opp2][su]) sc += isDecl ? -1 : 2; // they may trump... or we ruff their leads
+    if (myVoids[(seat + 2) % 4][su]) sc -= 1;             // partner void: don't feed ruffs against us if not needed
+    if (sc > bsc) { bsc = sc; bestC = cs[0].r >= 12 ? cs[0] : cs[cs.length - 1]; }
+  });
+  return bestC || legal[0];
+}
+function countGone(st, suit) {
+  var n = 0;
+  st.taken.forEach(function (tt) { tt.forEach(function (tr) { tr.forEach(function (c) { if (c.s === suit) n++; }); }); });
+  st.trick.forEach(function (p) { if (p.card.s === suit) n++; });
+  return n;
+}
+
+root.TarEngine = {
+  SUITS: SUITS, SUIT_AR: SUIT_AR, makeDeck: makeDeck, shuffle: shuffle, next: next, teamOf: teamOf, sortHand: sortHand,
+  newRound: newRound, handEval: handEval, aiBid: aiBid, applyBid: applyBid, chooseTrump: chooseTrump, setTrump: setTrump,
+  legalPlays: legalPlays, applyPlay: applyPlay, trickWinnerSeat: trickWinnerSeat, currentWinner: currentWinner,
+  aiPlay: aiPlay, cardBeats: cardBeats
+};
+if (typeof module !== 'undefined') module.exports = root.TarEngine;
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+<script>(function () {
+'use strict';
+var E = window.TarEngine, $ = function (id) { return document.getElementById(id); };
+var cv = $('c'), ctx = cv.getContext('2d'), W = 800, H = 400, dpr = 1, bg = null;
+function load(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); if (v) { for (var x in d) if (!(x in v)) v[x] = d[x]; return v; } } catch (e) {} return d; }
+function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+function del(k) { try { localStorage.removeItem(k); } catch (e) {} }
+
+var S = load('tar_set', { target: 41, level: 1, speed: 1, sound: 1, hint: 1, back: 'red' });
+var ST = load('tar_stats', { w: 0, l: 0, rw: 0, rl: 0 });
+var NAMES = ['أنت', 'عنترة', 'حرفوشة', 'شلمو'];
+var G = null;                 // {st, scores:[a,b], dealer, roundNo, id}
+var timers = [], anims = [], banner = null, handRects = [], legalNow = [], suggest = null, busy = false;
+var DELAY = [1400, 850, 380];
+var TFAST = false; try { TFAST = !!JSON.parse(localStorage.getItem('tar_test') || '{}').fast; } catch (e) {}
+function delay() { return TFAST ? 60 : DELAY[S.speed]; }
+function later(fn, ms) { var id = setTimeout(function () { timers = timers.filter(function (t) { return t !== id; }); fn(); }, ms); timers.push(id); return id; }
+function clearTimers() { timers.forEach(clearTimeout); timers = []; }
+function rng() { return Math.random(); }
+
+// ---------- sound ----------
+var AC = null;
+function actx() { if (!S.sound) return null; try { if (!AC) AC = new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume(); } catch (e) { return null; } return AC; }
+function noiseBuf(a, dur) { var n = Math.floor(a.sampleRate * dur), b = a.createBuffer(1, n, a.sampleRate), d = b.getChannelData(0); for (var i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3); return b; }
+function swish(vol, pitch) {
+  var a = actx(); if (!a) return; var t = a.currentTime;
+  var s = a.createBufferSource(); s.buffer = noiseBuf(a, 0.09); var f = a.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 2600 * (pitch || 1); f.Q.value = 0.8;
+  var g = a.createGain(); g.gain.value = vol || 0.7; s.connect(f); f.connect(g); g.connect(a.destination); s.start(t);
+}
+function snap() { swish(0.8, 1); var a = actx(); if (!a) return; var t = a.currentTime; var o = a.createOscillator(), g = a.createGain(); o.frequency.setValueAtTime(210, t); o.frequency.exponentialRampToValueAtTime(80, t + 0.07); g.gain.setValueAtTime(0.4, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.08); o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + 0.09); }
+function jingle(win) {
+  var a = actx(); if (!a) return; var notes = win ? [523, 659, 784, 1047] : [392, 349, 311, 262];
+  notes.forEach(function (fq, i) { var o = a.createOscillator(), g = a.createGain(), t = a.currentTime + i * 0.13; o.type = 'triangle'; o.frequency.value = fq; g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.22, t + 0.02); g.gain.exponentialRampToValueAtTime(0.001, t + 0.3); o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + 0.33); });
+}
+
+// ---------- banter ----------
+var TALK = {
+  bid: { 1: ['أنا بقول %d واللي يعترض يتفضل', '%d وهي دي آخر كلمة', 'عندي ورق يا جماعة... %d'], 2: ['خدها يا أحمد أنا ساترها معاك', '%d؟ حاضر، بس بهزر معاكم', '%d وربنا يستر'], 3: ['%d ولا كلمة', 'يا ساتر... %d'] },
+  pass: { 1: ['باس.. ورقي مش نضيف', 'عدّيها'], 2: ['باس، ورقك أحسن يا أحمد', 'سيبهالك يا بطل'], 3: ['باس بقى', 'مش معايا النهاردة'] },
+  winTrick: { 0: ['عاش يا معلم!', 'كده يا أحمد، شد حيلك'], 1: ['شفتوا اللعب؟', 'هههه يا شلمو'], 2: ['دي لفة لينا يا أحمد', 'أيوه كده'], 3: ['يا ساتر يا رب', 'ماشي ماشي'] },
+  loseTrick: { 2: ['معلش يا أحمد، الجاية أحسن', 'حظ أوفر المرة الجاية'], 0: [] },
+  trumpPick: { 2: ['هخليها %s على مزاجي', '%s طرنيب يا ولاد'], 1: ['%s... يا خسارة عليكم', 'خلاص %s هي الحكم'], 3: ['%s ورايا بقى'] },
+  winRound: ['إحنا اللي طلعنا الصح!', 'قولتلك يا أحمد ما تقلقش'],
+  loseRound: ['مش ممكن الكلام ده...', 'هنرجع نكسبكم، استنوا']
+};
+function say(seat, kind, arg) {
+  var bank = TALK[kind]; if (!bank) return;
+  var arr = bank[seat]; if (!arr || !arr.length) return;
+  var line = arr[Math.floor(rng() * arr.length)].replace('%d', arg || '').replace('%s', arg ? E.SUIT_AR[arg] : '');
+  toast('<b>' + NAMES[seat] + ':</b> ' + line, 2100);
+}
+var toastT = null;
+function toast(html, ms) { var t = $('toast'); t.innerHTML = html; t.style.display = 'block'; clearTimeout(toastT); toastT = setTimeout(function () { t.style.display = 'none'; }, ms || 1600); }
+function tip(txt) { var t = $('tip'); if (!txt) { t.style.display = 'none'; return; } t.textContent = txt; t.style.display = 'block'; }
+
+// ---------- geometry ----------
+function rr(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+function cardH() { return Math.min(H * 0.20, W * 0.12); }
+function seatPos(seat, i, n, small) {
+  var ch = cardH() * (small ? 0.55 : 1), cw = ch * 0.7;
+  if (seat === 0) { var span = Math.min(W * 0.62, n * cw * 0.62 + cw); var x0 = W / 2 - span / 2; return { x: x0 + span * (n === 1 ? 0.5 : i / (n - 1)), y: H * 0.87, ang: (i - (n - 1) / 2) * 0.035, ch: ch }; }
+  if (seat === 2) { var sp2 = Math.min(W * 0.34, n * cw * 0.42 + cw); var x1 = W / 2 - sp2 / 2; return { x: x1 + sp2 * (n === 1 ? 0.5 : i / (n - 1)), y: H * 0.115, ang: (i - (n - 1) / 2) * 0.02, ch: ch }; }
+  var vSpan = Math.min(H * 0.5, n * ch * 0.30 + ch * 0.7), y0 = H * 0.47 - vSpan / 2;
+  if (seat === 1) return { x: W * 0.925, y: y0 + vSpan * (n === 1 ? 0.5 : i / (n - 1)), ang: 1.5708 + (i - (n - 1) / 2) * 0.02, ch: ch };
+  return { x: W * 0.075, y: y0 + vSpan * (n === 1 ? 0.5 : i / (n - 1)), ang: -1.5708 + (i - (n - 1) / 2) * 0.02, ch: ch };
+}
+function trickPos(seat) {
+  var ch = cardH() * 0.85, cx = W / 2, cy = H * 0.46;
+  if (seat === 0) return { x: cx, y: cy + ch * 0.80, ang: 0.02, ch: ch };
+  if (seat === 2) return { x: cx, y: cy - ch * 0.80, ang: -0.02, ch: ch };
+  if (seat === 1) return { x: cx + ch * 0.78, y: cy, ang: 1.57, ch: ch };
+  return { x: cx - ch * 0.78, y: cy, ang: -1.57, ch: ch };
+}
+function pilePos(team) { return team === 0 ? { x: W * 0.16, y: H * 0.66 } : { x: W * 0.84, y: H * 0.66 }; }
+
+// ---------- card drawing ----------
+var SUIT_COL = { S: '#1a1a1e', C: '#1a1a1e', H: '#c01e2e', D: '#c01e2e' };
+var SUIT_GLYPH = { S: '♠', H: '♥', D: '♦', C: '♣' };
+var RANK_TXT = { 14: 'A', 13: 'K', 12: 'Q', 11: 'J' };
+function rtxt(r) { return RANK_TXT[r] || String(r); }
+var BACK_COL = { red: ['#a01822', '#6e0e16'], blue: ['#1d4f9c', '#12315f'], green: ['#1e6b3a', '#0f4222'] };
+function drawBack(x, y, ang, ch, o) {
+  o = o || {}; var cw = ch * 0.7, bc = BACK_COL[S.back] || BACK_COL.red;
+  ctx.save(); ctx.translate(x, y);
+  if (o.alpha != null) ctx.globalAlpha = o.alpha;
+  ctx.fillStyle = 'rgba(0,0,0,.4)'; rr(ctx, -cw / 2 + 2, -ch / 2 + 3, cw, ch, ch * 0.09); ctx.fill();
+  ctx.rotate(ang);
+  var g = ctx.createLinearGradient(-cw / 2, -ch / 2, cw / 2, ch / 2); g.addColorStop(0, bc[0]); g.addColorStop(1, bc[1]);
+  ctx.fillStyle = g; rr(ctx, -cw / 2, -ch / 2, cw, ch, ch * 0.09); ctx.fill();
+  ctx.strokeStyle = '#e8e2d2'; ctx.lineWidth = Math.max(1, ch * 0.018); rr(ctx, -cw / 2 + ch * 0.05, -ch / 2 + ch * 0.05, cw - ch * 0.1, ch - ch * 0.1, ch * 0.06); ctx.stroke();
+  ctx.strokeStyle = 'rgba(255,255,255,.16)'; ctx.lineWidth = 1;
+  for (var i = -4; i <= 4; i++) { ctx.beginPath(); ctx.moveTo(-cw / 2, i * ch * 0.13); ctx.lineTo(cw / 2, i * ch * 0.13 + cw * 0.5); ctx.stroke(); ctx.beginPath(); ctx.moveTo(-cw / 2, i * ch * 0.13 + cw * 0.5); ctx.lineTo(cw / 2, i * ch * 0.13); ctx.stroke(); }
+  ctx.strokeStyle = '#d9b25c'; ctx.lineWidth = Math.max(1.2, ch * 0.02); rr(ctx, -cw / 2, -ch / 2, cw, ch, ch * 0.09); ctx.stroke();
+  ctx.restore();
+}
+function drawFace(x, y, ang, ch, card, o) {
+  o = o || {}; var cw = ch * 0.7;
+  ctx.save(); ctx.translate(x, y);
+  if (o.alpha != null) ctx.globalAlpha = o.alpha;
+  if (o.glow) { ctx.shadowColor = '#ffd36b'; ctx.shadowBlur = ch * 0.3; }
+  ctx.fillStyle = 'rgba(0,0,0,.4)'; rr(ctx, -cw / 2 + 2, -ch / 2 + 3, cw, ch, ch * 0.09); ctx.fill();
+  ctx.rotate(ang);
+  var g = ctx.createLinearGradient(-cw / 2, -ch / 2, cw / 2, ch / 2); g.addColorStop(0, '#ffffff'); g.addColorStop(1, '#efe9db');
+  ctx.fillStyle = g; rr(ctx, -cw / 2, -ch / 2, cw, ch, ch * 0.09); ctx.fill();
+  ctx.shadowBlur = 0;
+  ctx.strokeStyle = o.glow ? '#ffcf4a' : '#9a8f78'; ctx.lineWidth = Math.max(1, ch * 0.014); rr(ctx, -cw / 2, -ch / 2, cw, ch, ch * 0.09); ctx.stroke();
+  var col = SUIT_COL[card.s], rt = rtxt(card.r), gl = SUIT_GLYPH[card.s];
+  ctx.fillStyle = col; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  var fs = ch * 0.21;
+  ctx.font = '700 ' + fs + 'px "Segoe UI", Arial';
+  ctx.fillText(rt, -cw / 2 + ch * 0.10, -ch / 2 + ch * 0.11);
+  ctx.font = fs * 0.9 + 'px "Segoe UI", Arial';
+  ctx.fillText(gl, -cw / 2 + ch * 0.10, -ch / 2 + ch * 0.11 + fs * 0.95);
+  ctx.save(); ctx.rotate(Math.PI);
+  ctx.font = '700 ' + fs + 'px "Segoe UI", Arial';
+  ctx.fillText(rt, -cw / 2 + ch * 0.10, -ch / 2 + ch * 0.11);
+  ctx.font = fs * 0.9 + 'px "Segoe UI", Arial';
+  ctx.fillText(gl, -cw / 2 + ch * 0.10, -ch / 2 + ch * 0.11 + fs * 0.95);
+  ctx.restore();
+  if (card.r >= 11) {
+    // court card: framed panel, big letter + suit
+    ctx.strokeStyle = 'rgba(150,120,60,.7)'; ctx.lineWidth = Math.max(1, ch * 0.012);
+    rr(ctx, -cw * 0.30, -ch * 0.30, cw * 0.60, ch * 0.60, ch * 0.05); ctx.stroke();
+    var gg = ctx.createLinearGradient(0, -ch * 0.3, 0, ch * 0.3); gg.addColorStop(0, '#f7ead0'); gg.addColorStop(1, '#e3d2ac');
+    ctx.fillStyle = gg; rr(ctx, -cw * 0.30, -ch * 0.30, cw * 0.60, ch * 0.60, ch * 0.05); ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = col; ctx.font = '700 ' + ch * 0.30 + 'px "Segoe UI", Arial';
+    ctx.fillText(rt, 0, -ch * 0.04);
+    ctx.font = ch * 0.20 + 'px "Segoe UI", Arial'; ctx.fillText(gl, 0, ch * 0.20);
+  } else {
+    ctx.font = ch * 0.34 + 'px "Segoe UI", Arial';
+    ctx.fillText(gl, 0, ch * 0.02);
+    ctx.font = '700 ' + ch * 0.16 + 'px "Segoe UI", Arial';
+    ctx.globalAlpha *= 0.85; ctx.fillText(rt, 0, ch * 0.30); ctx.globalAlpha = o.alpha != null ? o.alpha : 1;
+  }
+  ctx.restore();
+}
+
+// ---------- background ----------
+function seeded(sd) { return function () { sd = (sd * 16807) % 2147483647; return sd / 2147483647; }; }
+function makeBg() {
+  bg = document.createElement('canvas'); bg.width = Math.round(W * dpr); bg.height = Math.round(H * dpr); var c = bg.getContext('2d'); c.scale(dpr, dpr);
+  var g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#4a2c13'); g.addColorStop(0.5, '#5d3a1c'); g.addColorStop(1, '#3c2210'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+  var rn = seeded(7);
+  for (var i = 0; i < 140; i++) { var y = rn() * H, a = 0.05 + rn() * 0.09; c.strokeStyle = (rn() < 0.5 ? 'rgba(20,8,0,' : 'rgba(255,200,130,') + a * 0.7 + ')'; c.lineWidth = 0.6 + rn() * 1.8; c.beginPath(); c.moveTo(0, y); var x = 0; while (x < W) { x += 40 + rn() * 80; c.lineTo(x, y + (rn() - 0.5) * 6); } c.stroke(); }
+  var fx = W * 0.15, fy = H * 0.16, fw = W * 0.70, fh = H * 0.58;
+  c.save(); c.shadowColor = '#000c'; c.shadowBlur = 24; c.shadowOffsetY = 8; c.fillStyle = '#33200e'; rr(c, fx - 12, fy - 12, fw + 24, fh + 24, 26); c.fill(); c.restore();
+  var gf = c.createRadialGradient(W / 2, fy + fh / 2, 20, W / 2, fy + fh / 2, fw * 0.62); gf.addColorStop(0, '#1f7a4a'); gf.addColorStop(0.7, '#14583a'); gf.addColorStop(1, '#0c3a26');
+  c.fillStyle = gf; rr(c, fx, fy, fw, fh, 18); c.fill();
+  for (i = 0; i < 2400; i++) { c.fillStyle = rn() < 0.5 ? 'rgba(255,255,255,.035)' : 'rgba(0,0,0,.05)'; c.fillRect(fx + rn() * fw, fy + rn() * fh, 1.4, 1.4); }
+  c.strokeStyle = '#d9b25c'; c.lineWidth = 3; rr(c, fx - 6, fy - 6, fw + 12, fh + 12, 22); c.stroke();
+  c.strokeStyle = 'rgba(0,0,0,.5)'; c.lineWidth = 1.5; rr(c, fx, fy, fw, fh, 18); c.stroke();
+  // small card-suit watermarks on the wood
+  c.globalAlpha = 0.10; c.fillStyle = '#ffd9a0'; c.font = Math.round(H * 0.09) + 'px "Segoe UI", Arial'; c.textAlign = 'center';
+  c.fillText('♠', W * 0.075, H * 0.20); c.fillText('♥', W * 0.925, H * 0.20); c.fillText('♦', W * 0.075, H * 0.88); c.fillText('♣', W * 0.925, H * 0.88);
+  c.globalAlpha = 1;
+  var v = c.createRadialGradient(W / 2, H / 2, H * 0.4, W / 2, H / 2, W * 0.75); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.5)'); c.fillStyle = v; c.fillRect(0, 0, W, H);
+}
+function resize() { dpr = Math.min(window.devicePixelRatio || 1, 2); W = window.innerWidth; H = window.innerHeight; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); makeBg(); }
+window.addEventListener('resize', resize);
+
+// ---------- overlays ----------
+function show(id) { $(id).classList.add('on'); }
+function hide(id) { $(id).classList.remove('on'); }
+function hideAll() { ['menu', 'settings', 'how', 'bidov', 'trumpov', 'roundov', 'matchov'].forEach(hide); }
+function statline() { $('statline').textContent = 'ماتشات كسبتها: ' + ST.w + ' · خسرتها: ' + ST.l + ' — توزيعات فريقك: ' + ST.rw + ' · ضدك: ' + ST.rl; }
+function chipsInit() {
+  document.querySelectorAll('.chips[data-k]').forEach(function (box) {
+    var k = box.dataset.k, t = box.dataset.t;
+    box.querySelectorAll('.chip').forEach(function (b) {
+      b.addEventListener('click', function () {
+        S[k] = t === 'n' ? +b.dataset.v : b.dataset.v; save('tar_set', S);
+        box.querySelectorAll('.chip').forEach(function (x) { x.classList.toggle('on', x.dataset.v === String(S[k])); });
+      });
+      b.classList.toggle('on', b.dataset.v === String(S[k]));
+    });
+  });
+}
+
+// ---------- persistence ----------
+function saveMatch() {
+  if (!G) { del('tar_match'); return; }
+  save('tar_match', { st: G.st, scores: G.scores, dealer: G.dealer, roundNo: G.roundNo });
+}
+function loadMatch() {
+  var m = load('tar_match', null);
+  if (!m || !m.st || m.st.phase === 'over' && false) return null;
+  return m;
+}
+
+// ---------- match / round flow ----------
+function newMatch() {
+  clearTimers(); anims = []; banner = null; busy = false;
+  G = { st: null, scores: [0, 0], dealer: 3, roundNo: 0, id: Date.now() };
+  del('tar_match');
+  hideAll(); $('hud').style.display = 'flex'; $('score').style.display = 'flex';
+  startRound();
+}
+function startRound() {
+  if (!G) return;
+  anims = []; banner = null; suggest = null;
+  G.dealer = E.next(G.dealer); G.roundNo++;
+  G.st = E.newRound(rng, G.dealer);
+  saveMatch(); updateScore();
+  dealAnim(function () { advance(); });
+}
+function dealAnim(done) {
+  var per = TFAST ? 4 : (S.speed === 2 ? 26 : 60);
+  // engine dealt 13 consecutive cards to each seat starting right of the dealer
+  var seat = E.next(G.dealer), k = 0;
+  for (var blk = 0; blk < 4; blk++) {
+    for (var idx = 0; idx < 13; idx++) {
+      (function (sc, i, d) {
+        var p = seatPos(sc, i, 13, sc !== 0);
+        anims.push({ back: true, x0: W / 2, y0: H * 0.46, x1: p.x, y1: p.y, a0: 0, a1: p.ang, ch: p.ch, t0: performance.now() + d, dur: 200, done: false });
+      })(seat, idx, k * per);
+      k++;
+    }
+    seat = E.next(seat);
+  }
+  later(function () { snap(); }, 30);
+  later(done, 52 * per + 260);
+}
+function seatName(s) { return NAMES[s]; }
+
+// bidding UI
+function humanBid() {
+  var st = G.st;
+  var need = st.highBid > 0 ? st.highBid + 1 : 7;
+  $('bidState').textContent = st.highBid > 0 ? ('أعلى طلب دلوقتي: ' + st.highBid + ' (' + seatName(st.highSeat) + ')') : 'محدش طلب لسه — أقل طلب 7';
+  var hint = '';
+  if (S.hint) { var ev = E.handEval(st.hands[0]); var est = Math.round(ev.est * 1.7); hint = 'نصيحتي: ورقك يستحمل حوالي ' + Math.max(7, Math.min(13, est)) + ' لفة، وأقوى نوع عندك ' + E.SUIT_AR[ev.suit]; if (est < 7) hint = 'نصيحتي: ورقك هادي، الأسلم باس'; }
+  $('bidHint').textContent = hint;
+  var box = $('bidChips'); box.innerHTML = '';
+  for (var b = 7; b <= 13; b++) {
+    (function (bb) {
+      var el = document.createElement('button'); el.className = 'chip'; el.textContent = bb; el.disabled = bb < need;
+      el.addEventListener('click', function () { hide('bidov'); doBid(0, bb); });
+      box.appendChild(el);
+    })(b);
+  }
+  tip('اختار عدد اللفات اللي واثق إنك أنت وحرفوشة هتاخدوها، أو قول باس');
+  show('bidov');
+}
+function doBid(seat, bid) {
+  var st = G.st;
+  E.applyBid(st, seat, bid);
+  if (bid > 0) { say(seat, 'bid', bid); snap(); }
+  else { say(seat, 'pass'); }
+  if (bid > 0) toast('<b>' + seatName(seat) + ':</b> ' + bid, 1200);
+  saveMatch();
+  later(advance, Math.max(600, delay() * 0.6));
+}
+function advance() {
+  if (!G || !G.st) return;
+  var st = G.st;
+  updateScore();
+  if (st.phase === 'allpass') {
+    toast('كل اللاعبين قالوا باس — هنوزع من جديد', 2200);
+    later(startRound, 2000); return;
+  }
+  if (st.phase === 'bid') {
+    if (st.turn === 0) humanBid();
+    else { tip(seatName(st.turn) + ' بيفكر في الطلب...'); later(function () { var b = E.aiBid(st, st.turn, S.level, rng); doBid(st.turn, b); }, delay()); }
+    return;
+  }
+  if (st.phase === 'trump') {
+    if (st.declarer === 0) {
+      var ev = E.handEval(st.hands[0]);
+      $('trumpHint').textContent = S.hint ? ('نصيحتي: أقوى نوع عندك ' + E.SUIT_AR[ev.suit]) : '';
+      tip('أنت كسبت الطلب بـ ' + st.highBid + ' — اختار نوع الطرنيب');
+      show('trumpov');
+    } else {
+      tip(seatName(st.declarer) + ' بيختار الطرنيب...');
+      later(function () {
+        var s = E.chooseTrump(st.hands[st.declarer]);
+        E.setTrump(st, s); snap();
+        banner = { txt: 'الطرنيب: ' + E.SUIT_AR[s] + ' ' + SUIT_GLYPH[s], t0: performance.now(), dur: 1800 };
+        say(st.declarer, 'trumpPick', s);
+        saveMatch(); later(advance, 1400);
+      }, delay());
+    }
+    return;
+  }
+  if (st.phase === 'play') {
+    if (st.turn === 0) {
+      legalNow = E.legalPlays(st, 0);
+      suggest = S.hint ? E.aiPlay(st, 0, Math.max(1, S.level), rng) : null;
+      if (st.trick.length) tip('النوع المطلوب: ' + E.SUIT_AR[st.trick[0].card.s] + (legalNow.some(function (c) { return c.s === st.trick[0].card.s; }) ? ' — لازم تلعب من نفس النوع' : ' — مش معاك منه، العب أي حاجة أو طرنيب'));
+      else tip('دورك تبدأ اللفة — العب أي ورقة');
+    } else {
+      legalNow = []; suggest = null;
+      tip('');
+      later(function () { aiTurn(); }, delay());
+    }
+    return;
+  }
+  if (st.phase === 'over') { roundEnd(); return; }
+}
+$('trumpChips').addEventListener('click', function (e) {
+  var b = e.target.closest('.chip'); if (!b || !G || G.st.phase !== 'trump' || G.st.declarer !== 0) return;
+  hide('trumpov'); var s = b.dataset.v;
+  E.setTrump(G.st, s); snap();
+  banner = { txt: 'اخترت الطرنيب: ' + E.SUIT_AR[s] + ' ' + SUIT_GLYPH[s], t0: performance.now(), dur: 1600 };
+  saveMatch(); later(advance, 1200);
+});
+$('bPass').addEventListener('click', function () { if (G && G.st.phase === 'bid' && G.st.turn === 0) { hide('bidov'); doBid(0, 0); } });
+
+function aiTurn() {
+  var st = G.st; if (!st || st.phase !== 'play' || st.turn === 0) return;
+  var seat = st.turn, card = E.aiPlay(st, seat, S.level, rng);
+  playCard(seat, card);
+}
+function playCard(seat, card) {
+  var st = G.st;
+  var from = seatPos(seat, Math.max(0, st.hands[seat].indexOf(card)), st.hands[seat].length, seat !== 0);
+  if (seat === 0) from.y = H * 0.90;
+  var to = trickPos(seat);
+  busy = true; snap();
+  anims.push({ card: card, x0: from.x, y0: from.y, x1: to.x, y1: to.y, a0: from.ang, a1: to.ang, ch: to.ch, t0: performance.now(), dur: 240, done: false, onDone: function () {
+    E.applyPlay(st, seat, card);
+    legalNow = []; suggest = null;
+    if (st.lastTrick) {
+      var lt = st.lastTrick, w = lt.winner;
+      later(function () {
+        // fly the finished trick to the winner's pile
+        var pp = pilePos(E.teamOf(w));
+        lt.cards.forEach(function (p) {
+          var tp = trickPos(p.seat);
+          anims.push({ card: p.card, x0: tp.x, y0: tp.y, x1: pp.x, y1: pp.y, a0: tp.ang, a1: 0, ch: tp.ch * 0.5, t0: performance.now(), dur: 300, done: false, fade: true });
+        });
+        snap();
+        if (E.teamOf(w) === 0) { if (rng() < 0.45) say(w === 0 ? 2 : w, 'winTrick'); }
+        else if (rng() < 0.30) say(w, 'winTrick');
+        st.lastTrick = null;
+        saveMatch(); updateScore();
+        busy = false;
+        later(advance, Math.max(350, delay() * 0.55));
+      }, Math.max(500, delay() * 0.8));
+      updateScore();
+    } else { busy = false; saveMatch(); later(advance, 60); }
+  } });
+}
+function updateScore() {
+  if (!G || !G.st) { $('score').innerHTML = ''; return; }
+  var st = G.st;
+  var bidTxt = st.phase === 'play' || st.phase === 'over' ? (' · الطلب <b>' + st.highBid + ' ' + E.SUIT_AR[st.trump] + '</b> لـ' + seatName(st.declarer)) : '';
+  var tr = ' · اللفات <b>' + st.tricks[0] + ' - ' + st.tricks[1] + '</b>';
+  $('score').innerHTML = 'إنتو <b>' + G.scores[0] + '</b> : هما <b>' + G.scores[1] + '</b>' + bidTxt + (st.phase === 'play' ? tr : '');
+}
+
+// ---------- round / match end ----------
+function roundEnd() {
+  var st = G.st, r = st.result;
+  G.scores[0] += r.points[0]; G.scores[1] += r.points[1];
+  var weWonRound = r.made === (r.declTeam === 0);
+  if (r.declTeam === 0) { if (r.made) { ST.rw++; } else { ST.rl++; } } else { if (!r.made) { ST.rw++; } else { ST.rl++; } }
+  save('tar_stats', ST); statline();
+  var over = G.scores[0] >= S.target || G.scores[1] >= S.target;
+  $('roundTitle').textContent = r.made ? (r.declTeam === 0 ? 'الطلب عدى! 🎉' : 'عدّوا الطلب علينا') : (r.declTeam === 0 ? 'الطلب وقع منا 💔' : 'وقّعناهم! 🎉');
+  $('roundTable').innerHTML =
+    '<tr><th></th><th>إنتو</th><th>هما</th></tr>' +
+    '<tr><td>لفات التوزيعة</td><td>' + st.tricks[0] + '</td><td>' + st.tricks[1] + '</td></tr>' +
+    '<tr><td>نقط التوزيعة</td><td>' + (r.points[0] > 0 ? '+' : '') + r.points[0] + '</td><td>' + (r.points[1] > 0 ? '+' : '') + r.points[1] + '</td></tr>' +
+    '<tr><td><b>المجموع</b></td><td><b>' + G.scores[0] + '</b></td><td><b>' + G.scores[1] + '</b></td></tr>';
+  $('roundNote').textContent = 'الطلب كان ' + r.bid + ' ' + E.SUIT_AR[r.trump] + ' لـ' + seatName(r.declarer) + (r.made ? ' وجابوا ' + r.declTricks + ' لفة' : ' وجابوا ' + r.declTricks + ' بس');
+  saveMatch(); updateScore();
+  if (over) {
+    var weWon = G.scores[0] >= S.target;
+    if (weWon) { ST.w++; } else { ST.l++; }
+    save('tar_stats', ST); statline(); del('tar_match');
+    jingle(weWon);
+    later(function () {
+      hide('roundov');
+      $('matchTitle').textContent = weWon ? 'مبروووك! كسبتوا الماتش 🏆' : 'خسرتوا الماتش 😔';
+      $('matchNote').textContent = 'النتيجة النهائية: إنتو ' + G.scores[0] + ' - هما ' + G.scores[1] + (weWon ? ' — حرفوشة فخورة بيك' : ' — حظ أوفر الماتش الجاي');
+      say(weWon ? 2 : 1, weWon ? 'winRound' : 'loseRound');
+      show('matchov'); tip('');
+    }, 1400);
+  }
+  jingle(r.declTeam === 0 ? r.made : !r.made);
+  show('roundov'); tip('');
+}
+$('rNext').addEventListener('click', function () { hide('roundov'); startRound(); });
+$('mAgain').addEventListener('click', function () { hide('matchov'); newMatch(); });
+$('mMenu').addEventListener('click', function () { toMenu(); });
+function toMenu() {
+  clearTimers(); hideAll(); tip('');
+  $('hud').style.display = 'none'; $('score').style.display = 'none';
+  var m = loadMatch();
+  $('mResume').style.display = m ? 'block' : 'none';
+  statline(); show('menu');
+}
+$('bMenu').addEventListener('click', function () { saveMatch(); toMenu(); });
+$('mNew').addEventListener('click', function () { newMatch(); });
+$('mResume').addEventListener('click', function () {
+  var m = loadMatch(); if (!m) return;
+  clearTimers(); anims = []; banner = null; busy = false;
+  G = { st: m.st, scores: m.scores, dealer: m.dealer, roundNo: m.roundNo, id: Date.now() };
+  hideAll(); $('hud').style.display = 'flex'; $('score').style.display = 'flex';
+  updateScore(); advance();
+});
+$('mSet').addEventListener('click', function () { hide('menu'); show('settings'); });
+$('sBack').addEventListener('click', function () { hide('settings'); if (G && G.st && $('score').style.display === 'flex') { } else show('menu'); });
+$('mHow').addEventListener('click', function () { hide('menu'); show('how'); });
+$('hBack').addEventListener('click', function () { hide('how'); if ($('score').style.display === 'flex') { } else show('menu'); });
+
+// ---------- input ----------
+function pointer(e) {
+  if (!G || !G.st || busy) return;
+  var st = G.st;
+  if (st.phase !== 'play' || st.turn !== 0) return;
+  var x = (e.touches ? e.touches[0].clientX : e.clientX), y = (e.touches ? e.touches[0].clientY : e.clientY);
+  for (var i = handRects.length - 1; i >= 0; i--) {
+    var r = handRects[i];
+    if (x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h) {
+      if (legalNow.indexOf(r.card) < 0) {
+        var led = st.trick.length ? st.trick[0].card.s : null;
+        if (led) { toast('لازم تلعب ' + E.SUIT_AR[led] + ' لو معاك!', 1500); swish(0.5, 0.5); }
+        return;
+      }
+      playCard(0, r.card);
+      return;
+    }
+  }
+}
+cv.addEventListener('click', pointer);
+
+// ---------- animation + render ----------
+function ease(t) { return t * t * (3 - 2 * t); }
+function drawHand() {
+  var st = G.st;
+  handRects = [];
+  for (var seat = 0; seat < 4; seat++) {
+    var h = st.hands[seat], n = h.length;
+    for (var i = 0; i < n; i++) {
+      var p = seatPos(seat, i, n, seat !== 0);
+      if (anims.some(function (a) { return !a.done && a.card === h[i]; })) continue;
+      if (seat === 0) {
+        var legal = st.phase === 'play' && st.turn === 0 && legalNow.indexOf(h[i]) >= 0;
+        var yLift = legal ? -H * 0.025 : 0;
+        var glow = legal && S.hint;
+        drawFace(p.x, p.y + yLift, p.ang, p.ch, h[i], { glow: suggest === h[i] ? 'star' : glow });
+        if (suggest === h[i] && st.phase === 'play' && st.turn === 0) {
+          ctx.fillStyle = '#ffd36b'; ctx.font = '700 ' + Math.round(p.ch * 0.18) + 'px Arial'; ctx.textAlign = 'center';
+          ctx.fillText('⭐ انصحك دي', p.x, p.y + yLift - p.ch * 0.62);
+        }
+        var cw = p.ch * 0.7;
+        var wHit = (i === n - 1) ? cw : (n > 1 ? Math.abs(seatPos(0, i + 1, n).x - p.x) : cw);
+        handRects.push({ x: p.x - wHit / 2, y: p.y + yLift - p.ch / 2, w: wHit, h: p.ch, card: h[i] });
+      } else drawBack(p.x, p.y, p.ang, p.ch);
+    }
+  }
+}
+function drawTrick() {
+  var st = G.st;
+  st.trick.forEach(function (p) {
+    if (anims.some(function (a) { return !a.done && a.card === p.card; })) return;
+    var tp = trickPos(p.seat);
+    drawFace(tp.x, tp.y, tp.ang, tp.ch, p.card);
+  });
+}
+function drawPiles() {
+  var st = G.st;
+  for (var t = 0; t < 2; t++) {
+    var pp = pilePos(t), n = st.tricks[t];
+    if (n > 0) { drawBack(pp.x, pp.y, 0, cardH() * 0.5); drawBack(pp.x + 3, pp.y - 3, 0.06, cardH() * 0.5); }
+    ctx.fillStyle = '#ffe9b0'; ctx.font = '700 ' + Math.round(H * 0.030) + 'px "Segoe UI", Arial'; ctx.textAlign = 'center';
+    ctx.fillText((t === 0 ? 'لفاتكو: ' : 'لفاتهم: ') + n, pp.x, pp.y + cardH() * 0.38);
+  }
+}
+function drawNames() {
+  var st = G.st;
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  for (var s = 0; s < 4; s++) {
+    var p = seatPos(s, 0, Math.max(1, st.hands[s].length), s !== 0), y;
+    if (s === 0) y = H * 0.972; else if (s === 2) y = H * 0.185; else y = H * 0.47 + Math.min(H * 0.5, st.hands[s].length * cardH() * 0.30) / 2 + H * 0.045;
+    var x = (s === 0 || s === 2) ? W / 2 : p.x;
+    var label = NAMES[s] + (s === G.st.dealer ? ' 🂠' : '');
+    ctx.font = '700 ' + Math.round(H * 0.034) + 'px "Segoe UI", Arial';
+    ctx.fillStyle = 'rgba(0,0,0,.55)';
+    var wdt = ctx.measureText(label).width + 18;
+    rr(ctx, x - wdt / 2, y - H * 0.020, wdt, H * 0.040, H * 0.02); ctx.fill();
+    ctx.fillStyle = s === st.turn ? '#ffd36b' : '#f6e7c8';
+    ctx.fillText(label, x, y);
+    if ((st.phase === 'play' || st.phase === 'over') && st.declarer === s) {
+      ctx.font = Math.round(H * 0.024) + 'px "Segoe UI", Arial'; ctx.fillStyle = '#ffe08a';
+      ctx.fillText('الطلب ' + st.highBid + ' ' + SUIT_GLYPH[st.trump], x, y + H * 0.038);
+    }
+  }
+}
+function drawBanner() {
+  if (!banner) return;
+  var t = (performance.now() - banner.t0) / banner.dur;
+  if (t >= 1) { banner = null; return; }
+  var a = t < 0.15 ? t / 0.15 : (t > 0.8 ? (1 - t) / 0.2 : 1);
+  ctx.save(); ctx.globalAlpha = a;
+  ctx.fillStyle = 'rgba(0,0,0,.6)'; rr(ctx, W / 2 - W * 0.22, H * 0.40, W * 0.44, H * 0.12, 16); ctx.fill();
+  ctx.fillStyle = '#ffd36b'; ctx.font = '700 ' + Math.round(H * 0.055) + 'px "Segoe UI", Arial'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText(banner.txt, W / 2, H * 0.46);
+  ctx.restore();
+}
+function render() {
+  requestAnimationFrame(render);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  if (bg) ctx.drawImage(bg, 0, 0, W, H);
+  if (!G || !G.st) return;
+  var now2 = performance.now();
+  anims.forEach(function (a) {
+    var t = (now2 - a.t0) / a.dur;
+    if (t < 0) return;
+    if (t >= 1) { t = 1; if (!a.done) { a.done = true; if (a.onDone) a.onDone(); } }
+    var e = ease(t), x = a.x0 + (a.x1 - a.x0) * e, y = a.y0 + (a.y1 - a.y0) * e, ang = a.a0 + (a.a1 - a.a0) * e;
+    var alpha = a.fade ? 1 - t * 0.6 : 1;
+    if (a.card) drawFace(x, y, ang, a.ch, a.card, { alpha: alpha }); else drawBack(x, y, ang, a.ch, { alpha: alpha });
+  });
+  anims = anims.filter(function (a) { return !a.done; });
+  drawTrick(); drawHand(); drawPiles(); drawNames(); drawBanner();
+}
+
+// ---------- android back ----------
+window.onBack = function () {
+  if ($('settings').classList.contains('on')) { $('sBack').click(); return true; }
+  if ($('how').classList.contains('on')) { $('hBack').click(); return true; }
+  if ($('bidov').classList.contains('on') || $('trumpov').classList.contains('on')) return true; // must answer
+  if (G && G.st && $('menu').classList.contains('on') === false && $('score').style.display === 'flex') { $('bMenu').click(); return true; }
+  return false;
+};
+
+// ---------- boot ----------
+chipsInit(); resize(); statline();
+var saved = loadMatch();
+$('mResume').style.display = saved ? 'block' : 'none';
+render();
+// test hooks
+window.__T = { get G() { return G; }, E: E, newMatch: newMatch, advance: advance };
+window.__T.autoStep = function () {
+  if (!G || !G.st) return 'no-game';
+  var st = G.st;
+  if ($('bidov').classList.contains('on')) {
+    var chips = $('bidChips').querySelectorAll('.chip:not([disabled])');
+    if (S.hint && chips.length && Math.random() < 0.8) chips[0].click(); else $('bPass').click();
+    return 'bid';
+  }
+  if ($('trumpov').classList.contains('on')) {
+    var ev = E.handEval(st.hands[0]);
+    var btn = $('trumpChips').querySelector('[data-v="' + ev.suit + '"]'); btn.click();
+    return 'trump';
+  }
+  if (st.phase === 'play' && st.turn === 0 && !busy) {
+    var c = suggest && legalNow.indexOf(suggest) >= 0 ? suggest : legalNow[0];
+    if (c) { playCard(0, c); return 'play'; }
+    return 'wait';
+  }
+  if ($('roundov').classList.contains('on')) { $('rNext').click(); return 'nextround'; }
+  return 'idle:' + st.phase;
+};
+})();
+</script>
+</body></html>
