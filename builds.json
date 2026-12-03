@@ -789,22 +789,22 @@
    "emoji": "🪂",
    "hue": 150,
    "tag": "انزل بالمظلة في وسط حرب بين جيشين.",
-   "ver": "1.1.0",
+   "ver": "1.1.1",
    "apk": {
-    "id": "1yGgzmJRNq9qOaJnI1OCiDOgp6uaa8cHV",
-    "file": "IslandWar-1.1.0.apk",
+    "id": "131cEeOWVGx-eDkTUienF5DSxoTZ74mFw",
+    "file": "IslandWar-1.1.1.apk",
     "mb": 0.2,
     "at": "2026-12-03"
    },
    "pc": {
-    "id": "1kY_5StITg7mpuMqM-xEXi8kzHIimjgLe",
-    "file": "IslandWar-PC-1.1.0.zip",
+    "id": "1IZhgMo751t-Ey22UQehmNDxIrwI_Xudd",
+    "file": "IslandWar-PC-1.1.1.zip",
     "mb": 0.2,
     "at": "2026-12-03"
    },
-   "pcver": "1.1.0",
+   "pcver": "1.1.1",
    "web": "play/islandwar.html",
-   "webver": "1.1.0",
+   "webver": "1.1.1",
    "land": true
   }
  ]
