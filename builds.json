@@ -757,6 +757,30 @@
    "pcver": "1.0.0",
    "web": "play/tarneeb.html",
    "webver": "1.0.0"
+  },
+  {
+   "slug": "spy",
+   "name": "جاسوس",
+   "cat": "quiz",
+   "emoji": "🕵️",
+   "hue": 215,
+   "tag": "لعبة الاستجواب والخداع، اسأل الشخصيات واكشف الجاسوس.",
+   "ver": "1.0.0",
+   "apk": {
+    "id": "1f6RfdWj9RZ_i3sDI4et5iEzupmLS4Dyr",
+    "file": "Jasoos-1.0.0.apk",
+    "mb": 0.1,
+    "at": "2026-12-03"
+   },
+   "pc": {
+    "id": "17SFvIcVIkuvQv3hKQQi_xcME5EYedZQg",
+    "file": "Jasoos-PC-1.0.0.zip",
+    "mb": 0.1,
+    "at": "2026-12-03"
+   },
+   "pcver": "1.0.0",
+   "web": "play/spy.html",
+   "webver": "1.0.0"
   }
  ]
 }
