@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1020">
+<title>ألعاب أحمد</title>
+<meta name="description" content="ألعاب أحمد: كورة وسباقات وكويز. حمّل أحدث نسخة للموبايل أو الكمبيوتر.">
+<style>
+:root{--bg:#0b1020;--card:#141b33;--card2:#1a2344;--tx:#eef1fb;--mut:#9aa6c8;--ac:#35e0a1;--ac2:#4aa3ff;--r:20px}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font-family:"Segoe UI",Tahoma,"Noto Sans Arabic","Noto Naskh Arabic",system-ui,sans-serif;line-height:1.6;min-height:100vh;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.bgfx{position:fixed;inset:0;z-index:-1;background:radial-gradient(900px 500px at 85% -10%,#1d6b5a55,transparent),radial-gradient(800px 500px at 0% 10%,#2a4bb055,transparent),var(--bg)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+header.top{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:#0b1020cc;border-bottom:1px solid #ffffff10}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px}
+.logo i{font-style:normal;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(135deg,var(--ac),var(--ac2));font-size:19px}
+.nav a{color:var(--mut);font-size:14px;margin-inline-start:16px}
+.hero{padding:44px 0 26px;text-align:center}
+.hero h1{font-size:clamp(34px,8vw,64px);font-weight:900;line-height:1.15;letter-spacing:-.5px}
+.hero h1 b{background:linear-gradient(120deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mut);margin:14px auto 0;max-width:560px;font-size:clamp(15px,3.6vw,18px)}
+.stats{display:flex;justify-content:center;gap:12px;margin:26px 0 8px;flex-wrap:wrap}
+.stat{background:#ffffff0a;border:1px solid #ffffff14;border-radius:16px;padding:10px 20px}
+.stat b{display:block;font-size:24px}
+.stat span{color:var(--mut);font-size:12px}
+.tools{display:flex;flex-direction:column;gap:12px;margin:26px 0 8px}
+.search{position:relative}
+.search input{width:100%;height:50px;border-radius:15px;border:1px solid #ffffff1c;background:#ffffff0c;color:var(--tx);padding:0 46px 0 16px;font:inherit;font-size:16px;outline:none}
+.search input:focus{border-color:var(--ac)}
+.search span{position:absolute;right:15px;top:12px;font-size:20px;opacity:.7}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid #ffffff1c;background:#ffffff08;color:var(--mut);padding:8px 16px;border-radius:99px;font:inherit;font-size:14px;cursor:pointer}
+.chip.on{background:linear-gradient(120deg,var(--ac),var(--ac2));color:#06111a;border-color:transparent;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:16px 0 50px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr);gap:16px}}
+@media(min-width:960px){.grid{grid-template-columns:repeat(4,1fr)}}
+.gc{background:var(--card);border:1px solid #ffffff12;border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,border-color .2s}
+.gc:hover{transform:translateY(-4px);border-color:#ffffff30}
+.art{position:relative;aspect-ratio:16/11;display:grid;place-items:center;overflow:hidden}
+.art .em{font-size:clamp(46px,11vw,68px);filter:drop-shadow(0 8px 14px #0008);z-index:2}
+.art::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,#ffffff0f 0 2px,transparent 2px 22px)}
+.art::after{content:"";position:absolute;width:140%;height:70%;bottom:-38%;left:-20%;border-radius:50%;background:#0006;filter:blur(18px)}
+.art .vb{position:absolute;top:10px;left:10px;z-index:3;background:#0009;border-radius:99px;font-size:11px;padding:2px 9px;direction:ltr}
+.gc .bd{padding:12px 14px 14px;display:flex;flex-direction:column;gap:3px;flex:1}
+.gc h3{font-size:16px}
+.gc small{color:var(--mut);font-size:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.plat{display:flex;gap:6px;margin-top:auto;padding-top:8px;font-size:11px;color:var(--mut)}
+.plat em{font-style:normal;background:#ffffff0e;padding:2px 8px;border-radius:8px}
+.empty{grid-column:1/-1;text-align:center;color:var(--mut);padding:40px}
+/* game page */
+.gp{padding:22px 0 60px}
+.back{display:inline-flex;gap:6px;color:var(--mut);font-size:14px;margin:6px 0 14px}
+.ghero{border-radius:26px;overflow:hidden;border:1px solid #ffffff14;background:var(--card)}
+.ghero .art{aspect-ratio:16/9;max-height:360px}
+.ghero .art .em{font-size:clamp(80px,22vw,150px)}
+.ginfo{padding:20px 20px 24px}
+.ginfo h1{font-size:clamp(26px,6vw,38px);font-weight:900}
+.ginfo p{color:var(--mut);margin-top:8px;font-size:16px}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.badges span{background:#ffffff0e;border:1px solid #ffffff14;border-radius:99px;padding:4px 12px;font-size:13px;color:var(--mut)}
+.badges b{color:var(--tx);direction:ltr;display:inline-block}
+.dl{display:grid;gap:12px;margin-top:22px}
+@media(min-width:640px){.dl{grid-template-columns:1fr 1fr}}
+.btn{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:18px;border:1px solid #ffffff1c;background:var(--card2);transition:.2s}
+.btn:hover{border-color:var(--ac)}
+.btn .ic{font-size:30px}
+.btn div b{display:block;font-size:17px}
+.btn div small{color:var(--mut);font-size:12px}
+.btn.pri{background:linear-gradient(120deg,#1f9d75,#2a74c9);border-color:transparent}
+.btn.pri small{color:#e4f4ff}
+.btn.off{opacity:.5;pointer-events:none}
+.note{margin-top:16px;background:#ffb74d14;border:1px solid #ffb74d40;color:#ffd9a0;border-radius:14px;padding:10px 14px;font-size:14px}
+.steps{margin-top:22px;display:grid;gap:12px}
+@media(min-width:640px){.steps{grid-template-columns:1fr 1fr}}
+.box{background:#ffffff08;border:1px solid #ffffff12;border-radius:18px;padding:16px 18px}
+.box h4{margin-bottom:8px;font-size:16px}
+.box ol{padding-inline-start:20px;color:var(--mut);font-size:14px}
+.sec{margin:34px 0 12px;font-size:20px;font-weight:800}
+footer{border-top:1px solid #ffffff10;padding:26px 0 44px;text-align:center;color:var(--mut);font-size:13px}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<div class="bgfx"></div>
+<header class="top"><div class="wrap">
+<a class="logo" href="#/"><i>🎮</i><span>ألعاب أحمد</span></a>
+<nav class="nav"><a href="#/">كل الألعاب</a></nav>
+</div></header>
+<main class="wrap" id="app"></main>
+<footer><div class="wrap">ألعاب أحمد · الروابط بتتحدّث مع كل نسخة جديدة · <span id="upd"></span></div></footer>
+<script>
+const CATS=[["all","الكل"],["football","كورة ورياضة"],["cars","عربيات"],["arcade","أركيد"],["sim","إدارة ومحاكاة"],["quiz","كويز وكلمات"],["cards","ورق ودومينو"]];
+const isMobile=/Android|iPhone|Mobile/i.test(navigator.userAgent);
+let DATA=null,state={cat:"all",q:""};
+const $=s=>document.querySelector(s);
+const art=g=>`<div class="art" style="background:linear-gradient(145deg,hsl(${g.hue} 70% 38%),hsl(${(g.hue+40)%360} 65% 16%))"><span class="em">${g.emoji}</span>${g.ver?`<span class="vb">v${g.ver}</span>`:""}</div>`;
+const link=f=>f&&f.id?`https://drive.google.com/file/d/${f.id}/view`:"#";
+function card(g){return `<a class="gc" href="#/${g.slug}">${art(g)}<div class="bd"><h3>${g.name}</h3><small>${g.tag}</small><div class="plat">${g.apk?"<em>📱 موبايل</em>":""}${g.pc?"<em>💻 ويندوز</em>":""}</div></div></a>`}
+function home(){
+ const n=DATA.games.length;
+ $("#app").innerHTML=`<section class="hero"><h1>ألعاب <b>أحمد</b></h1><p>كورة وسباقات وكويز وإدارة. كل لعبة ليها صفحة، وفيها أحدث نسخة للموبايل والكمبيوتر.</p>
+ <div class="stats"><div class="stat"><b>${n}</b><span>لعبة</span></div><div class="stat"><b>📱 + 💻</b><span>موبايل وويندوز</span></div><div class="stat"><b>مجاني</b><span>بدون إعلانات</span></div></div></section>
+ <div class="tools"><div class="search"><span>🔎</span><input id="q" placeholder="دوّر على لعبة..." value="${state.q}"></div>
+ <div class="chips">${CATS.map(c=>`<button class="chip ${state.cat==c[0]?"on":""}" data-c="${c[0]}">${c[1]}</button>`).join("")}</div></div>
+ <div class="grid" id="grid"></div>`;
+ $("#q").oninput=e=>{state.q=e.target.value;grid()};
+ document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{state.cat=b.dataset.c;document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x==b));grid()});
+ grid();
+}
+function grid(){
+ const q=state.q.trim().toLowerCase();
+ const l=DATA.games.filter(g=>(state.cat=="all"||g.cat==state.cat)&&(!q||(g.name+g.tag+g.slug).toLowerCase().includes(q)));
+ $("#grid").innerHTML=l.length?l.map(card).join(""):`<div class="empty">مفيش لعبة بالاسم ده</div>`;
+}
+function page(s){
+ const g=DATA.games.find(x=>x.slug==s);
+ if(!g){location.hash="#/";return}
+ const dv=g.pcver&&g.pcver!=g.ver;
+ const dt=[g.apk,g.pc].filter(Boolean).map(x=>x.at).sort().pop();
+ const rel=DATA.games.filter(x=>x.cat==g.cat&&x.slug!=g.slug).slice(0,4);
+ const A=`<a class="btn ${isMobile?"pri":""} ${g.apk?"":"off"}" href="${link(g.apk)}" target="_blank" rel="noopener"><span class="ic">📱</span><div><b>تحميل للموبايل</b><small>أندرويد · APK${g.apk&&g.apk.mb?` · ${g.apk.mb} ميجا`:""}</small></div></a>`;
+ const P=`<a class="btn ${isMobile?"":"pri"} ${g.pc?"":"off"}" href="${link(g.pc)}" target="_blank" rel="noopener"><span class="ic">💻</span><div><b>تحميل للكمبيوتر</b><small>ويندوز${g.pc&&g.pc.file?` · ${g.pc.file.split(".").pop().toUpperCase()}`:""}${g.pc&&g.pc.mb?` · ${g.pc.mb} ميجا`:""}</small></div></a>`;
+ $("#app").innerHTML=`<div class="gp"><a class="back" href="#/">→ كل الألعاب</a>
+ <div class="ghero">${art(g)}<div class="ginfo"><h1>${g.name}</h1><p>${g.tag}</p>
+ <div class="badges"><span>الإصدار <b>${g.ver||"-"}</b></span>${dv?`<span>نسخة الكمبيوتر <b>${g.pcver}</b></span>`:""}<span>آخر تحديث <b>${dt||"-"}</b></span></div>
+ ${g.note?`<div class="note">${g.note}</div>`:""}
+ <div class="dl">${isMobile?A+P:P+A}</div></div></div>
+ <div class="steps"><div class="box"><h4>📱 تثبيت على الموبايل</h4><ol><li>نزّل ملف الـ APK من الزرار.</li><li>افتحه، ولو ظهر تحذير "مصدر غير معروف" اختار السماح.</li><li>لو Play Protect حذّر اختار "تثبيت على أي حال".</li><li>لو فيه نسخة قديمة، التثبيت بيحدّثها فوقها.</li></ol></div>
+ <div class="box"><h4>💻 تشغيل على ويندوز</h4><ol><li>نزّل الملف المضغوط من الزرار.</li><li>فك الضغط (7-Zip لو الملف 7z).</li><li>شغّل ملف التثبيت أو البرنامج اللي جواه.</li><li>لو ظهر تحذير ويندوز اختار "مزيد من المعلومات" ثم "تشغيل على أي حال".</li></ol></div></div>
+ ${rel.length?`<h2 class="sec">ألعاب شبهها</h2><div class="grid">${rel.map(card).join("")}</div>`:""}</div>`;
+ document.title=g.name+" · ألعاب أحمد";window.scrollTo(0,0);
+}
+function route(){const s=location.hash.replace(/^#\/?/,"");document.title="ألعاب أحمد";s?page(s):home()}
+fetch("builds.json?"+Date.now()).then(r=>r.json()).then(d=>{DATA=d;$("#upd").textContent="تحديث القايمة: "+d.updated;route();addEventListener("hashchange",route)}).catch(()=>{$("#app").innerHTML='<div class="empty">تعذر تحميل القايمة</div>'});
+</script>
+</body>
+</html>
