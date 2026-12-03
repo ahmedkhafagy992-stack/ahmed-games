@@ -43,6 +43,7 @@ button.big{background:#d9a63a;color:#1a1204;font-weight:700;border:0;margin-top:
 .end{justify-content:flex-start;overflow:auto}.end h2{font-size:28px;margin:2px}.end.win h2{color:#5fe08f}.end.lose h2{color:#ff6b6b}.end p{margin:2px}
 .rrs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px;width:100%;max-width:900px}.rr{display:flex;gap:8px;align-items:center;background:#141c2c;border-radius:10px;padding:5px 8px;text-align:right}.rr.sp{background:#4a1d1d}.rr svg{border-radius:50%}.rr small{color:#9fb0cc}
 @media (max-height:460px){.top{height:38px}.timer{font-size:19px}.chip{padding:3px 10px;font-size:13px}.bub{font-size:14px;padding:3px 9px}.chr{padding:2px 3px}}
+.tip{font-size:13px;color:#f0c24b;padding:2px 4px}.chip.q{background:#2a4a66;font-size:15px}.tag{font-size:11px;color:#ffb74d;margin-top:2px}.bk{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px;text-align:right}.bkc{background:#141c2c;border-radius:8px;padding:6px 8px;font-size:13px}.bkl{color:#cfd9ea;margin-top:2px}.bkl.w{color:#ffb74d}
 </style></head><body><div id="app"></div><script>
 // ===== بيانات اللعبة: الأماكن والشخصيات =====
 // لكل مكان: حقائق مقسمة بمواضيع. "work" معلومات داخلية ما يعرفهاش غير اللي شغله مرتبط بالمكان (pro)
@@ -297,7 +298,7 @@ const STY={
  modern:{pre:['بص ','يعني ','حرفيًا ','ببساطة '],suf:[' يعني.',' عادي.',' تقريبًا.',' بصراحة.']}
 };
 function lite(ch,t){ t=t.replace(/[.،؟?]+$/,''); const s=STY[ch.style]; return t+(rnd()<.4?R(s.suf):'.').replace(/^\s*\.\.$/,'.'); }
-function styled(ch,t){ const s=STY[ch.style]; const q=/[؟?]$/.test(t); let o=(rnd()<.6?R(s.pre):'')+t; o=o.replace(/[.،؟?]+$/,''); if(q) return o+'؟'; let sf=rnd()<.55?R(s.suf):'.'; o+=sf; if(rnd()<.22&&!o.includes(ch.tic)){ o=rnd()<.5?ch.tic+'، '+o:o.replace(/[.]$/,'')+'، '+ch.tic+'.'; } return o.replace(/\.\./g,'.').replace(/\.\s*،/g,'،'); }
+function styled(ch,t){ const s=STY[ch.style]; if(window.EASY){ t=t.replace(/[.،؟?]+$/,''); return /[؟?]$/.test(t)?t:(rnd()<.3?R(s.pre):'')+t+'.'; } const q=/[؟?]$/.test(t); let o=(rnd()<.6?R(s.pre):'')+t; o=o.replace(/[.،؟?]+$/,''); if(q) return o+'؟'; let sf=rnd()<.55?R(s.suf):'.'; o+=sf; if(rnd()<.22&&!o.includes(ch.tic)){ o=rnd()<.5?ch.tic+'، '+o:o.replace(/[.]$/,'')+'، '+ch.tic+'.'; } return o.replace(/\.\./g,'.').replace(/\.\s*،/g,'،'); }
 
 const QTPL={
  see:['بتشوف إيه أول ما تدخل المكان؟','شكل المكان من جوه عامل إزاي؟','إيه أكتر حاجة بتلفت نظرك هناك؟'],
@@ -324,7 +325,7 @@ function newRound(opts){
  const locId=R(Object.keys(LOCS));
  const meSpy=opts.role==='spy'||(opts.role==='random'&&rnd()<1/(opts.n+1));
  const spyId=meSpy?'me':R(pool).id;
- pool.forEach(c=>{ c.isSpy=(c.id===spyId); (c.jobs||[c.job]); TOPICS.forEach(t=>{ c.know[t]=rnd()<.72; }); });
+ pool.forEach(c=>{ c.isSpy=(c.id===spyId); (c.jobs||[c.job]); TOPICS.forEach(t=>{ c.know[t]=opts.diff==='easy'?true:rnd()<.72; }); });
  const g={opts,chars:pool,loc:locId,spyId,meSpy,t0:Date.now(),left:opts.minutes*60,log:[],sus:{},belief:{},heard:0,
   fails:0,asked:{},asker:null,pending:null,waitMe:null,myTurn:false,over:false,notes:{},crossed:{},announced:{},lastQ:{},qcount:{}};
  pool.forEach(c=>{ g.sus[c.id]={}; [...pool.map(x=>x.id),'me'].forEach(o=>{ if(o!==c.id) g.sus[c.id][o]=0; }); });
@@ -392,14 +393,14 @@ function memoryAns(ch,g){
  ch.mem._memory='كنت هناك '+when+' '+who+'، وفاكر إن '+f; return {text:styled(ch,ch.mem._memory),kind:'true',topic:'memory'};
 }
 function spyAns(ch,g,topic){
- const dg={easy:.26,normal:.16,hard:.07}[g.opts.diff]*(0.6+ch.nerv);
+ const dg={easy:.5,normal:.22,hard:.07}[g.opts.diff]*(0.7+ch.nerv);
  // أقرب مكانين في اعتقاد الجاسوس
  const top=Object.keys(g.belief).sort((a,b)=>g.belief[b]-g.belief[a]).slice(0,3);
  if(rnd()<dg){ // زلة
   const others=Object.keys(LOCS).filter(l=>!top.includes(l)); const l2=R(others); const arr=LOCS[l2][topic]||LOCS[l2].see;
   const f=R(arr); return {text:styled(ch,f),kind:'slip',topic,fact:f,from:l2};
  }
- if(g.heard>=2&&rnd()<{easy:.12,normal:.35,hard:.55}[g.opts.diff]){ const l1=top[0]; const arr=LOCS[l1][topic]||LOCS[l1].see; const f=R(arr); return {text:styled(ch,f),kind:'guess',topic,fact:f,from:l1}; }
+ if(g.heard>=2&&rnd()<{easy:0,normal:.2,hard:.55}[g.opts.diff]){ const l1=top[0]; const arr=LOCS[l1][topic]||LOCS[l1].see; const f=R(arr); return {text:styled(ch,f),kind:'guess',topic,fact:f,from:l1}; }
  if(rnd()<.14) return {text:styled(ch,R(DODGE)),kind:'dodge',topic};
  let pool=GENERIC[topic].filter(x=>x[1]==='ALL'||x[1].split(',').some(l=>top.includes(l)));
  if(!pool.length) pool=GENERIC[topic];
@@ -419,7 +420,7 @@ function observe(g,asker,ans,answerer){ // answerer: char (spy or not)
   if(c.isSpy){ if(!answerer.isSpy && (al==='vague'||al==='dodge')) g.sus[c.id][answerer.id]+=.3; return; }
   const s=c.sharp*(0.7+rnd()*.6);
   let d=0; if(al==='true') d=-.25; else if(al==='vague') d=.35*s; else if(al==='dodge') d=.7*s; else if(al==='generic') d=.9*s; else if(al==='guess'){ d=overlapLoc(ans.text,g.loc)>0?-.1:1.5*s; } else if(al==='slip') d=(rnd()<.35+s*.55)?2.6*s:.4;
-  if(d>0) d*={easy:1,normal:.7,hard:.5}[g.opts.diff]*(0.75+rnd()*.5);
+  if(d>0) d*={easy:1.8,normal:.9,hard:.5}[g.opts.diff]*(0.85+rnd()*.3);
   g.sus[c.id][answerer.id]=Math.max(0,(g.sus[c.id][answerer.id]||0)+d);
  });
 }
@@ -457,6 +458,7 @@ function suspicionRemark(g,c){ // لو الشك عالي بيقول كلمة
 }
 function spyGuessReady(g,c){ if(!c.isSpy||g.heard<11) return null; const bs=Object.entries(g.belief).sort((a,b)=>b[1]-a[1]); const tot=bs.reduce((a,b)=>a+b[1],0); const p=bs[0][1]/tot; if(p>.62&&rnd()<.3) return bs[0][0]; return null; }
 function aiVote(g,c,suspect){ // هل يوافق c على اتهام suspect
+ if(g.opts.diff==='easy'&&!c.isSpy&&suspect===g.spyId) return true;
  if(c.isSpy){ return suspect!==c.id&&(rnd()<.6); }
  const m=g.sus[c.id]; const sv=m[suspect]||0; const order=Object.keys(m).sort((a,b)=>m[b]-m[a]);
  return sv>=1.6 || (order[0]===suspect&&sv>.8) || (order[1]===suspect&&sv>1.2&&rnd()<.5);
@@ -504,8 +506,8 @@ function face(c,sz,uid){ const L=c.look,id='f'+uid+c.id; const sk=L.skin; const 
 function shade(hex,amt){ let h=hex.replace('#',''); if(h.length===3) h=h.split('').map(x=>x+x).join(''); let n=parseInt(h,16); let r=Math.max(0,Math.min(255,(n>>16)+amt)),g=Math.max(0,Math.min(255,((n>>8)&255)+amt)),b=Math.max(0,Math.min(255,(n&255)+amt)); return '#'+((1<<24)+(r<<16)+(g<<8)+b).toString(16).slice(1); }
 
 // ===== الإعدادات والتخزين =====
-const DEF={n:6,minutes:10,diff:'normal',role:'inform',sound:true,speed:1};
-let S=Object.assign({},DEF,JSON.parse(localStorage.getItem('spy_s')||'{}'));
+const DEF={v:3,n:4,minutes:12,diff:'easy',role:'inform',sound:true,speed:1,labels:true,seen:false};
+let S=Object.assign({},DEF,JSON.parse(localStorage.getItem('spy_s')||'{}')); if(S.v!==3){ const st=S.sound; S=Object.assign({},DEF); S.sound=st!==false; }
 let ST=JSON.parse(localStorage.getItem('spy_st')||'{"w":0,"l":0}');
 const save=()=>{ localStorage.setItem('spy_s',JSON.stringify(S)); localStorage.setItem('spy_st',JSON.stringify(ST)); };
 const $=s=>document.querySelector(s); const app=()=>$('#app');
@@ -515,7 +517,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms/ (S.speed||1)));
 
 // ===== الشاشات =====
 function menu(){ clearInterval(window._tm); G=null;
- app().innerHTML=`<div class="scr menu"><div class="logo">🕵️</div><h1>جاسوس</h1><p class="sub">${ST.w+ST.l?`فوزت ${ST.w} • خسرت ${ST.l}`:'لعبة الاستجواب والخداع'}</p>
+ app().innerHTML=`<div class="scr menu"><div class="logo">🕵️</div><h1>جاسوس</h1><p class="sub">${ST.w+ST.l?`فوزت ${ST.w} • خسرت ${ST.l}`:'لعبة الاستجواب والخداع'} • v1.1.0</p>
  <div class="btns"><button data-a="start" class="big">ابدأ لعبة</button><button data-a="settings">الإعدادات</button><button data-a="cast">الشخصيات</button><button data-a="how">طريقة اللعب</button></div></div>`; }
 function how(){ app().innerHTML=`<div class="scr page"><h2>طريقة اللعب</h2><div class="txt">
 <p>🎲 كل جولة فيها مكان سري (مطار، مستشفى، فرح...). كل الشخصيات تعرف المكان <b>ما عدا الجاسوس</b>.</p>
@@ -528,22 +530,23 @@ function how(){ app().innerHTML=`<div class="scr page"><h2>طريقة اللعب
 function castView(){ app().innerHTML=`<div class="scr page"><h2>الشخصيات</h2><div class="castgrid">${CAST.map((c,i)=>`<div class="ccard">${face(c,70,'c')}<div><b>${c.name}</b><br><small>${c.age} سنة • ${c.jobAr}<br>من ${c.from} • ${c.fam}<br>${c.bio}</small></div></div>`).join('')}</div><button data-a="menu" class="big">رجوع</button></div>`; }
 function settings(){ const o=(k,v,l)=>`<button class="opt ${S[k]===v?'on':''}" data-a="set" data-k="${k}" data-v="${v}">${l}</button>`;
  app().innerHTML=`<div class="scr page"><h2>الإعدادات</h2><div class="set">
- <div><span>عدد الشخصيات</span>${[5,6,7].map(n=>o('n',n,n)).join('')}</div>
- <div><span>مدة الجولة (دقيقة)</span>${[8,10,12].map(n=>o('minutes',n,n)).join('')}</div>
- <div><span>الصعوبة (ذكاء الجاسوس)</span>${o('diff','easy','سهل')}${o('diff','normal','عادي')}${o('diff','hard','صعب')}</div>
+ <div><span>عدد الشخصيات</span>${[3,4,5,6].map(n=>o('n',n,n)).join('')}</div>
+ <div><span>مدة الجولة (دقيقة)</span>${[10,12,15].map(n=>o('minutes',n,n)).join('')}</div>
+ <div><span>الصعوبة</span>${o('diff','easy','سهل')}${o('diff','normal','عادي')}</div>
  <div><span>دورك</span>${o('role','inform','مخبر')}${o('role','spy','جاسوس')}${o('role','random','عشوائي')}</div>
  <div><span>سرعة الحوار</span>${o('speed',.8,'بطيء')}${o('speed',1,'عادي')}${o('speed',1.6,'سريع')}</div>
+ <div><span>علامات على الإجابات العامة (للسهل)</span>${o('labels',true,'شغال')}${o('labels',false,'مقفول')}</div>
  <div><span>الصوت</span>${o('sound',true,'شغال')}${o('sound',false,'صامت')}</div></div><button data-a="menu" class="big">حفظ ورجوع</button></div>`; }
 
 // ===== اللعبة =====
 let G=null,LOOP=0;
-function start(){ G=newRound({n:S.n,minutes:S.minutes,diff:S.diff,role:S.role}); LOOP++; G.sel=G.chars[0].id; G.paused=false; G.guessOpen=false; G.locOpen=false; G.hideLoc=false;
+function start(){ window.EASY=S.diff==='easy'; G=newRound({n:S.n,minutes:S.minutes,diff:S.diff,role:S.role}); G.hints=S.diff==='easy'?3:1; G.byChar={}; LOOP++; G.sel=G.chars[0].id; G.paused=false; G.guessOpen=false; G.locOpen=false; G.hideLoc=false;
  app().innerHTML=`<div class="game">
- <div class="top"><div class="tl"><button class="ib" data-a="pause">⏸</button><button class="ib" data-a="exit">✖</button></div><div class="timer" id="tm">--:--</div><div class="lc" id="lc" data-a="toglc"></div><div class="tr"><button class="ib" data-a="locs">📋 الأماكن</button><button class="accuse" data-a="accuse">⚖️ اتهم</button></div></div>
+ <div class="top"><div class="tl"><button class="ib" data-a="pause">⏸</button><button class="ib" data-a="exit">✖</button></div><div class="timer" id="tm">--:--</div><div class="lc" id="lc" data-a="toglc"></div><div class="tr"><button class="ib" data-a="hintbtn">💡 تلميح</button><button class="ib" data-a="book">📒 ملاحظات</button><button class="ib" data-a="locs">📋 الأماكن</button><button class="accuse" data-a="accuse">⚖️ اتهم</button></div></div>
  <div class="mid"><div class="chat" id="chat"></div><div class="side" id="side"></div></div>
- <div class="bot"><div class="chips" id="chips"></div><div class="inrow"><button class="send" data-a="send">إرسال</button><input id="inp" placeholder="" autocomplete="off"><div class="tgt" id="tgt"></div></div></div>
+ <div class="bot"><div class="tip" id="tip"></div><div class="chips" id="chips"></div><div class="inrow"><button class="send" data-a="send">إرسال</button><input id="inp" placeholder="" autocomplete="off"><div class="tgt" id="tgt"></div></div></div>
  <div id="modal"></div></div>`;
- drawSide(); drawTop(); drawChips(); sysmsg(G.meSpy?'أنت الجاسوس في الجولة دي. ما تعرفش المكان. اسمع الإجابات وخمن بسرعة وماتتكشفش.':'المكان اتحدد. واحد من الموجودين هو الجاسوس. ابدأ اسأل، أو استنى حد يسألك.');
+ drawSide(); drawTop(); drawChips(); if(!S.seen) tutorial(); sysmsg(G.meSpy?'أنت الجاسوس في الجولة دي. ما تعرفش المكان. اسمع الإجابات وخمن بسرعة وماتتكشفش.':'المكان اتحدد. واحد من الموجودين هو الجاسوس. ابدأ اسأل، أو استنى حد يسألك.');
  window._tm=setInterval(tick,1000); runLoop(LOOP);
 }
 function tick(){ if(!G||G.over||G.paused) return; G.left--; drawTimer(); if(G.left<=0){ clearInterval(window._tm); finalVote(); } }
@@ -551,15 +554,17 @@ function drawTimer(){ const m=Math.floor(G.left/60),s=G.left%60; const t=$('#tm'
 function drawTop(){ drawTimer(); const lc=$('#lc'); if(!lc) return; if(G.meSpy) lc.innerHTML='🕵️ <b>أنت الجاسوس</b> • خمن المكان'; else lc.innerHTML=G.hideLoc?'📍 المكان: <b>(مخفي، اضغط)</b>':`📍 المكان: <b>${LOCS[G.loc].ic} ${LOCS[G.loc].n}</b>`; }
 function drawSide(){ if(!$('#side')) return; $('#side').innerHTML=G.chars.map(c=>{ const nt=G.notes[c.id]||''; return `<div class="chr ${G.sel===c.id?'sel':''} ${G.talk===c.id?'talk':''}" data-a="sel" data-id="${c.id}"><div class="av">${face(c,46,'s')}<i class="mk">${nt==='s'?'⚠':nt==='i'?'✔':''}</i></div><div class="nm"><b>${c.sh==='د.'?c.name:c.disp}</b><small>${c.jobAr}</small></div><button class="info" data-a="prof" data-id="${c.id}">ⓘ</button></div>`; }).join('');
  const t=$('#tgt'); const c=G.chars.find(x=>x.id===G.sel); if(t&&c) t.innerHTML=G.waitMe?`<b>${esc(G.waitMe.asker.sh)}</b> سألك، جاوب:`:`تسأل: <b>${esc(c.sh)}</b>`; const i=$('#inp'); if(i) i.placeholder=G.waitMe?'اكتب إجابتك هنا...':'اكتب سؤالك بكلامك...'; }
-function drawChips(){ const ch=$('#chips'); if(!ch) return; if(G.waitMe){ const sug=G.meSpy?['زي ما تعرف، المكان مزدحم','مش فاكر بالظبط','عادي، ناس بتيجي وتمشي','بيفرق على حسب الوقت']:suggestAns(); ch.innerHTML=sug.map(s=>`<button class="chip" data-a="chipans" data-t="${esc(s)}">${esc(s)}</button>`).join('')+`<button class="chip skip" data-a="skip">تخطي</button>`; }
- else ch.innerHTML=['see','hear','smell','do','people','time','cost','wear','trans','food','feel','work'].map(t=>`<button class="chip" data-a="chip" data-t="${t}">${TNAME[t]}</button>`).join(''); }
-function suggestAns(){ const L=LOCS[G.loc]; return [R(L.see),R(L.hear),R(L.do)].map(x=>x.length>40?x.slice(0,40)+'..':x); }
-function addMsg(who,text,cls,sub){ const c=$('#chat'); if(!c) return; const d=document.createElement('div'); const ch=typeof who==='object'?who:null; d.className='msg '+(cls||'')+(who==='me'?' me':''); d.innerHTML=(ch?`<div class="mav">${face(ch,34,'m')}</div>`:'')+`<div class="bub">${ch?`<b>${esc(ch.disp)}${sub?` <small>${esc(sub)}</small>`:''}</b>`:''}<div>${esc(text)}</div></div>`; c.appendChild(d); c.scrollTop=c.scrollHeight; beep(who==='me'?520:380,.05); G.log.push({who:ch?ch.name:who,text}); }
+function newChipQs(){ const ts=['see','hear','do','people','cost','wear','smell','food','time','trans','feel']; const pick=ts.sort(()=>rnd()-.5).slice(0,5); G.chipQs=pick.map(t=>({t,text:R(QTPL[t])})); }
+function setTip(t){ const x=$('#tip'); if(x) x.textContent=t; }
+function drawChips(){ const ch=$('#chips'); if(!ch) return; if(G.waitMe){ const sug=G.meSpy?['زي ما تعرف، المكان مزدحم','مش فاكر بالظبط','عادي، ناس بتيجي وتمشي','بيفرق على حسب الوقت']:suggestAns(); ch.innerHTML=sug.map(s=>`<button class="chip" data-a="chipans" data-t="${esc(s)}">${esc(s)}</button>`).join('')+`<button class="chip skip" data-a="skip">تخطي</button>`; setTip('👆 '+G.waitMe.asker.sh+' سألك. اضغط على إجابة جاهزة أو اكتب بكلامك'); }
+ else { if(!G.chipQs) newChipQs(); const c=cid(G.sel); ch.innerHTML=G.chipQs.map(q=>`<button class="chip q" data-a="chipq" data-t="${esc(q.text)}">${esc(q.text)}</button>`).join('')+`<button class="chip" data-a="newq">🔄 أسئلة تانية</button>`; setTip('👆 اختار شخصية من اليمين، وبعدين دوس على سؤال جاهز'+(c?' (دلوقتي هتسأل '+c.sh+')':'')); } }
+function suggestAns(){ const L=LOCS[G.loc]; const t=G.waitMe&&G.waitMe.topic; if(t==='memory') return ['من فترة، مع صحابي','الأسبوع اللي فات','مش فاكر بالظبط']; const arr=(t&&L[t])?L[t]:L.see; const s=[...arr].sort(()=>rnd()-.5).slice(0,3); return s.map(x=>x.length>42?x.slice(0,42)+'..':x); }
+function addMsg(who,text,cls,sub,kind){ const tag=(S.labels&&G.opts.diff==='easy'&&(kind==='generic'||kind==='vague'||kind==='dodge'))?'<div class="tag">⚠ إجابة عامة ومش واضحة</div>':''; const c=$('#chat'); if(!c) return; const d=document.createElement('div'); const ch=typeof who==='object'?who:null; d.className='msg '+(cls||'')+(who==='me'?' me':''); d.innerHTML=(ch?`<div class="mav">${face(ch,34,'m')}</div>`:'')+`<div class="bub">${ch?`<b>${esc(ch.disp)}${sub?` <small>${esc(sub)}</small>`:''}</b>`:''}<div>${esc(text)}</div>${tag}</div>`; c.appendChild(d); c.scrollTop=c.scrollHeight; beep(who==='me'?520:380,.05); G.log.push({who:ch?ch.name:who,text}); }
 function sysmsg(t){ const c=$('#chat'); const d=document.createElement('div'); d.className='sys'; d.textContent=t; c.appendChild(d); c.scrollTop=c.scrollHeight; }
 function typing(ch){ const c=$('#chat'); if(!c) return ()=>{}; const d=document.createElement('div'); d.className='msg typing'; d.innerHTML=`<div class="mav">${face(ch,34,'m')}</div><div class="bub"><b>${esc(ch.sh)}</b><div>•••</div></div>`; c.appendChild(d); c.scrollTop=c.scrollHeight; G.talk=ch.id; drawSide(); return ()=>{ d.remove(); G.talk=null; drawSide(); }; }
 const cid=id=>G.chars.find(c=>c.id===id);
 
-async function say(ch,text,sub){ const rm=typing(ch); await sleep(500+Math.min(1600,text.length*22)+rnd()*500); rm(); addMsg(ch,text,'',sub); }
+async function say(ch,text,sub,kind){ const rm=typing(ch); await sleep(500+Math.min(1600,text.length*22)+rnd()*500); rm(); addMsg(ch,text,'',sub,kind); if(kind){ (G.byChar[ch.id]=G.byChar[ch.id]||[]).push({text,kind}); } }
 async function wait(ms){ const t0=Date.now(); while(Date.now()-t0<ms/(S.speed||1)){ await new Promise(r=>setTimeout(r,120)); if(!G||G.over) return; while(G&&G.paused&&!G.over) await new Promise(r=>setTimeout(r,200)); if(G&&(G.pending)) return; } }
 async function runLoop(id){
  await wait(1800);
@@ -582,19 +587,19 @@ async function runLoop(id){
   const tc=cid(target); G.lastQ[asker.id]=undefined; G.lastQ[tc.id]=asker.id;
   await say(asker,tc.sh+'، '+q.text,'يسأل '+tc.sh);
   if(G.pending){ G.pendingBackup=1; }
-  const a=answer(tc,G,q.text); await say(tc,a.text); observe(G,asker,a,tc);
+  const a=answer(tc,G,q.text); await say(tc,a.text,'',a.kind); observe(G,asker,a,tc);
   // تعليق الآخرين
   for(const c of G.chars){ if(c.id===tc.id||c.id===asker.id) continue; const r=suspicionRemark(G,c); if(r&&rnd()<.55){ await say(c,r); break; } }
   // اتهام من AI
   const ai=maybeAIAccuse(); if(ai){ await runVote(ai.by,ai.suspect); if(G.over) break; }
-  G.asker=tc.id; await wait(900);
+  G.asker=tc.id; { const la=[...G.chars].sort((x,y)=>(G.qcount['q_'+x.id]||0)-(G.qcount['q_'+y.id]||0))[0]; G.sel=la.id; drawSide(); } if(!G.waitMe&&!G.chipQs) newChipQs(); drawChips(); await wait(900);
  }
 }
 async function handlePending(){ const p=G.pending; G.pending=null; G.myTurn=false; const tc=cid(p.target);
- addMsg('me',p.text,'', ''); G.lastQ[tc.id]='me'; await sleep(300);
- const a=answer(tc,G,p.text); await say(tc,a.text); observe(G,{id:'me'},a,tc);
+ addMsg('me',p.text,'', ''); G.qcount['q_'+tc.id]=(G.qcount['q_'+tc.id]||0)+1; G.lastQ[tc.id]='me'; await sleep(300);
+ const a=answer(tc,G,p.text); await say(tc,a.text,'',a.kind); observe(G,{id:'me'},a,tc);
  for(const c of G.chars){ if(c.id===tc.id) continue; const r=suspicionRemark(G,c); if(r&&rnd()<.5){ await say(c,r); break; } }
- G.asker=tc.id; await wait(700);
+ G.asker=tc.id; G.chipQs=null; drawChips(); await wait(700);
 }
 function maybeAIAccuse(){ if(G.heard<14) return null; for(const c of G.chars){ if(c.isSpy) continue; const t=topSus(G,c); if(t.v>=4.6&&rnd()<.35&&t.id!=='me'||(t.v>=4.6&&t.id==='me'&&G.meSpy&&rnd()<.35)) return {by:c,suspect:t.id}; } 
  const sp=G.chars.find(c=>c.isSpy); if(sp&&G.heard>10&&rnd()<.05&&G.fails<2){ const o=G.chars.filter(c=>!c.isSpy); const x=R(o); return {by:sp,suspect:x.id}; } return null; }
@@ -616,12 +621,12 @@ async function runVote(by,suspectId){ if(G.over) return; G.paused=true; G.voting
  else if(suspectId==='me'){ /* أحمد المتهم لا يصوت */ }
  else if(by==='me'){ /* صوته نعم بالفعل */ }
  for(const [c,v] of votes){ sysmsg((c==='me'?'أنت':c.sh)+': '+(v?'موافق ✔':'مش موافق ✖')); await sleep(350); }
- const total=yes+no; const pass=yes>total/2; sysmsg('النتيجة: '+yes+' موافق و '+no+' رافض'); await sleep(700);
+ const total=yes+no; const isTrueSpy=G.spyId===suspectId; let pass=yes>total/2; if(G.opts.diff==='easy'&&isTrueSpy&&!G.meSpy) pass=true; sysmsg('النتيجة: '+yes+' موافق و '+no+' رافض'); await sleep(700);
  G.voting=false;
  if(pass){ const isSpy=G.spyId===suspectId; endGame(isSpy?'caught':'wrong',suspectId); return; }
- G.fails++; sysmsg('الاتهام ماعداش. '+(G.fails>=2?'مفيش اتهامات تانية، استنى لحد آخر الوقت.':'ممكن تحاول تاني.')); G.paused=false; }
+ G.fails++; sysmsg('الاتهام ماعداش. '+(G.fails>=(G.opts.diff==='easy'?3:2)?'مفيش اتهامات تانية، استنى لحد آخر الوقت.':'ممكن تحاول تاني.')); G.paused=false; }
 function askMe(q){ return new Promise(res=>{ const m=$('#modal'); m.innerHTML=`<div class="mod"><div class="box"><p>${esc(q)}</p><button class="big yes" id="vy">موافق ✔</button><button class="big no" id="vn">مش موافق ✖</button></div></div>`; $('#vy').onclick=()=>{m.innerHTML='';res(true)}; $('#vn').onclick=()=>{m.innerHTML='';res(false)}; }); }
-function accuseDlg(){ if(G.over||G.voting||G.fails>=2) { if(G.fails>=2) sysmsg('استنفدت الاتهامات، استنى التصويت النهائي'); return; }
+function accuseDlg(){ if(G.over||G.voting||G.fails>=(G.opts.diff==='easy'?3:2)) { if(G.fails>=(G.opts.diff==='easy'?3:2)) sysmsg('استنفدت الاتهامات، استنى التصويت النهائي'); return; }
  if(G.meSpy){ sysmsg('إنت الجاسوس، اتهم حد لو عايز تشتت الشك'); }
  const m=$('#modal'); m.innerHTML=`<div class="mod"><div class="box"><p>مين الجاسوس؟</p><div class="pick">${G.chars.map(c=>`<button class="pk" data-a="doacc" data-id="${c.id}">${face(c,48,'p')}<span>${c.disp}</span></button>`).join('')}</div><button class="big" data-a="closemod">إلغاء</button></div></div>`; }
 async function finalVote(){ if(G.over) return; G.paused=true; sysmsg('⏰ الوقت خلص! تصويت نهائي'); const tally={}; const ids=G.chars.map(c=>c.id);
@@ -647,10 +652,14 @@ function endGame(kind,sid,loc2){ G.over=true; clearInterval(window._tm); G.pause
 document.addEventListener('click',e=>{ const b=e.target.closest('[data-a]'); if(!b) return; const a=b.dataset.a;
  if(a==='start') start(); else if(a==='menu'){ save(); menu(); } else if(a==='settings') settings(); else if(a==='cast') castView(); else if(a==='how') how();
  else if(a==='set'){ const v=b.dataset.v; S[b.dataset.k]=(v==='true'?true:v==='false'?false:isNaN(v)?v:Number(v)); save(); settings(); }
- else if(a==='sel'&&G){ if(e.target.closest('.info')) return; G.sel=b.dataset.id; drawSide(); }
+ else if(a==='sel'&&G){ if(e.target.closest('.info')) return; G.sel=b.dataset.id; drawSide(); drawChips(); }
  else if(a==='prof') profile(b.dataset.id);
  else if(a==='note'){ G.notes[b.dataset.id]=b.dataset.v; drawSide(); $('#modal').innerHTML=''; }
- else if(a==='chip') chipAsk(b.dataset.t);
+ else if(a==='chipq'){ if(!G.waitMe){ sendAction(b.dataset.t); G.chipQs=null; drawChips(); } }
+ else if(a==='newq'){ newChipQs(); drawChips(); }
+ else if(a==='hintbtn') hintDlg();
+ else if(a==='book') bookDlg();
+ else if(a==='okTut'){ S.seen=true; save(); $('#modal').innerHTML=''; }
  else if(a==='chipans'){ sendAction(b.dataset.t); }
  else if(a==='skip'){ if(G.waitMe){ const w=G.waitMe; G.waitMe=null; addMsg('me','(سكت)'); G.chars.forEach(c=>{ if(!c.isSpy&&G.meSpy) G.sus[c.id].me+=1.2*c.sharp; }); G.myTurn=true; drawSide(); drawChips(); } }
  else if(a==='send') sendAction();
@@ -667,4 +676,12 @@ document.addEventListener('click',e=>{ const b=e.target.closest('[data-a]'); if(
 document.addEventListener('keydown',e=>{ if(e.key==='Enter'&&G&&!G.over&&document.activeElement&&document.activeElement.id==='inp') sendAction(); });
 window.__back=function(){ if(!G){ if(document.querySelector('.menu')) return false; menu(); return true; } const m=document.querySelector('#modal'); if(m&&m.innerHTML){ m.innerHTML=''; return true; } if(G.over){ menu(); return true; } G.paused=!G.paused; if(G.paused){ if(confirm('تخرج من الجولة؟')){ G.over=true; LOOP++; clearInterval(window._tm); menu(); } else G.paused=false; } return true; };
 menu();
+
+function tutorial(){ const m=$('#modal'); G.paused=true; m.innerHTML=`<div class="mod"><div class="box"><h3>إزاي تلعب (3 خطوات)</h3><p style="text-align:right;line-height:1.9">${G.meSpy?'🕵️ إنت الجاسوس! ما تعرفش المكان. اسمع إجابات الشخصيات وخمن المكان من زرار 📋 الأماكن.':'📍 المكان فوق معروف ليك. واحد من الشخصيات هو الجاسوس وما يعرفش المكان.'}<br>1️⃣ دوس على شخصية.<br>2️⃣ دوس على سؤال جاهز تحت (زي: بتسمع إيه هناك؟).<br>3️⃣ اللي إجابته عامة أو غريبة أو مش مظبوطة على المكان هو الجاسوس. دوس ⚖️ اتهم واختاره.<br>💡 تلميح بيقولك مين الباقيين بيشكوا فيه.</p><button class="big" data-a="okTutC">فهمت، يلا نبدأ</button></div></div>`; }
+document.addEventListener('click',e=>{ const b=e.target.closest('[data-a="okTutC"]'); if(b&&G){ S.seen=true; save(); $('#modal').innerHTML=''; G.paused=false; } });
+function hintDlg(){ if(!G||G.over) return; const m=$('#modal'); let t;
+ if(G.hints<=0) t='خلصت التلميحات بتاعتك في الجولة دي.'; else if(G.heard<3) t='اسأل كام سؤال الأول وبعدين اطلب تلميح.'; else { G.hints--; const tot={}; G.chars.forEach(c=>{ if(c.isSpy) return; for(const k in G.sus[c.id]) tot[k]=(tot[k]||0)+G.sus[c.id][k]; }); const e=Object.entries(tot).filter(x=>x[0]!=='me'||G.meSpy).sort((a,b)=>b[1]-a[1])[0];
+  if(G.meSpy) t=(e&&e[0]==='me')?'الباقيين بيشكوا فيك. جاوب بإجابات فيها تفاصيل أكتر.':'محدش شاك فيك لحد دلوقتي. كمل.'; else if(!e||e[1]<.6) t='لسه مفيش حد واضح. اسأل أكتر واحد جاوب إجابة عامة.'; else { const c=cid(e[0]); t='الباقيين بيشكوا أكتر في '+c.disp+'. راجع إجاباته في 📒 ملاحظات.'; } t+=' (فاضل '+G.hints+' تلميح)'; }
+ m.innerHTML=`<div class="mod"><div class="box"><p>💡 ${esc(t)}</p><button class="big" data-a="closemod">تمام</button></div></div>`; }
+function bookDlg(){ if(!G||G.over) return; const m=$('#modal'); const tg=k=>(S.labels&&G.opts.diff==='easy'&&(k==='generic'||k==='vague'||k==='dodge'))?' ⚠':''; m.innerHTML=`<div class="mod"><div class="box wide"><p>📒 اللي اتقال لحد دلوقتي</p><div class="bk">${G.chars.map(c=>`<div class="bkc"><b>${esc(c.disp)}</b> <small>${esc(c.jobAr)}</small>${(G.byChar[c.id]||[]).slice(-4).map(x=>`<div class="bkl${tg(x.kind)?' w':''}">• ${esc(x.text)}${tg(x.kind)}</div>`).join('')||'<div class="bkl">لسه ما اتكلمش</div>'}</div>`).join('')}</div><button class="big" data-a="closemod">إغلاق</button></div></div>`; }
 </script></body></html>
