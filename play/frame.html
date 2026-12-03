@@ -6,18 +6,23 @@
 html,body{margin:0;height:100%;background:#000;overflow:hidden}
 #w{position:fixed;inset:0;background:#000}
 iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
-#fs{position:fixed;bottom:max(6px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:9;height:34px;padding:0 14px;border-radius:17px;border:1px solid #ffffff55;background:#000a;color:#fff;font:600 13px Tahoma,Arial,sans-serif;opacity:.55;cursor:pointer;display:flex;align-items:center;gap:6px}
-#fs:hover,#fs:active{opacity:1}
-#ver{position:fixed;top:max(4px,env(safe-area-inset-top));right:6px;z-index:9;max-width:70vw;padding:3px 8px;border-radius:10px;background:#000a;color:#fff;font:11px Tahoma,Arial,sans-serif;opacity:.6;pointer-events:none;direction:rtl}#ver.old{background:#7a3b00cc;opacity:.9}
+#h{position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:9;width:14px;height:64px;border-radius:0 10px 10px 0;background:#ffffff40;border:0;padding:0;cursor:pointer}
+#p{position:fixed;left:18px;top:50%;transform:translateY(-50%);z-index:9;display:none;flex-direction:column;gap:6px;align-items:stretch;background:#000c;border:1px solid #ffffff44;border-radius:12px;padding:8px 10px;color:#fff;font:12px Tahoma,Arial,sans-serif;direction:rtl;max-width:60vw}
+#p.on{display:flex}
+#p.old #ver{color:#ffb066}
+#fs{height:34px;border-radius:17px;border:1px solid #ffffff66;background:#ffffff1f;color:#fff;font:600 13px Tahoma,Arial,sans-serif;cursor:pointer}
 </style></head><body>
 <div id="w"><iframe id="f" allow="fullscreen; autoplay; gamepad; accelerometer; gyroscope" allowfullscreen></iframe></div>
-<button id="fs" type="button">⛶ <span id="t">ملء الشاشة</span></button>
-<div id="ver"></div>
+<button id="h" type="button" aria-label="قائمة"></button>
+<div id="p"><div id="ver"></div><button id="fs" type="button">⛶ <span id="t">ملء الشاشة</span></button></div>
 <script>
 const q=new URLSearchParams(location.search),g=(q.get('g')||'').replace(/[^a-z0-9]/g,''),land=q.get('l')==='1';
-const f=document.getElementById('f'),w=document.getElementById('w'),b=document.getElementById('fs'),t=document.getElementById('t');
+const f=document.getElementById('f'),b=document.getElementById('fs'),t=document.getElementById('t'),p=document.getElementById('p'),h=document.getElementById('h');
 if(g){f.src=g+'.html';document.title='العب · '+g}
-fetch('../builds.json?'+Date.now()).then(r=>r.json()).then(d=>{const x=d.games.find(z=>z.slug===g);if(!x)return;const wv=x.webver||x.ver,e=document.getElementById('ver');let s='نسخة الويب '+wv+' · موبايل '+x.ver+(x.pcver?' · ويندوز '+x.pcver:'');if(wv!==x.ver){s+=' · نسخة الويب أقدم، حمّل الأحدث';e.className='old'}e.textContent=s}).catch(()=>{});
+let tm;function show(){p.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>p.classList.remove('on'),4000)}
+h.onclick=()=>p.classList.contains('on')?(p.classList.remove('on'),clearTimeout(tm)):show();
+show();
+fetch('../builds.json?'+Date.now()).then(r=>r.json()).then(d=>{const x=d.games.find(z=>z.slug===g);if(!x)return;const wv=x.webver||x.ver,e=document.getElementById('ver');let s='نسخة الويب '+wv+' · موبايل '+x.ver+(x.pcver?' · ويندوز '+x.pcver:'');if(wv!==x.ver){s+=' · نسخة الويب أقدم، حمّل الأحدث';p.classList.add('old')}e.textContent=s}).catch(()=>{});
 const de=document.documentElement;
 const isFs=()=>document.fullscreenElement||document.webkitFullscreenElement;
 async function enter(){
@@ -25,10 +30,11 @@ async function enter(){
  if(!r){t.textContent='غير مدعوم هنا';return}
  try{await r.call(de)}catch(e){t.textContent='غير مدعوم هنا';return}
  if(land&&screen.orientation&&screen.orientation.lock){try{await screen.orientation.lock('landscape')}catch(e){}}
+ setTimeout(()=>p.classList.remove('on'),600)
 }
 function exit(){try{if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock()}catch(e){};(document.exitFullscreen||document.webkitExitFullscreen).call(document)}
 b.onclick=()=>isFs()?exit():enter();
-function sync(){t.textContent=isFs()?'خروج':'ملء الشاشة';b.firstChild.textContent=isFs()?'✕ ':'⛶ '}
+function sync(){t.textContent=isFs()?'خروج من ملء الشاشة':'ملء الشاشة';b.firstChild.textContent=isFs()?'✕ ':'⛶ '}
 document.addEventListener('fullscreenchange',sync);document.addEventListener('webkitfullscreenchange',sync);
 addEventListener('keydown',e=>{if(e.key==='F11'){e.preventDefault();b.click()}});
 </script></body></html>
