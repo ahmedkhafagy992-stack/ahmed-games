@@ -130,7 +130,7 @@ function page(s){
  <div class="ghero">${art(g)}<div class="ginfo"><h1>${g.name}</h1><p>${g.tag}</p>
  <div class="badges"><span>الإصدار <b>${g.ver||"-"}</b></span>${dv?`<span>نسخة الكمبيوتر <b>${g.pcver}</b></span>`:""}<span>آخر تحديث <b>${dt||"-"}</b></span></div>
  ${g.note?`<div class="note">${g.note}</div>`:""}
- <div class="dl">${g.web?`<a class="btn play" href="${g.web}" target="_blank" rel="noopener"><span class="ic">▶</span><div><b>العب الآن</b><small>مباشرة من المتصفح${g.land&&isMobile?" · لف الموبايل بالعرض":""} · لمس وكيبورد</small></div></a>`:""}${isMobile?A+P:P+A}</div></div></div>
+ <div class="dl">${g.web?`<a class="btn play" href="play/frame.html?g=${g.slug}${g.land?'&l=1':''}" target="_blank" rel="noopener"><span class="ic">▶</span><div><b>العب الآن</b><small>مباشرة من المتصفح · زر ملء الشاشة${g.land&&isMobile?" · لف الموبايل بالعرض":""} · لمس وكيبورد</small></div></a>`:""}${isMobile?A+P:P+A}</div></div></div>
  <div class="steps"><div class="box"><h4>📱 تثبيت على الموبايل</h4><ol><li>نزّل ملف الـ APK من الزرار.</li><li>افتحه، ولو ظهر تحذير "مصدر غير معروف" اختار السماح.</li><li>لو Play Protect حذّر اختار "تثبيت على أي حال".</li><li>لو فيه نسخة قديمة، التثبيت بيحدّثها فوقها.</li></ol></div>
  <div class="box"><h4>💻 تشغيل على ويندوز</h4><ol><li>نزّل الملف المضغوط من الزرار.</li><li>فك الضغط (7-Zip لو الملف 7z).</li><li>شغّل ملف التثبيت أو البرنامج اللي جواه.</li><li>لو ظهر تحذير ويندوز اختار "مزيد من المعلومات" ثم "تشغيل على أي حال".</li></ol></div></div>
  ${rel.length?`<h2 class="sec">ألعاب شبهها</h2><div class="grid">${rel.map(card).join("")}</div>`:""}</div>`;
