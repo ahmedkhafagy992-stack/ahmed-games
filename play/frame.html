@@ -22,7 +22,7 @@ document.title='العب · '+g;const rb=Math.floor(Date.now()/600000);function 
 let tm;function show(){p.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>p.classList.remove('on'),4000)}
 h.onclick=()=>p.classList.contains('on')?(p.classList.remove('on'),clearTimeout(tm)):show();
 show();
-fetch('../builds.json?'+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(d=>{const x=d.games.find(z=>z.slug===g);if(!x){load('0');return}load(x.webver||x.ver);const wv=x.webver||x.ver,e=document.getElementById('ver');let s='نسخة الويب '+wv+' · موبايل '+x.ver+(x.pcver?' · ويندوز '+x.pcver:'');if(wv!==x.ver){s+=' · نسخة الويب أقدم، حمّل الأحدث';p.classList.add('old')}e.textContent=s}).catch(()=>load('0'));
+fetch('../builds.json?'+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(d=>{const x=d.games.find(z=>z.slug===g);if(!x){load('0');return}load(x.webver||x.ver);const wv=x.webver||x.ver,e=document.getElementById('ver');let s='نسخة الويب '+wv+' · موبايل '+x.ver+(x.pcver?' · ويندوز '+x.pcver:'');if(((a,b)=>{a=String(a).split('.').map(Number);b=String(b).split('.').map(Number);for(let i=0;i<3;i++){if((a[i]||0)!==(b[i]||0))return (a[i]||0)-(b[i]||0)}return 0})(wv,x.ver)<0){s+=' · نسخة الويب أقدم، حمّل الأحدث';p.classList.add('old')}e.textContent=s}).catch(()=>load('0'));
 const de=document.documentElement;
 const isFs=()=>document.fullscreenElement||document.webkitFullscreenElement;
 async function enter(){
