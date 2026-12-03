@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03",
+ "updated": "2026-12-04",
  "games": [
   {
    "slug": "figa",
@@ -815,22 +815,22 @@
    "hue": 8,
    "tag": "لعبة مصارعة عربي: انزل الحلبة وواجه خصومك.",
    "note": "ملحوظة: الشخصيات مرسومة بشكل تخيلي (stylized) ومش لاعيبة حقيقيين.",
-   "ver": "1.0.0",
+   "ver": "1.1.0",
    "apk": {
-    "id": "1VgzwseYXmJMdusdme5Vj78xbmtehdMRz",
-    "file": "RingLegends-1.0.0.apk",
+    "id": "1HSVljRdNdReOGbNBlDFPkhy7JmXIy0tP",
+    "file": "RingLegends-1.1.0.apk",
     "mb": 0.2,
     "at": "2026-12-04"
    },
    "pc": {
-    "id": "13P0Z5yI_4lv7jUi5m-E0_KPI1Fl4TD6h",
-    "file": "RingLegends-PC-1.0.0.zip",
+    "id": "1sIlq2BV5Sernq7tt7AnV3O_I7RCIupyr",
+    "file": "RingLegends-PC-1.1.0.zip",
     "mb": 0.4,
     "at": "2026-12-04"
    },
-   "pcver": "1.0.0",
+   "pcver": "1.1.0",
    "web": "play/ringlegends.html",
-   "webver": "1.0.0",
+   "webver": "1.1.0",
    "land": true
   },
   {
