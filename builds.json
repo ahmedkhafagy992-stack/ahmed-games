@@ -45,7 +45,8 @@
    },
    "pcver": "0.2.5",
    "web": "play/harami.html",
-   "land": true
+   "land": true,
+   "webver": "0.2.5"
   },
   {
    "slug": "harafish",
@@ -266,7 +267,8 @@
     "at": "2026-12-01"
    },
    "pcver": "1.1.0",
-   "web": "play/billiards.html"
+   "web": "play/billiards.html",
+   "webver": "1.1.0"
   },
   {
    "slug": "minigolf",
@@ -289,7 +291,8 @@
     "at": "2026-12-02"
    },
    "pcver": "1.1.0",
-   "web": "play/minigolf.html"
+   "web": "play/minigolf.html",
+   "webver": "1.1.0"
   },
   {
    "slug": "drift",
@@ -335,7 +338,8 @@
    },
    "pcver": "0.2.0",
    "web": "play/cairorace.html",
-   "land": true
+   "land": true,
+   "webver": "0.2.0"
   },
   {
    "slug": "runhurdles",
@@ -402,7 +406,8 @@
     "at": "2026-12-01"
    },
    "pcver": "0.1.0",
-   "web": "play/city.html"
+   "web": "play/city.html",
+   "webver": "0.1.2"
   },
   {
    "slug": "falcon",
@@ -491,7 +496,8 @@
     "at": "2026-12-03"
    },
    "pcver": "1.5.5",
-   "web": "play/domino.html"
+   "web": "play/domino.html",
+   "webver": "1.5.5"
   },
   {
    "slug": "leaguenight",
@@ -514,7 +520,8 @@
     "at": "2026-12-03"
    },
    "pcver": "1.0.0",
-   "web": "play/leaguenight.html"
+   "web": "play/leaguenight.html",
+   "webver": "1.0.0"
   },
   {
    "slug": "fantasyduel",
@@ -560,7 +567,8 @@
    },
    "pcver": "1.1.1",
    "web": "play/penalty.html",
-   "land": true
+   "land": true,
+   "webver": "1.1.1"
   },
   {
    "slug": "ahlymanager",
@@ -583,7 +591,8 @@
     "at": "2026-11-30"
    },
    "pcver": "0.2.0",
-   "web": "play/ahlymanager.html"
+   "web": "play/ahlymanager.html",
+   "webver": "0.2.0"
   },
   {
    "slug": "kooraquiz",
@@ -628,7 +637,8 @@
     "at": "2026-11-30"
    },
    "pcver": "1.3",
-   "web": "play/ahlyquiz.html"
+   "web": "play/ahlyquiz.html",
+   "webver": "1.3"
   },
   {
    "slug": "guessplayer",
@@ -651,7 +661,8 @@
     "at": "2026-11-30"
    },
    "pcver": "1.3",
-   "web": "play/guessplayer.html"
+   "web": "play/guessplayer.html",
+   "webver": "1.3"
   },
   {
    "slug": "millionaire",
@@ -674,7 +685,8 @@
     "at": "2026-11-30"
    },
    "pcver": "1.3",
-   "web": "play/millionaire.html"
+   "web": "play/millionaire.html",
+   "webver": "1.3"
   },
   {
    "slug": "kalimat",
@@ -697,7 +709,8 @@
     "at": "2026-11-30"
    },
    "pcver": "1.0.1",
-   "web": "play/kalimat.html"
+   "web": "play/kalimat.html",
+   "webver": "1.0.1"
   },
   {
    "slug": "bankelhaz",
