@@ -765,22 +765,22 @@
    "emoji": "🕵️",
    "hue": 215,
    "tag": "لعبة الاستجواب والخداع، اسأل الشخصيات واكشف الجاسوس.",
-   "ver": "1.0.0",
+   "ver": "1.1.0",
    "apk": {
-    "id": "1GcJkWzzpxrSWC575ajNlgZydR6gUiuhD",
-    "file": "Jasoos-1.0.0.apk",
+    "id": "1YoiW8gH35B5w6YZD7JnTWnCTeMRIYjgX",
+    "file": "Jasoos-1.1.0.apk",
     "mb": 0.1,
     "at": "2026-12-03"
    },
    "pc": {
-    "id": "17SFvIcVIkuvQv3hKQQi_xcME5EYedZQg",
-    "file": "Jasoos-PC-1.0.0.zip",
+    "id": "1WDVJBGp4OWy-kQtWZoKmPjqN5XLJ17lK",
+    "file": "Jasoos-PC-1.1.0.zip",
     "mb": 0.1,
     "at": "2026-12-03"
    },
-   "pcver": "1.0.0",
+   "pcver": "1.1.0",
    "web": "play/spy.html",
-   "webver": "1.0.0"
+   "webver": "1.1.0"
   }
  ]
 }
