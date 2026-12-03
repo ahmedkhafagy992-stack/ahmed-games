@@ -781,6 +781,31 @@
    "pcver": "1.1.0",
    "web": "play/spy.html",
    "webver": "1.1.0"
+  },
+  {
+   "slug": "islandwar",
+   "name": "حرب الجزيرة",
+   "cat": "arcade",
+   "emoji": "🪂",
+   "hue": 150,
+   "tag": "انزل بالمظلة، دوّر على أسلحة، واكسب آخر واحد يفضل.",
+   "ver": "1.0.0",
+   "apk": {
+    "id": "1KszR9lppeoKBDAd6HL57WqZlhLxeZ8UQ",
+    "file": "IslandWar-1.0.0.apk",
+    "mb": 0.2,
+    "at": "2026-12-03"
+   },
+   "pc": {
+    "id": "1MVq_v5w1UtyQabYmKSKzp2kmziQAD1x5",
+    "file": "IslandWar-PC-1.0.0.zip",
+    "mb": 0.2,
+    "at": "2026-12-03"
+   },
+   "pcver": "1.0.0",
+   "web": "play/islandwar.html",
+   "webver": "1.0.0",
+   "land": true
   }
  ]
 }
