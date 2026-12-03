@@ -1,0 +1,670 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>جاسوس</title><style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;height:100%;background:#0b0f17;color:#e8edf5;font-family:'Segoe UI',Tahoma,Roboto,'Noto Sans Arabic','Noto Kufi Arabic',sans-serif;overflow:hidden;user-select:none}
+#app,.game,.scr{height:100%;width:100%}
+button{font-family:inherit;cursor:pointer;border:0;color:inherit}
+.scr{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:14px;background:radial-gradient(circle at 50% 30%,#1c2a44,#090d15 70%)}
+.menu .logo{font-size:clamp(40px,12vh,80px)}.menu h1{margin:0;font-size:clamp(34px,10vh,60px);letter-spacing:2px;color:#f0c24b}.sub{margin:0;color:#8fa0bd}
+.btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:6px}.btns button,button.big{background:#1f2c46;border-radius:12px;padding:10px 20px;font-size:17px;border:1px solid #33466b}
+button.big{background:#d9a63a;color:#1a1204;font-weight:700;border:0;margin-top:6px}.btns button.big{background:#d9a63a}
+.page{justify-content:flex-start;overflow:auto;padding-top:12px}.page h2{margin:4px 0;color:#f0c24b}
+.txt{max-width:760px;font-size:15px;line-height:1.7}.txt p{margin:6px 0}
+.castgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px;width:100%;max-width:960px}
+.ccard{display:flex;gap:10px;background:#141c2c;border-radius:12px;padding:8px;align-items:center}.ccard svg{border-radius:50%;flex:none}.ccard small{color:#9fb0cc;line-height:1.5}
+.set{display:flex;flex-direction:column;gap:8px;width:100%;max-width:560px}.set div{display:flex;align-items:center;justify-content:space-between;gap:6px;background:#141c2c;padding:8px 12px;border-radius:10px}.set span{flex:1;font-size:15px}
+.opt{background:#22314d;border-radius:8px;padding:7px 14px;font-size:15px}.opt.on{background:#d9a63a;color:#1a1204;font-weight:700}
+.game{display:flex;flex-direction:column;background:#0b0f17}
+.top{display:flex;align-items:center;gap:8px;padding:4px 10px;height:44px;background:#121a2a;border-bottom:1px solid #223049}
+.timer{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;color:#f0c24b;min-width:64px;text-align:center}.timer.low{color:#ff5a5a}
+.lc{flex:1;text-align:center;font-size:16px;background:#1a2438;border-radius:10px;padding:5px 8px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tl,.tr{display:flex;gap:6px;align-items:center}.ib{background:#1f2c46;border-radius:8px;padding:6px 10px;font-size:14px}
+.accuse{background:#b3322e;border-radius:8px;padding:7px 12px;font-weight:700;font-size:15px}
+.mid{flex:1;display:flex;gap:6px;padding:6px;min-height:0}
+.chat{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding:4px 6px;background:#0f1522;border-radius:10px;min-width:0}
+.msg{display:flex;gap:6px;align-items:flex-end}.msg.me{flex-direction:row-reverse}.mav svg{border-radius:50%;display:block}
+.bub{background:#1b2740;border-radius:12px 12px 12px 3px;padding:5px 10px;max-width:78%;font-size:15px;line-height:1.5;user-select:text}.bub b{font-size:12px;color:#f0c24b}.bub small{color:#8fa0bd;font-weight:400}
+.me .bub{background:#2a5a3f;border-radius:12px 12px 3px 12px}.typing .bub{opacity:.7}
+.sys{align-self:center;background:#2a2433;color:#d9c8ff;font-size:13px;padding:3px 12px;border-radius:12px}
+.side{width:min(34%,330px);display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:min-content;gap:5px;overflow-y:auto;align-content:start}
+.chr{position:relative;display:flex;align-items:center;gap:5px;background:#141c2c;border:2px solid transparent;border-radius:10px;padding:3px 4px;cursor:pointer;min-width:0}
+.chr.sel{border-color:#d9a63a;background:#1f2a42}.chr.talk{box-shadow:0 0 0 2px #4caf7a}
+.av{position:relative;flex:none}.av svg{border-radius:50%;display:block}.mk{position:absolute;top:-4px;left:-4px;font-style:normal;font-size:13px}
+.nm{display:flex;flex-direction:column;min-width:0;line-height:1.25}.nm b{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nm small{font-size:10.5px;color:#8fa0bd;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.info{position:absolute;top:0;left:2px;background:none;font-size:13px;color:#8fa0bd;padding:0 3px}
+.bot{padding:4px 8px 6px;background:#121a2a;border-top:1px solid #223049}
+.chips{display:flex;gap:5px;overflow-x:auto;padding-bottom:4px;white-space:nowrap}.chip{background:#22314d;border-radius:14px;padding:5px 12px;font-size:14px;flex:none}.chip.skip{background:#4a2a2a}
+.inrow{display:flex;gap:6px;align-items:center}.inrow input{flex:1;background:#0b0f17;border:1px solid #33466b;border-radius:10px;color:#fff;padding:8px 10px;font-size:16px;font-family:inherit;user-select:text;min-width:0}
+.tgt{font-size:13px;color:#cfd9ea;white-space:nowrap}.send{background:#d9a63a;color:#1a1204;font-weight:700;border-radius:10px;padding:8px 16px;font-size:16px}
+#modal .mod{position:fixed;inset:0;background:#000b;display:flex;align-items:center;justify-content:center;z-index:9}
+.box{background:#18233a;border-radius:14px;padding:14px;max-width:92vw;max-height:92vh;overflow:auto;text-align:center;border:1px solid #33466b}.box.wide{width:min(720px,94vw)}
+.pick,.locs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0}.pk{background:#22314d;border-radius:10px;padding:6px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;width:92px}.pk svg{border-radius:50%}
+.lcb{background:#22314d;border-radius:10px;padding:6px 8px;width:86px;display:flex;flex-direction:column;align-items:center;font-size:20px}.lcb span{font-size:12px}.lcb.cr{opacity:.35;text-decoration:line-through}
+.yes{background:#2f8f5b!important;color:#fff!important}.no{background:#b3322e!important;color:#fff!important}
+.prof{display:flex;gap:12px;text-align:right;align-items:center}.prof svg{border-radius:50%;flex:none}.prof h3{margin:0 0 4px}.prof p{margin:2px 0}.nb{display:flex;gap:6px;justify-content:center;margin:8px 0}
+.end{justify-content:flex-start;overflow:auto}.end h2{font-size:28px;margin:2px}.end.win h2{color:#5fe08f}.end.lose h2{color:#ff6b6b}.end p{margin:2px}
+.rrs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px;width:100%;max-width:900px}.rr{display:flex;gap:8px;align-items:center;background:#141c2c;border-radius:10px;padding:5px 8px;text-align:right}.rr.sp{background:#4a1d1d}.rr svg{border-radius:50%}.rr small{color:#9fb0cc}
+@media (max-height:460px){.top{height:38px}.timer{font-size:19px}.chip{padding:3px 10px;font-size:13px}.bub{font-size:14px;padding:3px 9px}.chr{padding:2px 3px}}
+</style></head><body><div id="app"></div><script>
+// ===== بيانات اللعبة: الأماكن والشخصيات =====
+// لكل مكان: حقائق مقسمة بمواضيع. "work" معلومات داخلية ما يعرفهاش غير اللي شغله مرتبط بالمكان (pro)
+const LOCS = {
+airport:{n:'المطار',ic:'✈️',pro:['tourguide','police'],
+ see:['صالة كبيرة زجاجها كتير وشاشات رحلات معلقة في كل ركن','طوابير طويلة عند شبابيك الجوازات وعربيات شنط بتتزق','طيارات بتنزل وتطلع شايفها من الإزاز'],
+ hear:['إعلانات بالميكروفون بتنادي على أرقام رحلات وبوابات','صوت عجل الشنط على الأرض ومحركات بعيدة','ناس بتتخانق على الوزن الزيادة عند الكاونتر'],
+ smell:['ريحة بن وعطور الدي فري','ريحة تكييف بارد ومعقم'],
+ do:['بنسلم الشنط ونختم الجواز وبعدين نستنى البوابة','بنفتش الشنط ونعدي من البوابة الإلكترونية','الناس بتنام على الكراسي لحد ميعاد الرحلة'],
+ people:['مسافرين من كل الجنسيات ومودعين بيعيطوا','ناس مستعجلة بتجري ناحية البوابة','عائلات معاها عيال وشنط كتير'],
+ time:['الزحمة بتبقى اكتر بالليل وفي الإجازات','لازم توصل قبل الرحلة بتلات ساعات','الرحلات شغالة ٢٤ ساعة'],
+ cost:['الأكل جوه غالي جدا والقهوة بتتحاسب بسعر مضاعف','شنطة زيادة بتتحاسب بالكيلو وبتكلف','حتة مواقف العربيات بالساعة'],
+ wear:['ناس لابسة بدل رسمية وناس لابسة ترنج للراحة','موظفين بلبس موحد وكرافتة','كل واحد لابس حاجة مريحة عشان السفر'],
+ trans:['بتيجي بتاكسي أو أوبر أو الأتوبيس','طريق طويل ولازم تحسب الزحمة','فيه مواقف عربيات كبيرة قدام الصالة'],
+ food:['كافيهات وساندوتشات مبهظة السعر','مطعم صغير فيه وجبات سريعة','مياه وعصاير في ماكينات'],
+ feel:['توتر وانتظار حتى لو الرحلة في معادها','برد التكييف جامد','مزيج فرحة وحزن في نفس الوقت'],
+ work:['بنراجع الباسبورتات وكروت الصعود على الكاونتر بنظام الحجز','بنوجه الركاب للبوابات ونتابع تأخير الرحلات من الشاشة الداخلية','أي شنطة مشبوهة بنبلغ عنها غرفة التحكم']},
+hospital:{n:'المستشفى',ic:'🏥',pro:['doctor'],
+ see:['ممرات طويلة بيضا وأبواب غرف مرقمة','سراير متحركة وأجهزة وشاشات مراقبة','كراسي انتظار قدام العيادات الخارجية'],
+ hear:['أجهزة بتصفر بصفير منتظم','نداءات على الدكاترة بالسماعة','كراسي متحركة وصوت أطباء بيتكلموا بسرعة'],
+ smell:['ريحة مطهرات وكحول قوية','ريحة قهوة بتاعة الكافيتريا بتحاول تغلب الريحة'],
+ do:['بنكشف ونعمل تحاليل وأشعة','بنزور المرضى في الغرف','بنستنى الدور قدام العيادة'],
+ people:['ممرضات ودكاترة بيجروا بين الأقسام','أهالي مرضى قاعدين قلقانين','مرضى بالبيجامات وبعضهم على كراسي'],
+ time:['العيادات الخارجية بتفتح الصبح وتقفل العصر','الطوارئ شغالة طول الوقت','ميعاد الزيارة بعد العصر'],
+ cost:['الكشف بيتحاسب بالموعد والتحاليل لوحدها','الأدوية من الصيدلية جوه بتبقى غالية','ناس بتدفع مقدم للعمليات'],
+ wear:['لبس أبيض وسماعة على الرقبة','ناس بالكمامات والجوانتيات','المرضى بيلبسوا جاون المستشفى'],
+ trans:['أسعاف بتدخل من بوابة الطوارئ','مواقف زحمة والناس بتركن بعيد','الأتوبيس بيوصل لحد البوابة الرئيسية'],
+ food:['كافيتريا بتبيع شاي وساندوتشات','الأكل بيجي للمريض في صينية','مفيش أكل خارجي للأقسام'],
+ feel:['قلق وخوف وناس بتدعي','هدوء ثقيل مش مريح','لما حد يطلع ويقول الحمد لله بيتحس بالفرق'],
+ work:['بنمر على المرضى الصبح ونكتب الملفات والأدوية','بنتابع حالة الطوارئ ونقرر تحويل الحالة للعناية','بنأخذ وقت طويل واقفين في الغرف الليل والنوبتجية']},
+school:{n:'المدرسة',ic:'🏫',pro:['teacher'],
+ see:['فصول فيها سبورات وطوابير في الحوش','أعلام وجداريات رسمها الطلاب على الحيطان','شنط مدرسية على الأرض قدام الفصول'],
+ hear:['جرس بيرن كل حصة','أولاد بيجروا ويصرخوا في الفسحة','مدرس بيشرح وصوته عالي'],
+ smell:['ريحة طباشير وسندوتشات فول','ريحة عرق الأولاد بعد الفسحة'],
+ do:['بنكتب الواجب ونحل مسائل','بنقف في الطابور الصبح وننشد السلام الجمهوري','بنتفرج على حصة رياضة في الحوش'],
+ people:['عيال بالزي المدرسي وأولياء أمور','مدرسين ومشرفين ومدير','ناس واقفة قدام بوابة بتستنى العيال'],
+ time:['بتبدأ الصبح بدري حوالي سبعة ونص','فيه فسحة نص النهار','بتقفل الساعة اتنين'],
+ cost:['المصاريف في أول السنة والكتب الخارجية بتتعب','سندوتش الكانتين بجنيهات قليلة','الدروس الخصوصية غالية'],
+ wear:['يونيفورم أزرق وأبيض','الولاد لابسين سترة وأحذية سودا','المدرس لابس قميص وبنطلون رسمي'],
+ trans:['باص المدرسة بيلف على البيوت','ناس بتوصل أولادها بالعربيات وبتعمل زحمة','بنمشي لو قريبين'],
+ food:['كانتين فيه شيبسي وعصاير','ساندوتشات من البيت في الشنطة','طابور على الكانتين في الفسحة'],
+ feel:['حماس وخوف قبل الامتحانات','ملل في الحصة الأخيرة','هيصة وضحك في الفسحة'],
+ work:['بنحضر الدروس ونصحح كراريس بالليل','بنمضي كشف الحضور وبنراجع غياب كل فصل','بنعمل اجتماعات مع أولياء الأمور آخر الشهر']},
+supermarket:{n:'السوبرماركت',ic:'🛒',pro:['shopowner'],
+ see:['رفوف طويلة مليانة علب وبضاعة','عربيات تسوق وكاشيرات في الآخر','عروض مكتوبة بخط كبير على لافتات صفرا'],
+ hear:['صفارة الكاشير وصوت الباركود','مكبر صوت بينادي على عروض','عربيات بتخبط في بعض'],
+ smell:['ريحة خبز طازة من المخبز اللي جوه','ريحة منظفات وخضار'],
+ do:['بنجيب طلبات البيت ونمشي بين الرفوف','بنقارن الأسعار ونقرا تواريخ الصلاحية','بنستنى دور طويل عند الكاشير'],
+ people:['ست معاها عربية مليانة وعيال بيطلبوا حاجات','عمال بيرصوا البضاعة','ناس بتتخانق على آخر علبة زيت'],
+ time:['اتفتح من الصبح لحد آخر الليل','أول الشهر زحمة جدا','يوم الجمعة الزحمة بتبقى مضاعفة'],
+ cost:['عروض على الزيت والسكر','الكيس بيتحاسب بجنيه','الفاتورة آخر الشهر دايما أكبر من المتوقع'],
+ wear:['عمال بلبس موحد وبادج','ناس لابسة عادي وجايه تشتري بسرعة','كاشيرات بتي شيرت أحمر'],
+ trans:['ناس معاها عربيات بتحمل في الشنط','فيه ركنة قدامه','بيوصلوا للبيت بدليفري'],
+ food:['قسم الجبنة والمخبوزات','بيتدوق عينات صغيرة في القسم','ثلاجات المشروبات ساقعة'],
+ feel:['برد التكييف وسط الثلاجات','تعب من اللف بالعربية','حماس لما تلاقي عرض حلو'],
+ work:['بنطلب البضاعة من الموردين ونراجع المخزون','بنعمل جرد آخر اليوم ونراجع الدرج','بنخفض أسعار المنتجات اللي قربت صلاحيتها تخلص']},
+restaurant:{n:'المطعم',ic:'🍽️',pro:['chef'],
+ see:['طرابيزات عليها مفارش وشموع صغيرة','مطبخ مفتوح بيبان منه نار الشوي','منيو كبير بصور الأكل'],
+ hear:['صوت أطباق وشوك وسكاكين','ضحك على الطرابيزات وموسيقى هادية','الجرسون بينادي على الطلبات'],
+ smell:['ريحة شوي وتوابل بتفتح النفس','ريحة سمنة وبصل محمر'],
+ do:['بنطلب ونستنى الأكل وبنتكلم','بنقعد على الطرابيزة ونتصور الأكل','بنحاسب ونسيب بقشيش'],
+ people:['عائلات قاعدين بيتعشوا','كابلز على طرابيزات للاتنين','جرسونات رايحة جاية بالصواني'],
+ time:['الزحمة بالليل بعد العشا','الغدا من اتنين لخمسة','لازم تحجز الجمعة'],
+ cost:['الحساب بيطلع كبير لو طلبت مشروبات','وجبة العيلة بمبلغ محترم','الخدمة ١٢٪ مضافة على الفاتورة'],
+ wear:['الجرسونات لابسين قميص أبيض وبرنيطة','الشيف بيلبس جاكت أبيض','الزباين عادي'],
+ trans:['صعب تلاقي ركنة','ناس بتيجي بتاكسي عشان الركنة','قريب من الكورنيش'],
+ food:['مشويات وكفتة وأرز','شوربة ومقبلات وسلطات','حلويات وشاي بعد الأكل'],
+ feel:['شبع وكسل بعد الأكل','لما الأكل بيتأخر بتتعصب','مكان بيقعد فيه الواحد بإرتياح'],
+ work:['بنجهز التتبيلة من الصبح ونقطع الخضار','بنقف قدام الشواية ساعات والحر جامد','بنطلع الأطباق بالدور حسب رقم الطلب']},
+train:{n:'القطار',ic:'🚆',pro:['police','taxi'],
+ see:['عربيات طويلة وكراسي متقابلة','شباك كبير والمنظر بيجري','ناس واقفة في الممر بشنطها'],
+ hear:['صوت العجل على القضبان','بياع بينادي بيع شاي وشبسي','إعلانات المحطة القادمة'],
+ smell:['ريحة حديد ودخان بعيد','ريحة أكل بيتاكل في العربية'],
+ do:['بنقعد ونتفرج من الشباك','بنقرا او بننام لحد المحطة','بنقف في الزحمة وناس بتنزل'],
+ people:['موظفين رايحين شغل وطلبة','ناس معاها فراخ وشنط كبيرة','كمساري بيعدي يقطع التذاكر'],
+ time:['بيتأخر كتير','بيتحرك على المعاد اللي مكتوب مرة واحدة في الشهر','الزحمة الصبح والعصر'],
+ cost:['التذكرة تتحدد حسب الدرجة','تذكرة الدرجة التالتة رخيصة','القاطع بيعمل غرامة لو مفيش تذكرة'],
+ wear:['ناس لابسة جاكيتات لأن في برد بالليل','الكمساري بلبس أزرق','الطلبة بشنطهم'],
+ trans:['بتوصل للمحطة بمترو أو تاكسي','المحطة جنب ميدان كبير','بتحجز قبل بيوم'],
+ food:['بياعين شاي وبسكوت بيعدوا','ساندوتشات الفول والطعمية من البيت','مياه وعصاير على الرصيف'],
+ feel:['هزة خفيفة بتنوم','ملل في الطريق الطويل','حماس في أول الرحلة'],
+ work:['بنفتش التذاكر ونحسب العدد ونراجع المحطات','بنمشي في العربيات كل نص ساعة نتأكد من الأمان','بنتعامل مع تأخير القطار والركاب الغضبانين']},
+hotel:{n:'الفندق',ic:'🏨',pro:['tourguide','chef'],
+ see:['لوبي كبير فيه ثريا وكنب فخم','كاونتر استقبال وموظف بيبتسم','أسانسيرات ومفاتيح كروت'],
+ hear:['موسيقى هادية في اللوبي','عجل الشنط على الرخام','تليفون الاستقبال بيرن'],
+ smell:['ريحة عطر فواح في المدخل','ريحة قهوة وفطار الصبح'],
+ do:['بنحجز أوضة ونسلم الجواز','بنفطر في المطعم الكبير','بنقعد في اللوبي نستنى حد'],
+ people:['سياح بكاميرات وشنط','موظفين بياقة وبدل','ناس بتعمل تشيك إن وتشيك آوت'],
+ time:['تشيك إن بعد الضهر وتشيك آوت ١٢','الفطار لحد عشرة','الاستقبال مفتوح ٢٤ ساعة'],
+ cost:['الليلة بتتحاسب بالدولار','الميني بار غالي','الضريبة على الفاتورة بتزود'],
+ wear:['موظفين بلبس رسمي ومعاهم باجات اسم','ناس لابسة مايوه رايحة الحمام','بدل وكرافتات'],
+ trans:['تاكسي بيستنى قدام الباب','باص بيوصل من المطار','فاليه بيركن العربيات'],
+ food:['بوفيه فطار مفتوح','مطعم تحت وكافيه فوق','خدمة غرف بتتأخر'],
+ feel:['راحة واسترخاء','هدوء مفيهوش ازعاج','نظافة مبالغ فيها'],
+ work:['بنجهز الغرف وبنراجع حجوزات اليوم','بنساعد الضيوف في الاستفسارات ونرتب الرحلات','بنعمل الجرد على الميني بار كل صبح']},
+cinema:{n:'السينما',ic:'🎬',pro:['student'],
+ see:['شاشة كبيرة وكراسي مخمل','بوسترات أفلام على الحيطان','ضلمة في القاعة ونور خافت على السلالم'],
+ hear:['صوت عالي ومؤثرات','ناس بتهمس وبتتكلم في الموبايل','كراكير الفشار'],
+ smell:['ريحة فشار بالزبدة','ريحة سجاد قديم'],
+ do:['بنقعد ونتفرج على الفيلم','بنشتري تذاكر وبنستنى القاعة','بنتصور مع البوستر'],
+ people:['شباب وكابلز وعيلات','عيال بتصرخ في الأفلام الكرتون','ناس بتيجي متأخرة وبتدوس على الرجل'],
+ time:['العروض بالعصر وبالليل','يوم الخميس زحمة','الفيلم ساعتين وفيه إعلانات قبله'],
+ cost:['التذكرة غالية في الويك إند','الفشار والببسي بسعر الدبل','الكومبو بيوفر شوية'],
+ wear:['ناس لابسة عادي','موظفين بيونيفورم أسود','حد لابس جاكيت عشان التكييف'],
+ trans:['قريبة من المول','بنركن في الجراج بالساعة','ناس بتيجي بميكروباص'],
+ food:['فشار وذرة وعصاير','بيتاكلوا ساندوتشات سرية','شيبسي بيطلع صوته في الهدوء'],
+ feel:['حماس وإثارة','برد القاعة','نوم لو الفيلم مش حلو'],
+ work:['بنقطع التذاكر ونفتش المقاعد قبل العرض','بنجهز ماكينة الفشار وننضف القاعة بعد كل عرض','بنشغل البروجيكتور ونتابع ميعاد كل قاعة']},
+stadium:{n:'الاستاد',ic:'🏟️',pro:['police'],
+ see:['مدرجات مليانة وعلم الفريقين','نجيلة خضرا وخطوط بيضا','شاشة عملاقة وصيحات مشجعين'],
+ hear:['هتافات وطبول','صفارة الحكم وزعيق','موسيقى الإعلانات والتعليق'],
+ smell:['ريحة دخان شماريخ','ريحة فول سوداني وسوبيا'],
+ do:['بنتفرج ونهتف ونشجع','بنعدي من بوابات التفتيش','بنتخانق مع اللي واقف قدامنا'],
+ people:['ألتراس ومشجعين وعائلات','أمن واقف في كل بوابة','باعة متجولين على الطرق'],
+ time:['الماتش بيبدأ بالليل غالبا','نص ساعة قبل الماتش الزحمة','بيخلص بعد تسعين دقيقة وخروج بطيء'],
+ cost:['التذكرة تتحدد بالمدرج','الأكل جوه غالي','الركنة قدام الاستاد بتتحاسب'],
+ wear:['تيشيرتات الفريق وكوفيات','أمن بلبس أسود','شباب بوجه مدهون بألوان'],
+ trans:['بيجي ناس كتير بالميكروباص','طرق بتتقفل قبل الماتش','المترو بيزحم بعد الماتش'],
+ food:['سندوتشات وكبدة','سوداني وترمس','عصاير ساقعة بتتباع'],
+ feel:['حماس وتوتر','حر في المدرج','فرح لما يجيب جون'],
+ work:['بنفتش الداخلين ونمنع الشماريخ','بنراقب المدرجات ونمنع النزول للأرضية','بنعمل خطة خروج الجمهور بعد الماتش']},
+mosque:{n:'المسجد',ic:'🕌',pro:['retired'],
+ see:['سجاد أخضر وصفوف مرصوصة','قبة ومئذنة ونقوش على الحيطان','أرفف مصاحف في الركن'],
+ hear:['الأذان من المئذنة','صوت إمام بيقرا قرآن','همس دعاء وخطوات خفيفة'],
+ smell:['ريحة بخور وعطور','ريحة سجاد'],
+ do:['بنتوضى ونصلي ونقعد نقرا قرآن','بنسمع خطبة الجمعة','بنستنى الصلاة في الصف'],
+ people:['مصلين شيوخ وشباب','عيال صغيرة بتجري','جيران بيتقابلوا بعد الصلاة'],
+ time:['بيمتلي وقت الصلاة','الجمعة الزحمة بتوصل للشارع','بيفضى بعد الفجر'],
+ cost:['تبرعات في الصندوق اختيارية','مفيش رسوم دخول','ناس بتتصدق وتساعد'],
+ wear:['جلابية بيضا وطاقية','بنخلع الحذاء عند الباب','سيدات بلبس محتشم وطرحة'],
+ trans:['بنوصل ماشيين','حذاء كتير على الباب','الركنة في الشارع الجانبي'],
+ food:['مفيش أكل جوه','مياه باردة من كولدير','أحيانا إفطار جماعي في رمضان'],
+ feel:['سكينة وراحة','برد الرخام تحت القدم','خشوع'],
+ work:['بنرتب الصفوف ونجهز الميكروفون قبل الأذان','بنعمل جدول الدروس ونراجع النظافة','بنفتح الباب بدري للفجر وبنقفله بعد العشاء']},
+beach:{n:'الشاطئ',ic:'🏖️',pro:['tourguide','taxi'],
+ see:['رمل أصفر وشمسيات ملونة','موج بيجي ويروح وأفق أزرق','مراكب على بعيد'],
+ hear:['صوت الموج وأطفال بتضحك','باعة بينادوا على ذرة وآيس كريم','موسيقى من الكافيهات'],
+ smell:['ريحة ملح ويود','ريحة كريم الشمس'],
+ do:['بنسبح ونبني قلاع رمل','بنتشمس على الشازلونج','بنلعب كورة على الرمل'],
+ people:['عائلات ومصطافين','شباب بيلعبوا طاولة','سياح بمايوهات'],
+ time:['الزحمة الصبح والعصر','الغروب أحلى وقت','بالليل بيبقى هادي'],
+ cost:['الشمسية والكرسي بيتأجروا','الدخول للشاطئ الخاص بتذكرة','الأكل بالبحر غالي'],
+ wear:['مايوهات وشورتات وبرانس','نضارات شمس وقبعات','حفاة على الرمل'],
+ trans:['بتيجي بميكروباص من المحطة','طريق الساحل زحمة الصيف','ركنة قدام الشاطئ بالساعة'],
+ food:['ذرة مشوي وآيس كريم','سمك مشوي في المطاعم','عصير قصب'],
+ feel:['حر ورطوبة','نسيم يعدل المزاج','كسل وراحة'],
+ work:['بنأجر الشمسيات ونرتب الشازلونجات','بنحاول نجمع الزباين من الصبح','بنراقب السباحين وقت الزحمة']},
+bank:{n:'البنك',ic:'🏦',pro:['banker'],
+ see:['كاونترات زجاج وموظفين قاعدين','ماكينات صراف على الجنب','طابور على النمرة وشاشة عرض'],
+ hear:['صوت عد الفلوس','الماكينة بتنادي النمرة','تليفونات وتكييف'],
+ smell:['ريحة ورق وطابعات','ريحة كولونيا الموظفين'],
+ do:['بنفتح حساب ونسحب فلوس','بنستنى دورنا بالنمرة','بنوقع على أوراق كتير'],
+ people:['موظفين بدلة','معاشات وزباين كبار في السن','شباب بيحولوا فلوس'],
+ time:['مفتوح الصبح لحد الضهر تقريبا','نهاية الشهر زحمة','الأحد والخميس الأكثر ازدحام'],
+ cost:['مصاريف إدارية على الحساب','عمولة على التحويلات','فوايد الشهادة تتحسب سنوي'],
+ wear:['بدل رسمية وكرافتات','أمن بلبس أسود','ناس رايحة بسرعة من شغلها'],
+ trans:['قريب من موقف','بنركن بصعوبة','مكان بيتوصل له بالمترو'],
+ food:['مفيش أكل','موظفين بيشربوا شاي','ماكينة مشروبات في الركن'],
+ feel:['توتر لو معاك مبلغ كبير','ملل من الانتظار','أمان لما تلاقي الأمن'],
+ work:['بنراجع رصيد الزبون ونطلب بطاقة الرقم القومي','بنقفل الخزنة ونراجع حركة اليوم','بنصدر الشيكات ونفتح حسابات جديدة']},
+gas:{n:'محطة البنزين',ic:'⛽',pro:['taxi'],
+ see:['طلمبات بتتفرج عليها وعدادات','مظلة كبيرة وعربيات واقفة','محل صغير جنبها'],
+ hear:['صوت ماتور بيشتغل','العامل بيصرخ بنزين كام','موسيقى من عربية'],
+ smell:['ريحة بنزين قوية','ريحة زيت محروق'],
+ do:['بنملا الخزان وندفع','بنفرد الإطارات ونفحص الزيت','بنشتري سجاير وبسكويت'],
+ people:['سواقين عربيات ونقل','عمال بلبس موحد','موتوسيكلات'],
+ time:['شغالة ٢٤ ساعة','الزحمة بعد الضهر','بالليل بتبقى فاضية'],
+ cost:['سعر اللتر بيتغير','الزيت بعلبة غالية','الغسيل بيتحاسب منفصل'],
+ wear:['عمال بلبس أصفر عاكس','سواقين بلبس شغل','حد بلبس عادي'],
+ trans:['على طريق سريع','بنوقف على جنب','فيه لافتة كبيرة من بعيد'],
+ food:['ساندوتشات وكاكاو في المحل','شيبسي وعصير','قهوة سريعة'],
+ feel:['ملل من الاستنى','استعجال','سهر من السواقة'],
+ work:['بنعبي الخزانات وندي العداد للزبون','بنراجع صافي بيع الوقود آخر النوبتجية','بنعمل صيانة للطلمبات وبنقيس الخزان الأرضي']},
+wedding:{n:'قاعة الأفراح',ic:'💍',pro:['chef','housewife'],
+ see:['أضواء ملونة وكوشة كبيرة','طرابيزات بتتوزع حوالين الراقصين','العروسة والعريس على المنصة'],
+ hear:['زغاريط وموسيقى عالية','دي جي وراقصين','ميكروفون المطرب'],
+ smell:['ريحة بخور وعطور','ريحة أكل بوفيه'],
+ do:['بنرقص ونتصور مع العروسين','بنبارك ونسلم بالنقوطة','بنقعد على الطرابيزات ونستنى الأكل'],
+ people:['أهل العروسة والعريس','ستات لابسة فساتين سهرة','عيال بتجري بين الطرابيزات'],
+ time:['بتبدأ الساعة ١٠ بالليل','بتخلص بعد نص الليل','الزفة في الأول'],
+ cost:['النقوطة بتتحسب حسب القرابة','تأجير القاعة بالآلاف','الدي جي والمصور بياخدوا كتير'],
+ wear:['بدل وفساتين سهرة','العريس ببدلة والعروسة فستان','ستات بحجاب مزركش'],
+ trans:['بنيجي بعربيات','الشارع بيتزحم','أتوبيسات بتجيب المعازيم'],
+ food:['بوفيه كبير ولحمة وأرز','تورتة وعصاير','ساندوتشات في الآخر'],
+ feel:['فرحة وهيصة','الدوشة بتتعب الودن','حر من الزحمة'],
+ work:['بنجهز البوفيه من العصر ونرص الأطباق','بنعمل ترتيب الطرابيزات حسب الأسر','بنظبط الكوشة والإضاءة قبل ما المعازيم يوصلوا']}
+};
+
+// ===== شخصيات الكاست (٩) =====
+// sharp: قوة الملاحظة، nerv: توتر، talk: كثرة الكلام، style: أسلوب الكلام
+const CAST = [
+{id:'monir',name:'منير السيد',age:54,job:'taxi',jobAr:'سواق تاكسي',from:'شبرا',fam:'متجوز وعنده ٣ ولاد',hobby:'سماع أم كلثوم',style:'street',tic:'يا ريّس',sharp:.55,nerv:.35,talk:.8,g:'m',look:{skin:'#c99a73',hair:'#7a7a7a',hs:'short',beard:'stub',gl:0,cl:'#3b4a63',cv:'shirt'},bio:'سواق تاكسي بقاله ٢٥ سنة. بيعرف كل شوارع القاهرة وبيحب يحكي.'},
+{id:'dina',name:'د. دينا فؤاد',age:38,job:'doctor',jobAr:'طبيبة',from:'المعادي',fam:'متجوزة وعندها بنت',hobby:'القراءة',style:'formal',tic:'بشكل عام',sharp:.8,nerv:.2,talk:.55,g:'f',look:{skin:'#e3bd9c',hair:'#2a1c14',hs:'bun',beard:'none',gl:1,cl:'#f1f4f7',cv:'scrubs'},bio:'دكتورة بتشتغل في مستشفى حكومي. هادية ودقيقة وبتلاحظ التفاصيل.'},
+{id:'sayed',name:'سيد عبد الله',age:46,job:'shopowner',jobAr:'صاحب سوبرماركت',from:'إمبابة',fam:'متجوز وعنده ٤ عيال',hobby:'الكورة (أهلاوي)',style:'street',tic:'والله العظيم',sharp:.45,nerv:.4,talk:.9,g:'m',look:{skin:'#b78559',hair:'#1f1812',hs:'short',beard:'full',gl:0,cl:'#6b3f2c',cv:'shirt'},bio:'عنده سوبرماركت في الحي من ١٥ سنة. كلامه كتير وبيحب يضحك.'},
+{id:'nahla',name:'نهلة إبراهيم',age:29,job:'teacher',jobAr:'مدرسة لغة عربية',from:'طنطا',fam:'خطيبة',hobby:'الرسم والشعر',style:'warm',tic:'يعني إيه',sharp:.7,nerv:.45,talk:.7,g:'f',look:{skin:'#dcb08c',hair:'#4a2d1d',hs:'hijab',hijab:'#7a4b86',beard:'none',gl:1,cl:'#4c6a8a',cv:'blouse'},bio:'مدرسة عربي في مدرسة إعدادية. حنينة وبتحب الأدب.'},
+{id:'karim',name:'كريم ناصر',age:33,job:'engineer',jobAr:'مهندس برمجيات',from:'مدينة نصر',fam:'أعزب',hobby:'ألعاب الفيديو',style:'modern',tic:'بصراحة كده',sharp:.75,nerv:.3,talk:.5,g:'m',look:{skin:'#d3a67c',hair:'#171310',hs:'short',beard:'stub',gl:1,cl:'#2e3e4e',cv:'tee'},bio:'مهندس برمجيات بيشتغل ريموت. ذكي وبيحب يحلل.'},
+{id:'amal',name:'أم محمد (أمل حسن)',age:52,job:'housewife',jobAr:'ربة منزل',from:'الجيزة',fam:'٣ عيال وحفيدتين',hobby:'الطبخ والمسلسلات',style:'warm',tic:'ربنا يخليك',sharp:.5,nerv:.35,talk:.95,g:'f',look:{skin:'#d1a27b',hair:'#6e6e6e',hs:'hijab',hijab:'#2f5d50',beard:'none',gl:0,cl:'#8c4a3a',cv:'blouse'},bio:'ست بيت بتحب تحكي عن عيالها وأكلها. بتلاحظ كل حاجة.'},
+{id:'hany',name:'هاني فتحي',age:41,job:'banker',jobAr:'موظف بنك',from:'مصر الجديدة',fam:'متجوز وعنده ولد',hobby:'تنس الطاولة',style:'formal',tic:'بالظبط',sharp:.65,nerv:.25,talk:.45,g:'m',look:{skin:'#e0b896',hair:'#241a14',hs:'side',beard:'none',gl:1,cl:'#1f2a44',cv:'suit'},bio:'موظف بنك رسمي وبيحب الدقة في كل حاجة.'},
+{id:'yara',name:'يارا طارق',age:22,job:'student',jobAr:'طالبة جامعية',from:'الإسكندرية',fam:'عايشة مع أهلها',hobby:'السينما والتصوير',style:'modern',tic:'يا جماعة',sharp:.55,nerv:.6,talk:.75,g:'f',look:{skin:'#eec5a2',hair:'#2b1a10',hs:'long',beard:'none',gl:0,cl:'#b84a62',cv:'tee'},bio:'طالبة إعلام جامعة. عصبية شوية ومتحمسة.'},
+{id:'wael',name:'اللواء وائل رشدي',age:63,job:'retired',jobs:['retired','police'],jobAr:'ضابط شرطة سابق',from:'الزمالك',fam:'متجوز وعنده بنتين',hobby:'الدومينو والمسجد',style:'formal',tic:'يا بني',sharp:.85,nerv:.15,talk:.4,g:'m',look:{skin:'#d9b08a',hair:'#d8d8d8',hs:'bald',beard:'none',gl:1,cl:'#4a4a3f',cv:'shirt'},bio:'ضابط سابق على المعاش. هادي جدا وملاحظ لأي كدبة.'}
+];
+
+const SHN={monir:['منير','منير السيد'],dina:['دكتورة دينا','د. دينا فؤاد'],sayed:['سيد','سيد عبد الله'],nahla:['نهلة','نهلة إبراهيم'],karim:['كريم','كريم ناصر'],amal:['أم محمد','أم محمد'],hany:['هاني','هاني فتحي'],yara:['يارا','يارا طارق'],wael:['اللواء وائل','اللواء وائل']};
+CAST.forEach(c=>{c.sh=SHN[c.id][0];c.disp=SHN[c.id][1];});
+// ===== محرك الحوار والذكاء =====
+const R=(a)=>a[Math.floor(Math.random()*a.length)];
+const rnd=()=>Math.random();
+const norm=s=>(s||'').replace(/[\u064B-\u065F\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[؟?!.,،:؛"'()\-\/]/g,' ').toLowerCase();
+const STOP=new Set('ايه ده دي دا هو هي انت انتي في من علي الي اللي مع ولا او بس كان كانت عن يا ان اني انا ليه ازاي فين امتي مين كام لما لو كل حاجه حاجات بتاع بتاعه عند عندك عندكم هل فيه بقي يعني كده كدا دلوقتي قبل بعد زي نفس تقريبا اوي جدا كتير شويه ممكن عشان عاوز عايز مش ما لا نعم ايوه طب طيب هناك هنا المكان مكان ناس الناس'.split(' '));
+function stem(w){ if(/^(وال|بال|لل|كال|فال)/.test(w)&&w.length>5) w=w.slice(3); else if(w.startsWith('ال')&&w.length>4) w=w.slice(2); return w; }
+function stems(t){ return norm(t).split(/\s+/).filter(w=>w.length>=3).map(stem).filter(w=>w.length>=3&&!STOP.has(w)); }
+const TOPICS=['see','hear','smell','do','people','time','cost','wear','trans','food','feel','work'];
+const TNAME={see:'الشكل',hear:'الصوت',smell:'الريحة',do:'النشاط',people:'الناس',time:'الوقت',cost:'الفلوس',wear:'اللبس',trans:'المواصلات',food:'الأكل',feel:'الإحساس',work:'الشغل'};
+const LEX={}; for(const id in LOCS){ const s=new Set(); TOPICS.forEach(t=>(LOCS[id][t]||[]).forEach(x=>stems(x).forEach(w=>s.add(w)))); LEX[id]=s; }
+const IN={
+ accuse:/(جاسوس|سباي|بتكدب|كداب|بتمثل|انت مش|مش انت اللي|انت اللي مش)/,
+ personal:/(اسمك|شغلك|بتشتغل|ساكن|متجوز|عندك عيال|عمرك|منين|اصلك|هوايت|اولادك|اهلك|بتحب ايه|مين انت|انت مين|عايش)/,
+ memory:/(اخر مره|امبارح|اخر مرة|فاكر|اخر زياره|زرت|اول مره|اخر ما|كنت هناك امتي)/,
+ see:/(شايف|شوف|شكل|(^|\s)لون|منظر|بتشوف|اشوف|ديكور|مبني|حجم|كبير|صغير|نضيف|نور|ضلمه|بيبان|لفت نظرك|عامل ازاي من جوه)/,
+ hear:/(صوت|اصوات|سمع|بتسمع|دوش|ضوض|موسيق|هدوء|هادي|ازعاج|ضجه)/,
+ smell:/((^|\s)ريح|(^|\s)شم|بتشم|عطر)/,
+ do:/(بتعمل|بيعمل|بنعمل|نشاط|بتعملو|عملت|بيعملو|اساسا|بتتفرج|بتلعب|بيحصل|بتقعد)/,
+ people:/(ناس|زحم|مين|زباين|عدد|شباب|اطفال|عيال|كام واحد|حد معاك|حشد|ازدحام|بتقابل)/,
+ time:/(امتي|وقت|ساعه|مواعيد|بيفتح|بيقفل|صبح|ليل|مساء|فتره|مده|يوم|بتروح هناك)/,
+ cost:/(سعر|فلوس|بكام|تذكر|غالي|رخيص|رسوم|حساب|تكلف|دفع|ادفع|اجر|عمول|بتدفع)/,
+ wear:/(لبس|لابس|بتلبس|زي |يونيفورم|ملابس|البس|هدوم)/,
+ trans:/(مواصلات|توصل|وصلت|رحت|عربي|ركن|مترو|اتوبيس|ميكروباص|طريق|بعيد|قريب|مسافه|موقف|بتروح ازاي|الوصول)/,
+ food:/(اكل|شرب|اكلت|شربت|قهوه|(^|\s)شاي(\s|$)|عشا|غدا|فطار|ساندوتش|جعان|بيتاكل|مشروب|عصير|سناك|بتاكل)/,
+ feel:/(حاسس|حاسه|بتحس|بتحب|ملل|بتتضايق|برد|(^|\s)حر(\s|$)|(^|\s)جو(\s|$)|تكييف|مزاج|راحه|قلق|توتر|مريح|احساس)/,
+ work:/(شغلك له|علاقه بالمكان|بتشتغل هناك|شغل المكان|لو اشتغلت|وظيفه)/
+};
+const GENERIC={
+ see:[['المكان فيه ناس كتير ومتحرك والدنيا منورة','ALL'],['ديكور بسيط ونضيف بس مفيهوش حاجة تتنسي','ALL'],['المكان واسع ومنظم ومعظم الناس عارفين رايحين فين','ALL'],['شفت ناس واقفة بتستنى دورها','airport,hospital,bank,supermarket,train,cinema,stadium'],['منظر حلو وناس مبسوطة','beach,wedding,stadium,hotel,restaurant,cinema']],
+ hear:[['دوشة معقولة مش مزعجة','ALL'],['أصوات ناس بتتكلم من كل حتة','ALL'],['صوت موسيقى من بعيد','restaurant,wedding,hotel,cinema,beach,stadium,gas'],['هدوء غالبا ومحدش بيعلي صوته','mosque,school,bank,hospital,hotel']],
+ smell:[['ريحة المكان عادية بس مميزة','ALL'],['فيه ريحة معينة بتفتكرها لو دخلت تاني','ALL'],['ريحة أكل بتفتح النفس','restaurant,wedding,hotel,stadium,supermarket,train']],
+ do:[['بنعمل اللي جايين عشانه وبنمشي','ALL'],['الواحد بيقعد شوية وبعدين بيقوم','ALL'],['بنقعد نستنى دورنا','airport,hospital,bank,train,school,gas'],['بنستمتع بالوقت مع الناس','beach,wedding,cinema,stadium,restaurant,hotel']],
+ people:[['ناس من كل الأنواع','ALL'],['عيلات وشباب وكبار بس الغالب الشباب','ALL'],['موظفين بيشتغلوا بجدية','airport,hospital,bank,hotel,supermarket,restaurant,gas']],
+ time:[['بيتغير حسب اليوم والوقت','ALL'],['الزحمة في وقت معين بس الباقي هادي','ALL']],
+ cost:[['الأسعار معقولة بس ممكن تزيد','ALL'],['بيتحسب بعدين وساعات بيغلى','ALL']],
+ wear:[['كل واحد لابس اللي يناسب اللي جاي عشانه','ALL'],['لبس عادي ومتنوع','ALL']],
+ trans:[['بتوصله بأي طريقة بس الأحسن مواصلات','ALL'],['مش بعيد عن المواصلات','ALL']],
+ food:[['فيه حاجات تتاكل وتتشرب','ALL'],['لو جعان بتلاقي حاجة قريبة','ALL']],
+ feel:[['إحساس مختلط بين الراحة والتوتر','ALL'],['الواحد بيحس بتغيير في المزاج','ALL']],
+ work:[['ده مش مجالي بس بسمع من الناس','ALL'],['أنا مش من شغل المكان ده بس عارف اللي بيحصل فيه','ALL']]
+};
+const VAGUE=['مش فاكر التفاصيل دي بالظبط','ما خدتش بالي من ده','ده مش في دماغي دلوقتي','صعب أحدد، بيفرق من مرة للتانية','ماليش دعوة بالحتة دي بصراحة'];
+const DODGE=['ليه بتسأل السؤال ده؟','وإنت بتشوفه إيه؟ قولي رأيك الأول','سؤال غريب شوية، قصدك إيه؟','أنا عن نفسي رأيي إنه عادي، وإنت؟'];
+const STY={
+ street:{pre:['يا عم ','بص ','والله ','أيوه ','هو '],suf:[' يعني.',' وخلاص.',' زي ما إنت عارف.',' بقى.']},
+ formal:{pre:['بصراحة، ','من وجهة نظري، ','عادةً ','تقريبًا '],suf:['.',' كما أذكر.',' على ما أعتقد.']},
+ warm:{pre:['يا حبيبي ','والله يا قلبي ','بص يا ابني ','أنا فاكرة ','أيوه '],suf:[' ربنا يسهل.',' والله.',' يا رب دايمًا.']},
+ modern:{pre:['بص ','يعني ','حرفيًا ','ببساطة '],suf:[' يعني.',' عادي.',' تقريبًا.',' بصراحة.']}
+};
+function lite(ch,t){ t=t.replace(/[.،؟?]+$/,''); const s=STY[ch.style]; return t+(rnd()<.4?R(s.suf):'.').replace(/^\s*\.\.$/,'.'); }
+function styled(ch,t){ const s=STY[ch.style]; const q=/[؟?]$/.test(t); let o=(rnd()<.6?R(s.pre):'')+t; o=o.replace(/[.،؟?]+$/,''); if(q) return o+'؟'; let sf=rnd()<.55?R(s.suf):'.'; o+=sf; if(rnd()<.22&&!o.includes(ch.tic)){ o=rnd()<.5?ch.tic+'، '+o:o.replace(/[.]$/,'')+'، '+ch.tic+'.'; } return o.replace(/\.\./g,'.').replace(/\.\s*،/g,'،'); }
+
+const QTPL={
+ see:['بتشوف إيه أول ما تدخل المكان؟','شكل المكان من جوه عامل إزاي؟','إيه أكتر حاجة بتلفت نظرك هناك؟'],
+ hear:['بتسمع إيه هناك؟','المكان دوشة ولا هادي؟','إيه الأصوات اللي بتفضل في ودنك؟'],
+ smell:['ريحة المكان عاملة إزاي؟','فيه ريحة معينة هناك؟'],
+ do:['بتعمل إيه هناك عادة؟','الناس بتعمل إيه جوه بالظبط؟','لو روحت هناك دلوقتي هتبدأ بإيه؟'],
+ people:['مين الناس اللي بتقابلهم هناك؟','الناس اللي هناك عاملين إزاي؟','الزحمة هناك عاملة إزاي؟'],
+ time:['أنهي وقت الزحمة هناك؟','بتروح هناك امتى عادة؟','المكان بيفتح ويقفل امتى؟'],
+ cost:['بتدفع كام تقريبا هناك؟','الأسعار هناك عاملة إزاي؟'],
+ wear:['بتلبس إيه لما تروح هناك؟','الناس لابسة إيه هناك؟'],
+ trans:['بتروح هناك إزاي؟','الوصول للمكان سهل؟'],
+ food:['بتاكل أو بتشرب إيه هناك؟','فيه أكل هناك؟'],
+ feel:['بتحس بإيه لما تكون هناك؟','المكان مريح ولا بيتعب؟'],
+ work:['شغلك له علاقة بالمكان ده؟','لو اشتغلت هناك كنت هتعمل إيه؟'],
+ memory:['آخر مرة كنت هناك امتى؟','فاكر آخر مرة روحت فيها هناك؟']
+};
+const PERS=[
+ ['اسم','اسمي {name}'],['شغل','أنا {jobAr}'],['منين','أنا من {from}'],['عيل','{fam}'],['حب','بحب {hobby}'],['عمر','عندي {age} سنة']
+];
+
+// ===== حالة الجولة =====
+function newRound(opts){
+ const pool=[...CAST].sort(()=>rnd()-.5).slice(0,opts.n).map(c=>({...c,mem:{},know:{},said:[]}));
+ const locId=R(Object.keys(LOCS));
+ const meSpy=opts.role==='spy'||(opts.role==='random'&&rnd()<1/(opts.n+1));
+ const spyId=meSpy?'me':R(pool).id;
+ pool.forEach(c=>{ c.isSpy=(c.id===spyId); (c.jobs||[c.job]); TOPICS.forEach(t=>{ c.know[t]=rnd()<.72; }); });
+ const g={opts,chars:pool,loc:locId,spyId,meSpy,t0:Date.now(),left:opts.minutes*60,log:[],sus:{},belief:{},heard:0,
+  fails:0,asked:{},asker:null,pending:null,waitMe:null,myTurn:false,over:false,notes:{},crossed:{},announced:{},lastQ:{},qcount:{}};
+ pool.forEach(c=>{ g.sus[c.id]={}; [...pool.map(x=>x.id),'me'].forEach(o=>{ if(o!==c.id) g.sus[c.id][o]=0; }); });
+ Object.keys(LOCS).forEach(l=>g.belief[l]=1);
+ return g;
+}
+function isPro(ch,loc){ const js=ch.jobs||[ch.job]; return LOCS[loc].pro.some(p=>js.includes(p)); }
+
+// ===== تحديد الموضوع من سؤال حر =====
+function parseQ(q,g){
+ const n=norm(q);
+ if(IN.accuse.test(n)) return {k:'accuse'};
+ for(const id in LOCS){ const nn=norm(LOCS[id].n).replace(/^ال/,''); if(n.includes(nn)&&nn.length>3) return {k:'locname',loc:id}; }
+ if(IN.work.test(n)) return {k:'topic',topics:['work'],qs:[],yn:false};
+ if(IN.personal.test(n)) return {k:'personal',n};
+ if(IN.memory.test(n)) return {k:'memory'};
+ const hits=TOPICS.filter(t=>IN[t]&&IN[t].test(n));
+ const qs=stems(q);
+ return {k:'topic',topics:hits,qs,yn:/(^|\s)(هل|فيه|موجود|عندكم)(\s|$)/.test(n)};
+}
+function findFact(loc,qs){ // أقرب حقيقة بالكلمات
+ if(!qs.length) return null; let best=null,bs=0;
+ for(const t of TOPICS) for(const f of (LOCS[loc][t]||[])){ const fs=new Set(stems(f)); let s=0; qs.forEach(w=>{ if(fs.has(w)) s++; }); if(s>bs){bs=s;best={t,f};} }
+ return bs>=1?best:null;
+}
+
+// ===== إجابة شخصية =====
+function answer(ch,g,q){
+ const p=parseQ(q,g); let out;
+ if(p.k==='accuse'){ if(ch.isSpy) return {text:lite(ch,R(['بتتهمني أنا؟ ده أنا اللي أول من يكشف الجاسوس','ليه أنا بالذات؟ اسأل أسئلة وهتعرف','هههه لو أنا الجاسوس كنت اتكلمت أقل'])),kind:'dodge'}; return {text:lite(ch,R(['لا يا أخي مش أنا، أنا '+(ch.g==='f'?'عارفة':'عارف')+' المكان كويس','لو أنا جاسوس يبقى القطر يمشي بيا بالعكس','اسألني عن المكان وهتتأكد'])),kind:'meta'}; }
+ if(p.k==='locname'){ if(ch.isSpy) return {text:lite(ch,R(['ماتقولش اسم المكان بصوت عالي، كده بتحرق الدنيا','هو إنت عارف المكان ولا بتخمن؟'])),kind:'dodge'}; return {text:lite(ch,R(['ماينفعش أأكد ولا أنفي، كده هتفضحنا قدام الجاسوس','حاجة زي كده مش هرد عليها صريح، اسأل عن تفاصيله'])),kind:'meta'}; }
+ if(p.k==='personal'){ const n=p.n; let a; if(/(اسمك|مين انت|انت مين)/.test(n)) a=ch.name+'، '+ch.jobAr; else if(/(شغل|بتشتغل)/.test(n)) a='أنا '+ch.jobAr; else if(/(منين|اصلك|ساكن|عايش)/.test(n)) a='أنا من '+ch.from; else if(/(متجوز|عيال|اولاد|اهلك)/.test(n)) a=ch.fam; else if(/(هوايت|بتحب)/.test(n)) a='بحب '+ch.hobby; else a='عندي '+ch.age+' سنة'; return {text:lite(ch,a),kind:'meta'}; }
+ if(p.k==='memory') return memoryAns(ch,g);
+ // موضوع
+ let topic;
+ if(p.topics.length) topic=p.topics.sort((a,b)=>TOPICS.indexOf(a)-TOPICS.indexOf(b))[0]; else topic=null;
+ if(!ch.isSpy){
+  const sp=findFact(g.loc,p.qs);
+  if(sp && (!topic||sp.t===topic||p.qs.length)){ const r=fromFact(ch,g,sp.t,sp.f,topic); if(p.yn&&!/^قلتلك/.test(r.text)) r.text=styled(ch,R(['أيوه، ','أيوه فيه، ','فعلا، '])+sp.f); return r; }
+  if(!topic){ if(p.yn) return {text:styled(ch,R(['مش فاكر حاجة زي كده هناك','أنا ما شفتش الحاجة دي بصراحة','مش متأكد، ما خدتش بالي'])),kind:'vague'}; topic=R(['see','do','feel','people']); }
+  return topicAns(ch,g,topic);
+ }
+ // الجاسوس
+ if(!topic){ if(rnd()<.5) return {text:styled(ch,R(DODGE)),kind:'dodge'}; topic=R(TOPICS.slice(0,11)); }
+ return spyAns(ch,g,topic);
+}
+function fromFact(ch,g,t,f,reqTopic){ ch.mem[t]=ch.mem[t]||[]; const again=ch.mem[t].includes(f); if(!again) ch.mem[t].push(f); return {text:styled(ch,(again?'قلتلك قبل كده، ':'')+f),kind:'true',topic:t,fact:f}; }
+function topicAns(ch,g,topic){
+ const L=LOCS[g.loc]; let facts,own=false;
+ if(topic==='work'){ if(isPro(ch,g.loc)){ facts=L.work; own=true; ch.mem.work=ch.mem.work||[]; if(!ch.mem.work.length) return (ch.mem.work.push(L.work[0]),{text:lite(ch,'أيوه، شغلي مرتبط بالمكان ده. '+L.work[0]),kind:'true',topic}); } else return {text:lite(ch,R(VAGUE)+'، '+R(['أنا زبون عادي هناك','أنا بروح زي أي حد'])),kind:'vague',topic}; }
+ else { if(!ch.know[topic]&&!isPro(ch,g.loc)&&['cost','time','trans'].includes(topic)) return {text:styled(ch,R(VAGUE)),kind:'vague',topic}; facts=L[topic]; if(isPro(ch,g.loc)&&rnd()<.4&&topic==='do') facts=L.work; }
+ ch.mem[topic]=ch.mem[topic]||[];
+ let unused=facts.filter(f=>!ch.mem[topic].includes(f));
+ if(!unused.length) { const f=R(ch.mem[topic]); return {text:styled(ch,'قلتلك، '+f),kind:'true',topic,fact:f}; }
+ // اتساق: لو اتسأل نفس الموضوع قبل كده، بيكرر نفس الإجابة غالبا
+ const f=R(unused); ch.mem[topic].push(f);
+ return {text:styled(ch,(own?'بحكم شغلي، ':'')+f),kind:'true',topic,fact:f};
+}
+function memoryAns(ch,g){
+ if(ch.isSpy){ return {text:styled(ch,R(['من فترة، مش فاكر بالظبط','كنت هناك من كام شهر مع ناس قرايبي','مش بروح كتير بس بعدي'])),kind:'generic',topic:'memory'}; }
+ if(ch.mem._memory) return {text:styled(ch,'قلتلك قبل كده، '+ch.mem._memory),kind:'true',topic:'memory'};
+ const when=R(['الأسبوع اللي فات','من حوالي شهر','قبل رمضان','من كام يوم','يوم الجمعة اللي فاتت']);
+ const who=R(['مع مراتي','مع صحابي','لوحدي','مع أخويا','مع زمايلي','مع بنتي','مع ماما']);
+ const f=R((LOCS[g.loc].see||[]).concat(LOCS[g.loc].do||[]).concat(LOCS[g.loc].people||[]));
+ ch.mem._memory='كنت هناك '+when+' '+who+'، وفاكر إن '+f; return {text:styled(ch,ch.mem._memory),kind:'true',topic:'memory'};
+}
+function spyAns(ch,g,topic){
+ const dg={easy:.26,normal:.16,hard:.07}[g.opts.diff]*(0.6+ch.nerv);
+ // أقرب مكانين في اعتقاد الجاسوس
+ const top=Object.keys(g.belief).sort((a,b)=>g.belief[b]-g.belief[a]).slice(0,3);
+ if(rnd()<dg){ // زلة
+  const others=Object.keys(LOCS).filter(l=>!top.includes(l)); const l2=R(others); const arr=LOCS[l2][topic]||LOCS[l2].see;
+  const f=R(arr); return {text:styled(ch,f),kind:'slip',topic,fact:f,from:l2};
+ }
+ if(g.heard>=2&&rnd()<{easy:.12,normal:.35,hard:.55}[g.opts.diff]){ const l1=top[0]; const arr=LOCS[l1][topic]||LOCS[l1].see; const f=R(arr); return {text:styled(ch,f),kind:'guess',topic,fact:f,from:l1}; }
+ if(rnd()<.14) return {text:styled(ch,R(DODGE)),kind:'dodge',topic};
+ let pool=GENERIC[topic].filter(x=>x[1]==='ALL'||x[1].split(',').some(l=>top.includes(l)));
+ if(!pool.length) pool=GENERIC[topic];
+ ch.mem[topic]=ch.mem[topic]||[]; let un=pool.filter(x=>!ch.mem[topic].includes(x[0])); if(!un.length) un=pool;
+ const pick=R(un); ch.mem[topic].push(pick[0]);
+ return {text:styled(ch,pick[0]),kind:'generic',topic};
+}
+
+// ===== الملاحظة وتحديث الشك =====
+function overlapLoc(text,loc){ const s=stems(text); let n=0; s.forEach(w=>{ if(LEX[loc].has(w)) n++; }); return n; }
+function observe(g,asker,ans,answerer){ // answerer: char (spy or not)
+ g.heard++;
+ const al=ans.kind;
+ // اعتقاد الجاسوس
+ if(al==='true'||al==='slip'||al==='guess'){ Object.keys(LOCS).forEach(l=>{ const o=overlapLoc(ans.text,l); if(o) g.belief[l]*=(1+o*.9); }); }
+ g.chars.forEach(c=>{ if(c.id===answerer.id) return;
+  if(c.isSpy){ if(!answerer.isSpy && (al==='vague'||al==='dodge')) g.sus[c.id][answerer.id]+=.3; return; }
+  const s=c.sharp*(0.7+rnd()*.6);
+  let d=0; if(al==='true') d=-.25; else if(al==='vague') d=.35*s; else if(al==='dodge') d=.7*s; else if(al==='generic') d=.9*s; else if(al==='guess'){ d=overlapLoc(ans.text,g.loc)>0?-.1:1.5*s; } else if(al==='slip') d=(rnd()<.35+s*.55)?2.6*s:.4;
+  if(d>0) d*={easy:1,normal:.7,hard:.5}[g.opts.diff]*(0.75+rnd()*.5);
+  g.sus[c.id][answerer.id]=Math.max(0,(g.sus[c.id][answerer.id]||0)+d);
+ });
+}
+function observeMe(g,asker,text,topic){ // إجابة أحمد على سؤال AI
+ const o=overlapLoc(text,g.loc); const short=stems(text).length<2;
+ g.chars.forEach(c=>{ if(c.isSpy) return; const s=c.sharp*(0.7+rnd()*.6);
+  if(!g.meSpy){ g.sus[c.id].me=Math.max(0,g.sus[c.id].me-.1); return; }
+  if(o>=1) g.sus[c.id].me=Math.max(0,g.sus[c.id].me-.35); else g.sus[c.id].me+= (short?1.0:1.3)*s;
+  // زلة: كلام عن مكان تاني
+  for(const l in LOCS){ if(l!==g.loc && overlapLoc(text,l)>=2 && o===0){ g.sus[c.id].me+=1.6*s; break; } }
+ });
+ return o;
+}
+function topSus(g,c){ const m=g.sus[c.id]; let b=null,v=-1; for(const k in m){ if(m[k]>v){v=m[k];b=k;} } return {id:b,v}; }
+
+// ===== أسئلة الشخصيات لبعض =====
+function pickTarget(g,asker){
+ const cands=[...g.chars.filter(c=>c.id!==asker.id&&c.id!==g.lastQ[asker.id]).map(c=>c.id)]; if(!g.meSpy||true) cands.push('me');
+ const w=cands.map(id=>{ let x=1+((g.qcount[id]||0)<1?1.2:0); if(id==='me') x=(g.qcount.me||0)<=Math.min(...cands.map(i=>g.qcount[i]||0))?1.6:0.5; if(!asker.isSpy){ const s=(g.sus[asker.id]||{})[id]||0; x+=s*.8; } return x; });
+ let r=rnd()*w.reduce((a,b)=>a+b,0); for(let i=0;i<cands.length;i++){ r-=w[i]; if(r<=0) return cands[i]; } return cands[0];
+}
+function aiQuestion(g,asker){
+ let topics; if(asker.isSpy) topics=['time','trans','cost','feel','people','food','memory','do']; else topics=['see','see','do','hear','smell','people','cost','time','wear','food','feel','trans','work','memory'];
+ const used=g.asked[asker.id]=g.asked[asker.id]||[]; let c=topics.filter(t=>!used.includes(t)); if(!c.length){ used.length=0; c=topics; }
+ const t=R(c); used.push(t); return {topic:t,text:R(QTPL[t])};
+}
+function reactToMe(g,asker,o,text){
+ const s=asker.style; if(g.meSpy){ if(o>=1) return R(['تمام، كلام منطقي','ممم، ممكن، كمل','أيوه عندك حق']); return R(['الإجابة دي مش واضحة يا أحمد','ده كلام عام قوي، ما قلتش حاجة','غريبة، مش دي اللي أعرفها']); }
+ if(o>=1) return R(['ده بالظبط اللي في دماغي','أيوه صح، فاكر كويس','كلامك مظبوط']); return R(['غريبة بس ماشي','ماشي يا أحمد']);
+}
+function suspicionRemark(g,c){ // لو الشك عالي بيقول كلمة
+ if(c.isSpy) return null; const t=topSus(g,c); if(t.v<2.0) return null; const key=c.id+':'+t.id; if(g.announced[key]) return null; g.announced[key]=1;
+ const tc=t.id==='me'?null:g.chars.find(x=>x.id===t.id); const nm=tc?tc.sh:'أحمد'; const f=tc&&tc.g==='f';
+ return R(['أنا مش مرتاح لإجابات '+nm+' بصراحة','في حاجة غريبة عند '+nm+'، '+(f?'إجاباتها':'إجاباته')+' ملهاش ريحة المكان','خدوا بالكم من '+nm+'، '+(f?'كلامها':'كلامه')+' عام جدا']);
+}
+function spyGuessReady(g,c){ if(!c.isSpy||g.heard<11) return null; const bs=Object.entries(g.belief).sort((a,b)=>b[1]-a[1]); const tot=bs.reduce((a,b)=>a+b[1],0); const p=bs[0][1]/tot; if(p>.62&&rnd()<.3) return bs[0][0]; return null; }
+function aiVote(g,c,suspect){ // هل يوافق c على اتهام suspect
+ if(c.isSpy){ return suspect!==c.id&&(rnd()<.6); }
+ const m=g.sus[c.id]; const sv=m[suspect]||0; const order=Object.keys(m).sort((a,b)=>m[b]-m[a]);
+ return sv>=1.6 || (order[0]===suspect&&sv>.8) || (order[1]===suspect&&sv>1.2&&rnd()<.5);
+}
+function aiPick(g,c){ if(c.isSpy){ const o=g.chars.filter(x=>x.id!==c.id).map(x=>x.id); return R(o); } const m=g.sus[c.id]; const e=Object.entries(m).map(([k,v])=>[k,v+rnd()*.8]).sort((a,b)=>b[1]-a[1]); return e[0][0]; }
+// ===== الصور الشخصية (SVG مظلل) =====
+function face(c,sz,uid){ const L=c.look,id='f'+uid+c.id; const sk=L.skin; const dk=shade(sk,-28),lt=shade(sk,18); const hc=L.hair;
+ let back='',front='';
+ const hjab=L.hs==='hijab';
+ if(hjab){ back+=`<path d="M50 8C27 8 20 28 20 48c0 14 4 24 6 30l48 0c2-6 6-16 6-30C80 28 73 8 50 8z" fill="${L.hijab}"/>`; }
+ else if(L.hs==='long'){ back+=`<path d="M28 40c-4 26-2 44 6 52h32c8-8 10-26 6-52z" fill="${hc}"/>`; }
+ else if(L.hs==='bun'){ back+=`<circle cx="50" cy="12" r="9" fill="${hc}"/>`; }
+ // كتف + لبس
+ let body=`<path d="M8 100c2-20 18-28 42-28s40 8 42 28z" fill="${L.cl}"/>`;
+ if(L.cv==='suit') body+=`<path d="M38 74l12 22 12-22z" fill="#f2f2f2"/><path d="M50 78l-4 20 4 4 4-4z" fill="#8b1c2b"/><path d="M8 100c2-20 18-28 30-28l12 24-6 4z" fill="${shade(L.cl,-10)}"/><path d="M92 100c-2-20-18-28-30-28L50 96l6 4z" fill="${shade(L.cl,-10)}"/>`;
+ else if(L.cv==='shirt') body+=`<path d="M40 73l10 14 10-14z" fill="${shade(L.cl,25)}"/><path d="M44 73l6 6 6-6" stroke="${shade(L.cl,-30)}" stroke-width="1" fill="none"/>`;
+ else if(L.cv==='scrubs') body+=`<path d="M40 73l10 16 10-16z" fill="#cfe6ea"/><path d="M36 74c4 12 8 18 14 18s10-6 14-18" stroke="#9ab" stroke-width="1" fill="none"/><path d="M30 80c-6 6-8 12-8 20" stroke="#ccd" stroke-width="2" fill="none"/>`;
+ else if(L.cv==='blouse') body+=`<path d="M40 73c4 8 6 10 10 10s6-2 10-10z" fill="${shade(L.cl,30)}" opacity=".7"/>`;
+ else body+=`<path d="M42 73c4 6 6 8 8 8s4-2 8-8z" fill="${shade(L.cl,30)}" opacity=".6"/>`;
+ const neck=`<path d="M42 62h16v16c0 4-16 4-16 0z" fill="${dk}"/>`;
+ const ears=`<ellipse cx="29.5" cy="47" rx="3.3" ry="5" fill="${sk}"/><ellipse cx="70.5" cy="47" rx="3.3" ry="5" fill="${sk}"/>`;
+ const head=`<ellipse cx="50" cy="44" rx="21" ry="26" fill="url(#${id}h)"/>`;
+ // شعر
+ const hr={short:`<path d="M29 40c0-18 8-26 21-26s21 8 21 26c-3-8-6-12-10-13-8 4-22 4-32 0-4 2-0 8 0 13z" fill="${hc}"/>`,
+  side:`<path d="M29 42c-1-20 8-28 22-28s21 9 20 28c-4-9-9-14-16-14-8 0-16 4-26 14z" fill="${hc}"/><path d="M29 36c10-6 20-12 36-8-10 0-22 4-36 8z" fill="${shade(hc,18)}" opacity=".5"/>`,
+  bald:`<path d="M29 38c2-14 10-22 21-22s19 8 21 22c-3-5-6-8-8-10-10-3-24-3-34 0-0 0-0 5 0 10z" fill="${hc}" opacity=".35"/>`,
+  bun:`<path d="M29 42c-1-20 8-27 21-27s22 7 21 27c-6-10-12-14-21-14s-15 4-21 14z" fill="${hc}"/>`,
+  long:`<path d="M28 44c-2-22 8-30 22-30s24 8 22 30c-4-10-10-16-22-16s-18 6-22 16z" fill="${hc}"/>`,
+  hijab:`<path d="M30 42c0-14 8-22 20-22s20 8 20 22c-4-6-8-9-20-9s-16 3-20 9z" fill="${L.hijab}"/>`};
+ front=hr[L.hs]||'';
+ if(hjab){ front+=`<path d="M28 52c-1 16 8 28 22 28s23-12 22-28c-2 12-9 22-22 22S30 64 28 52z" fill="${L.hijab}"/>`; }
+ // وجه
+ const brow=hc==='#d8d8d8'||hc==='#7a7a7a'||hc==='#6e6e6e'?'#666':shade(hc,0);
+ const eyes=`<g><ellipse cx="41" cy="45" rx="4.6" ry="2.7" fill="#fff"/><ellipse cx="59" cy="45" rx="4.6" ry="2.7" fill="#fff"/><circle cx="41" cy="45" r="2.3" fill="#3a2a1d"/><circle cx="59" cy="45" r="2.3" fill="#3a2a1d"/><circle cx="41.6" cy="44.3" r=".7" fill="#fff"/><circle cx="59.6" cy="44.3" r=".7" fill="#fff"/><path d="M36 43c3-3 8-3 10 0M54 43c3-3 8-3 10 0" stroke="${shade(sk,-45)}" stroke-width=".9" fill="none"/></g>`;
+ const brows=`<path d="M35 38c3-2 8-2 11 0M54 38c3-2 8-2 11 0" stroke="${brow}" stroke-width="2" stroke-linecap="round" fill="none"/>`;
+ const nose=`<path d="M50 47c-1 5-3 9-4 10 2 2 6 2 8 0-1-1-3-5-4-10z" fill="${dk}" opacity=".35"/><path d="M45 58c2 1 8 1 10 0" stroke="${shade(sk,-40)}" stroke-width=".9" fill="none"/>`;
+ const lip=c.g==='f'?'#b4505c':shade(sk,-35);
+ const mouth=`<path d="M43 66c3 3 11 3 14 0c-3 1-11 1-14 0z" fill="${lip}"/><path d="M44 66c4 1.5 8 1.5 12 0" stroke="${shade(lip,-30)}" stroke-width=".8" fill="none"/>`;
+ let beard=''; if(L.beard==='full') beard=`<path d="M30 54c0 18 8 26 20 26s20-8 20-26c-3 8-6 12-9 13-6 4-16 4-22 0-3-1-6-5-9-13z" fill="${hc}" opacity=".9"/><path d="M42 66c4 3 12 3 16 0" stroke="${shade(sk,-40)}" stroke-width="1" fill="none"/>`;
+ else if(L.beard==='stub') beard=`<path d="M30 54c0 18 8 26 20 26s20-8 20-26c-2 10-7 16-20 16s-18-6-20-16z" fill="${hc}" opacity=".35"/>`;
+ const wr=(c.age>45)?`<path d="M36 33c4-2 10-2 14-1M50 32c4-1 10-1 14 1" stroke="${shade(sk,-25)}" stroke-width=".6" fill="none" opacity=".6"/><path d="M38 52c-2 3-2 6 0 9M62 52c2 3 2 6 0 9" stroke="${shade(sk,-30)}" stroke-width=".6" fill="none" opacity=".5"/>`:'';
+ const gl=L.gl?`<g fill="none" stroke="#222" stroke-width="1.2"><rect x="33" y="40" width="15" height="10" rx="4"/><rect x="52" y="40" width="15" height="10" rx="4"/><path d="M48 44h4M33 43l-4-1M67 43l4-1"/></g><rect x="33" y="40" width="15" height="10" rx="4" fill="#9cf" opacity=".12"/><rect x="52" y="40" width="15" height="10" rx="4" fill="#9cf" opacity=".12"/>`:'';
+ return `<svg viewBox="0 0 100 100" width="${sz}" height="${sz}" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="${id}h" cx=".38" cy=".3" r=".85"><stop offset="0" stop-color="${lt}"/><stop offset=".6" stop-color="${sk}"/><stop offset="1" stop-color="${dk}"/></radialGradient><linearGradient id="${id}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#46556b"/><stop offset="1" stop-color="#1b2433"/></linearGradient></defs><rect width="100" height="100" fill="url(#${id}b)"/>${back}${body}${neck}${ears}${head}${wr}${nose}${eyes}${brows}${mouth}${beard}${front}${gl}</svg>`;
+}
+function shade(hex,amt){ let h=hex.replace('#',''); if(h.length===3) h=h.split('').map(x=>x+x).join(''); let n=parseInt(h,16); let r=Math.max(0,Math.min(255,(n>>16)+amt)),g=Math.max(0,Math.min(255,((n>>8)&255)+amt)),b=Math.max(0,Math.min(255,(n&255)+amt)); return '#'+((1<<24)+(r<<16)+(g<<8)+b).toString(16).slice(1); }
+
+// ===== الإعدادات والتخزين =====
+const DEF={n:6,minutes:10,diff:'normal',role:'inform',sound:true,speed:1};
+let S=Object.assign({},DEF,JSON.parse(localStorage.getItem('spy_s')||'{}'));
+let ST=JSON.parse(localStorage.getItem('spy_st')||'{"w":0,"l":0}');
+const save=()=>{ localStorage.setItem('spy_s',JSON.stringify(S)); localStorage.setItem('spy_st',JSON.stringify(ST)); };
+const $=s=>document.querySelector(s); const app=()=>$('#app');
+let AC=null; function beep(f,d){ if(!S.sound) return; try{ AC=AC||new (window.AudioContext||window.webkitAudioContext)(); const o=AC.createOscillator(),g=AC.createGain(); o.frequency.value=f; g.gain.value=.05; o.connect(g); g.connect(AC.destination); o.start(); o.stop(AC.currentTime+d); }catch(e){} }
+const esc=s=>String(s).replace(/[&<>]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[m]));
+const sleep=ms=>new Promise(r=>setTimeout(r,ms/ (S.speed||1)));
+
+// ===== الشاشات =====
+function menu(){ clearInterval(window._tm); G=null;
+ app().innerHTML=`<div class="scr menu"><div class="logo">🕵️</div><h1>جاسوس</h1><p class="sub">${ST.w+ST.l?`فوزت ${ST.w} • خسرت ${ST.l}`:'لعبة الاستجواب والخداع'}</p>
+ <div class="btns"><button data-a="start" class="big">ابدأ لعبة</button><button data-a="settings">الإعدادات</button><button data-a="cast">الشخصيات</button><button data-a="how">طريقة اللعب</button></div></div>`; }
+function how(){ app().innerHTML=`<div class="scr page"><h2>طريقة اللعب</h2><div class="txt">
+<p>🎲 كل جولة فيها مكان سري (مطار، مستشفى، فرح...). كل الشخصيات تعرف المكان <b>ما عدا الجاسوس</b>.</p>
+<p>🗣️ اختار شخصية واسأل أي سؤال بكلامك أو من الأزرار السريعة: بتشوف إيه؟ بتسمع إيه؟ بتدفع كام؟ كل شخصية بتجاوب على حسب شغلها وشخصيتها ومعلوماتها.</p>
+<p>🔁 اللي بتسأله بيسأل حد تاني، وممكن يسألك إنت، وساعتها بتجاوب بكلامك.</p>
+<p>🔎 الجاسوس بيخمن ويلف ويدور وساعات بيغلط غلطة صغيرة. راقب الإجابات العامة والمتناقضة والغريبة. لو شخصية جاوبت "مش فاكر" كتير يبقى فيه حاجة.</p>
+<p>⚖️ اضغط <b>اتهم</b> واختار حد. الكل بيصوّت. لو الأغلبية وافقت وطلع جاسوس فزت. لو طلع بريء الجاسوس هو اللي يفوز.</p>
+<p>🕵️ لو إنت الجاسوس: ما بتعرفش المكان. اسمع الإجابات وخمن المكان من قايمة الأماكن قبل ما الوقت يخلص أو قبل ما حد يكشفك.</p>
+<p>📝 اضغط على صورة أي شخصية لعلامة ⚠ (مشكوك فيه) أو ✔ (بريء)، وعلى اسم المكان في القايمة لتشطبه.</p></div><button data-a="menu" class="big">رجوع</button></div>`; }
+function castView(){ app().innerHTML=`<div class="scr page"><h2>الشخصيات</h2><div class="castgrid">${CAST.map((c,i)=>`<div class="ccard">${face(c,70,'c')}<div><b>${c.name}</b><br><small>${c.age} سنة • ${c.jobAr}<br>من ${c.from} • ${c.fam}<br>${c.bio}</small></div></div>`).join('')}</div><button data-a="menu" class="big">رجوع</button></div>`; }
+function settings(){ const o=(k,v,l)=>`<button class="opt ${S[k]===v?'on':''}" data-a="set" data-k="${k}" data-v="${v}">${l}</button>`;
+ app().innerHTML=`<div class="scr page"><h2>الإعدادات</h2><div class="set">
+ <div><span>عدد الشخصيات</span>${[5,6,7].map(n=>o('n',n,n)).join('')}</div>
+ <div><span>مدة الجولة (دقيقة)</span>${[8,10,12].map(n=>o('minutes',n,n)).join('')}</div>
+ <div><span>الصعوبة (ذكاء الجاسوس)</span>${o('diff','easy','سهل')}${o('diff','normal','عادي')}${o('diff','hard','صعب')}</div>
+ <div><span>دورك</span>${o('role','inform','مخبر')}${o('role','spy','جاسوس')}${o('role','random','عشوائي')}</div>
+ <div><span>سرعة الحوار</span>${o('speed',.8,'بطيء')}${o('speed',1,'عادي')}${o('speed',1.6,'سريع')}</div>
+ <div><span>الصوت</span>${o('sound',true,'شغال')}${o('sound',false,'صامت')}</div></div><button data-a="menu" class="big">حفظ ورجوع</button></div>`; }
+
+// ===== اللعبة =====
+let G=null,LOOP=0;
+function start(){ G=newRound({n:S.n,minutes:S.minutes,diff:S.diff,role:S.role}); LOOP++; G.sel=G.chars[0].id; G.paused=false; G.guessOpen=false; G.locOpen=false; G.hideLoc=false;
+ app().innerHTML=`<div class="game">
+ <div class="top"><div class="tl"><button class="ib" data-a="pause">⏸</button><button class="ib" data-a="exit">✖</button></div><div class="timer" id="tm">--:--</div><div class="lc" id="lc" data-a="toglc"></div><div class="tr"><button class="ib" data-a="locs">📋 الأماكن</button><button class="accuse" data-a="accuse">⚖️ اتهم</button></div></div>
+ <div class="mid"><div class="chat" id="chat"></div><div class="side" id="side"></div></div>
+ <div class="bot"><div class="chips" id="chips"></div><div class="inrow"><button class="send" data-a="send">إرسال</button><input id="inp" placeholder="" autocomplete="off"><div class="tgt" id="tgt"></div></div></div>
+ <div id="modal"></div></div>`;
+ drawSide(); drawTop(); drawChips(); sysmsg(G.meSpy?'أنت الجاسوس في الجولة دي. ما تعرفش المكان. اسمع الإجابات وخمن بسرعة وماتتكشفش.':'المكان اتحدد. واحد من الموجودين هو الجاسوس. ابدأ اسأل، أو استنى حد يسألك.');
+ window._tm=setInterval(tick,1000); runLoop(LOOP);
+}
+function tick(){ if(!G||G.over||G.paused) return; G.left--; drawTimer(); if(G.left<=0){ clearInterval(window._tm); finalVote(); } }
+function drawTimer(){ const m=Math.floor(G.left/60),s=G.left%60; const t=$('#tm'); if(t){ t.textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0'); t.classList.toggle('low',G.left<60); } }
+function drawTop(){ drawTimer(); const lc=$('#lc'); if(!lc) return; if(G.meSpy) lc.innerHTML='🕵️ <b>أنت الجاسوس</b> • خمن المكان'; else lc.innerHTML=G.hideLoc?'📍 المكان: <b>(مخفي، اضغط)</b>':`📍 المكان: <b>${LOCS[G.loc].ic} ${LOCS[G.loc].n}</b>`; }
+function drawSide(){ if(!$('#side')) return; $('#side').innerHTML=G.chars.map(c=>{ const nt=G.notes[c.id]||''; return `<div class="chr ${G.sel===c.id?'sel':''} ${G.talk===c.id?'talk':''}" data-a="sel" data-id="${c.id}"><div class="av">${face(c,46,'s')}<i class="mk">${nt==='s'?'⚠':nt==='i'?'✔':''}</i></div><div class="nm"><b>${c.sh==='د.'?c.name:c.disp}</b><small>${c.jobAr}</small></div><button class="info" data-a="prof" data-id="${c.id}">ⓘ</button></div>`; }).join('');
+ const t=$('#tgt'); const c=G.chars.find(x=>x.id===G.sel); if(t&&c) t.innerHTML=G.waitMe?`<b>${esc(G.waitMe.asker.sh)}</b> سألك، جاوب:`:`تسأل: <b>${esc(c.sh)}</b>`; const i=$('#inp'); if(i) i.placeholder=G.waitMe?'اكتب إجابتك هنا...':'اكتب سؤالك بكلامك...'; }
+function drawChips(){ const ch=$('#chips'); if(!ch) return; if(G.waitMe){ const sug=G.meSpy?['زي ما تعرف، المكان مزدحم','مش فاكر بالظبط','عادي، ناس بتيجي وتمشي','بيفرق على حسب الوقت']:suggestAns(); ch.innerHTML=sug.map(s=>`<button class="chip" data-a="chipans" data-t="${esc(s)}">${esc(s)}</button>`).join('')+`<button class="chip skip" data-a="skip">تخطي</button>`; }
+ else ch.innerHTML=['see','hear','smell','do','people','time','cost','wear','trans','food','feel','work'].map(t=>`<button class="chip" data-a="chip" data-t="${t}">${TNAME[t]}</button>`).join(''); }
+function suggestAns(){ const L=LOCS[G.loc]; return [R(L.see),R(L.hear),R(L.do)].map(x=>x.length>40?x.slice(0,40)+'..':x); }
+function addMsg(who,text,cls,sub){ const c=$('#chat'); if(!c) return; const d=document.createElement('div'); const ch=typeof who==='object'?who:null; d.className='msg '+(cls||'')+(who==='me'?' me':''); d.innerHTML=(ch?`<div class="mav">${face(ch,34,'m')}</div>`:'')+`<div class="bub">${ch?`<b>${esc(ch.disp)}${sub?` <small>${esc(sub)}</small>`:''}</b>`:''}<div>${esc(text)}</div></div>`; c.appendChild(d); c.scrollTop=c.scrollHeight; beep(who==='me'?520:380,.05); G.log.push({who:ch?ch.name:who,text}); }
+function sysmsg(t){ const c=$('#chat'); const d=document.createElement('div'); d.className='sys'; d.textContent=t; c.appendChild(d); c.scrollTop=c.scrollHeight; }
+function typing(ch){ const c=$('#chat'); if(!c) return ()=>{}; const d=document.createElement('div'); d.className='msg typing'; d.innerHTML=`<div class="mav">${face(ch,34,'m')}</div><div class="bub"><b>${esc(ch.sh)}</b><div>•••</div></div>`; c.appendChild(d); c.scrollTop=c.scrollHeight; G.talk=ch.id; drawSide(); return ()=>{ d.remove(); G.talk=null; drawSide(); }; }
+const cid=id=>G.chars.find(c=>c.id===id);
+
+async function say(ch,text,sub){ const rm=typing(ch); await sleep(500+Math.min(1600,text.length*22)+rnd()*500); rm(); addMsg(ch,text,'',sub); }
+async function wait(ms){ const t0=Date.now(); while(Date.now()-t0<ms/(S.speed||1)){ await new Promise(r=>setTimeout(r,120)); if(!G||G.over) return; while(G&&G.paused&&!G.over) await new Promise(r=>setTimeout(r,200)); if(G&&(G.pending)) return; } }
+async function runLoop(id){
+ await wait(1800);
+ // الجولة بتبدأ بشخصية بتسأل
+ G.asker=R(G.chars).id;
+ while(G&&!G.over&&LOOP===id){
+  while(G.paused&&!G.over) await new Promise(r=>setTimeout(r,200));
+  if(G.pending){ await handlePending(); continue; }
+  if(G.myTurn){ await wait(22000); if(G.pending) continue; if(G.myTurn){ G.myTurn=false; const a=R(G.chars); sysmsg(a.sh+' أخد المبادرة وبدأ يسأل'); G.asker=a.id; } }
+  const asker=cid(G.asker); if(!asker){ G.asker=R(G.chars).id; continue; }
+  // الجاسوس يخمن؟
+  const gl=spyGuessReady(G,asker); if(gl){ await spyGuess(asker,gl); break; }
+  const target=pickTarget(G,asker); const q=aiQuestion(G,asker); if(target!=='me'&&cid(target).g==='f') q.text=q.text.replace('فاكر ','فاكرة ');
+  G.qcount[target]=(G.qcount[target]||0)+1;
+  if(target==='me'){
+   await say(asker,'أحمد، '+q.text,'يسألك');
+   G.waitMe={asker,topic:q.topic,text:q.text}; drawSide(); drawChips(); $('#inp').focus&&0;
+   while(G&&G.waitMe&&!G.over&&LOOP===id) await new Promise(r=>setTimeout(r,200)); continue;
+  }
+  const tc=cid(target); G.lastQ[asker.id]=undefined; G.lastQ[tc.id]=asker.id;
+  await say(asker,tc.sh+'، '+q.text,'يسأل '+tc.sh);
+  if(G.pending){ G.pendingBackup=1; }
+  const a=answer(tc,G,q.text); await say(tc,a.text); observe(G,asker,a,tc);
+  // تعليق الآخرين
+  for(const c of G.chars){ if(c.id===tc.id||c.id===asker.id) continue; const r=suspicionRemark(G,c); if(r&&rnd()<.55){ await say(c,r); break; } }
+  // اتهام من AI
+  const ai=maybeAIAccuse(); if(ai){ await runVote(ai.by,ai.suspect); if(G.over) break; }
+  G.asker=tc.id; await wait(900);
+ }
+}
+async function handlePending(){ const p=G.pending; G.pending=null; G.myTurn=false; const tc=cid(p.target);
+ addMsg('me',p.text,'', ''); G.lastQ[tc.id]='me'; await sleep(300);
+ const a=answer(tc,G,p.text); await say(tc,a.text); observe(G,{id:'me'},a,tc);
+ for(const c of G.chars){ if(c.id===tc.id) continue; const r=suspicionRemark(G,c); if(r&&rnd()<.5){ await say(c,r); break; } }
+ G.asker=tc.id; await wait(700);
+}
+function maybeAIAccuse(){ if(G.heard<14) return null; for(const c of G.chars){ if(c.isSpy) continue; const t=topSus(G,c); if(t.v>=4.6&&rnd()<.35&&t.id!=='me'||(t.v>=4.6&&t.id==='me'&&G.meSpy&&rnd()<.35)) return {by:c,suspect:t.id}; } 
+ const sp=G.chars.find(c=>c.isSpy); if(sp&&G.heard>10&&rnd()<.05&&G.fails<2){ const o=G.chars.filter(c=>!c.isSpy); const x=R(o); return {by:sp,suspect:x.id}; } return null; }
+
+// ===== أسئلة وإجابات أحمد =====
+function sendAction(textOverride){ if(!G||G.over) return; const inp=$('#inp'); const t=(textOverride||inp.value).trim(); if(!t) return; inp.value='';
+ if(G.waitMe){ const w=G.waitMe; G.waitMe=null; addMsg('me',t); const o=observeMe(G,w.asker,t,w.topic); G.myTurn=true; drawSide(); drawChips(); (async()=>{ await say(w.asker,reactToMe(G,w.asker,o,t)); sysmsg('دورك، اسأل مين تحب'); })(); return; }
+ if(G.pending) return; G.pending={target:G.sel,text:t}; G.myTurn=false; }
+function chipAsk(t){ if(G.waitMe) return; const tg=cid(G.sel); sendAction(R(QTPL[t])); }
+
+// ===== الاتهام والتصويت =====
+async function runVote(by,suspectId){ if(G.over) return; G.paused=true; G.voting=true; const sus=suspectId==='me'?null:cid(suspectId); const sname=suspectId==='me'?'أحمد':sus.sh;
+ const bn=by==='me'?'أحمد':by.sh;
+ sysmsg('⚖️ '+bn+' بيتهم '+sname+' إنه الجاسوس. تصويت!'); await sleep(600);
+ let yes=1,no=0; const votes=[]; 
+ if(by!=='me'){ addMsg(by,'أنا بتهم '+sname+' إنه الجاسوس!','',''); }
+ for(const c of G.chars){ if(c.id===suspectId||(by!=='me'&&c.id===by.id)) continue; const v=aiVote(G,c,suspectId); if(v) yes++; else no++; votes.push([c,v]); }
+ if(suspectId!=='me'&&by!=='me'){ /* أحمد يصوت */ const v=await askMe('انت موافق إن '+sname+' هو الجاسوس؟'); if(v) yes++; else no++; votes.push(['me',v]); }
+ else if(suspectId==='me'){ /* أحمد المتهم لا يصوت */ }
+ else if(by==='me'){ /* صوته نعم بالفعل */ }
+ for(const [c,v] of votes){ sysmsg((c==='me'?'أنت':c.sh)+': '+(v?'موافق ✔':'مش موافق ✖')); await sleep(350); }
+ const total=yes+no; const pass=yes>total/2; sysmsg('النتيجة: '+yes+' موافق و '+no+' رافض'); await sleep(700);
+ G.voting=false;
+ if(pass){ const isSpy=G.spyId===suspectId; endGame(isSpy?'caught':'wrong',suspectId); return; }
+ G.fails++; sysmsg('الاتهام ماعداش. '+(G.fails>=2?'مفيش اتهامات تانية، استنى لحد آخر الوقت.':'ممكن تحاول تاني.')); G.paused=false; }
+function askMe(q){ return new Promise(res=>{ const m=$('#modal'); m.innerHTML=`<div class="mod"><div class="box"><p>${esc(q)}</p><button class="big yes" id="vy">موافق ✔</button><button class="big no" id="vn">مش موافق ✖</button></div></div>`; $('#vy').onclick=()=>{m.innerHTML='';res(true)}; $('#vn').onclick=()=>{m.innerHTML='';res(false)}; }); }
+function accuseDlg(){ if(G.over||G.voting||G.fails>=2) { if(G.fails>=2) sysmsg('استنفدت الاتهامات، استنى التصويت النهائي'); return; }
+ if(G.meSpy){ sysmsg('إنت الجاسوس، اتهم حد لو عايز تشتت الشك'); }
+ const m=$('#modal'); m.innerHTML=`<div class="mod"><div class="box"><p>مين الجاسوس؟</p><div class="pick">${G.chars.map(c=>`<button class="pk" data-a="doacc" data-id="${c.id}">${face(c,48,'p')}<span>${c.disp}</span></button>`).join('')}</div><button class="big" data-a="closemod">إلغاء</button></div></div>`; }
+async function finalVote(){ if(G.over) return; G.paused=true; sysmsg('⏰ الوقت خلص! تصويت نهائي'); const tally={}; const ids=G.chars.map(c=>c.id);
+ const my=await pickDlg('صوّت: مين الجاسوس؟'); tally[my]=(tally[my]||0)+1; sysmsg('أنت صوّت لـ '+cid(my).sh);
+ for(const c of G.chars){ let p=aiPick(G,c); if(p===c.id) p=ids.find(x=>x!==c.id); tally[p]=(tally[p]||0)+1; sysmsg(c.sh+' صوّت لـ '+(p==='me'?'أحمد':cid(p).sh)); await sleep(400); }
+ const ord=Object.entries(tally).sort((a,b)=>b[1]-a[1]); const top=ord[0][0]; const tie=ord[1]&&ord[1][1]===ord[0][1]; 
+ if(tie){ endGame('tie',null); return; }
+ endGame(G.spyId===top?'caught':'wrong',top); }
+function pickDlg(q){ return new Promise(res=>{ const m=$('#modal'); m.innerHTML=`<div class="mod"><div class="box"><p>${esc(q)}</p><div class="pick">${G.chars.map(c=>`<button class="pk" data-id="${c.id}">${face(c,48,'p')}<span>${c.disp}</span></button>`).join('')}</div></div></div>`; m.querySelectorAll('.pk').forEach(b=>b.onclick=()=>{ m.innerHTML=''; res(b.dataset.id); }); }); }
+function guessDlg(){ if(G.over) return; const m=$('#modal'); m.innerHTML=`<div class="mod"><div class="box wide"><p>${G.meSpy?'خمن المكان (لو غلطت هتخسر)':'قايمة الأماكن (اضغط للشطب)'}</p><div class="locs">${Object.keys(LOCS).map(l=>`<button class="lcb ${G.crossed[l]?'cr':''}" data-a="${G.meSpy?'guess':'cross'}" data-id="${l}">${LOCS[l].ic}<span>${LOCS[l].n}</span></button>`).join('')}</div><button class="big" data-a="closemod">إغلاق</button></div></div>`; }
+async function spyGuess(ch,loc){ G.paused=true; await say(ch,'أنا عرفت! المكان هو '+LOCS[loc].n+'!'); await sleep(500); endGame(loc===G.loc?'spywins':'spyfail',ch.id,loc); }
+function profile(id){ const c=cid(id); const m=$('#modal'); m.innerHTML=`<div class="mod"><div class="box"><div class="prof">${face(c,90,'pf')}<div><h3>${c.name}</h3><p>${c.age} سنة • ${c.jobAr}</p><p>من ${c.from}</p><p>${c.fam}</p><p>هوايته: ${c.hobby}</p><p><small>${c.bio}</small></p></div></div><div class="nb"><button class="chip" data-a="note" data-id="${id}" data-v="s">⚠ مشكوك فيه</button><button class="chip" data-a="note" data-id="${id}" data-v="i">✔ بريء</button><button class="chip" data-a="note" data-id="${id}" data-v="">مسح</button></div><button class="big" data-a="closemod">إغلاق</button></div></div>`; }
+
+function endGame(kind,sid,loc2){ G.over=true; clearInterval(window._tm); G.paused=true; LOOP++;
+ const spy=G.meSpy?null:cid(G.spyId); const L=LOCS[G.loc]; let win,title,msg;
+ if(G.meSpy){ if(kind==='spywins'){win=true;title='فزت! خمنت المكان صح';} else if(kind==='caught'&&sid==='me'){win=false;title='اتكشفت!';} else if(kind==='wrong'){win=true;title='فزت! اتهموا حد بريء';} else if(kind==='tie'){win=true;title='تعادل في التصويت، الجاسوس نجا';} else if(kind==='spyfail'){win=false;title='خمنت غلط!';} else {win=false;title='اتكشفت!';} }
+ else { if(kind==='caught'){win=true;title='فزت! كشفت الجاسوس';} else if(kind==='wrong'){win=false;title='خسرت! اتهمتوا بريء';} else if(kind==='spywins'){win=false;title='الجاسوس خمّن المكان وفاز!';} else if(kind==='spyfail'){win=true;title='الجاسوس خمن غلط، فزتوا!';} else {win=false;title='تعادل! الجاسوس هرب';} }
+ ST[win?'w':'l']++; save();
+ const rows=G.chars.map(c=>`<div class="rr ${c.isSpy?'sp':''}">${face(c,38,'r')}<div><b>${c.name}</b> ${c.isSpy?'🕵️ الجاسوس':''}<br><small>${c.jobAr}${isPro(c,G.loc)?' • شغله مرتبط بالمكان':''}</small></div></div>`).join('');
+ app().innerHTML=`<div class="scr end ${win?'win':'lose'}"><h2>${title}</h2><p>المكان كان: <b>${L.ic} ${L.n}</b> • ${G.meSpy?'أنت كنت الجاسوس':'الجاسوس كان '+spy.name}</p>${loc2&&loc2!==G.loc?`<p>التخمين: ${LOCS[loc2].n}</p>`:''}<div class="rrs">${rows}</div><div class="btns"><button class="big" data-a="start">جولة جديدة</button><button data-a="menu">القائمة</button></div></div>`; }
+
+// ===== الأحداث =====
+document.addEventListener('click',e=>{ const b=e.target.closest('[data-a]'); if(!b) return; const a=b.dataset.a;
+ if(a==='start') start(); else if(a==='menu'){ save(); menu(); } else if(a==='settings') settings(); else if(a==='cast') castView(); else if(a==='how') how();
+ else if(a==='set'){ const v=b.dataset.v; S[b.dataset.k]=(v==='true'?true:v==='false'?false:isNaN(v)?v:Number(v)); save(); settings(); }
+ else if(a==='sel'&&G){ if(e.target.closest('.info')) return; G.sel=b.dataset.id; drawSide(); }
+ else if(a==='prof') profile(b.dataset.id);
+ else if(a==='note'){ G.notes[b.dataset.id]=b.dataset.v; drawSide(); $('#modal').innerHTML=''; }
+ else if(a==='chip') chipAsk(b.dataset.t);
+ else if(a==='chipans'){ sendAction(b.dataset.t); }
+ else if(a==='skip'){ if(G.waitMe){ const w=G.waitMe; G.waitMe=null; addMsg('me','(سكت)'); G.chars.forEach(c=>{ if(!c.isSpy&&G.meSpy) G.sus[c.id].me+=1.2*c.sharp; }); G.myTurn=true; drawSide(); drawChips(); } }
+ else if(a==='send') sendAction();
+ else if(a==='accuse') accuseDlg();
+ else if(a==='doacc'){ $('#modal').innerHTML=''; runVote('me',b.dataset.id); }
+ else if(a==='closemod') $('#modal').innerHTML='';
+ else if(a==='locs') guessDlg();
+ else if(a==='cross'){ G.crossed[b.dataset.id]=!G.crossed[b.dataset.id]; b.classList.toggle('cr'); }
+ else if(a==='guess'){ const l=b.dataset.id; $('#modal').innerHTML=''; endGame(l===G.loc?'spywins':'spyfail','me',l); }
+ else if(a==='toglc'){ if(!G.meSpy){ G.hideLoc=!G.hideLoc; drawTop(); } }
+ else if(a==='pause'){ G.paused=!G.paused; b.textContent=G.paused?'▶':'⏸'; }
+ else if(a==='exit'){ if(confirm('تخرج من الجولة؟')){ G.over=true; LOOP++; clearInterval(window._tm); menu(); } }
+});
+document.addEventListener('keydown',e=>{ if(e.key==='Enter'&&G&&!G.over&&document.activeElement&&document.activeElement.id==='inp') sendAction(); });
+window.__back=function(){ if(!G){ if(document.querySelector('.menu')) return false; menu(); return true; } const m=document.querySelector('#modal'); if(m&&m.innerHTML){ m.innerHTML=''; return true; } if(G.over){ menu(); return true; } G.paused=!G.paused; if(G.paused){ if(confirm('تخرج من الجولة؟')){ G.over=true; LOOP++; clearInterval(window._tm); menu(); } else G.paused=false; } return true; };
+menu();
+</script></body></html>
