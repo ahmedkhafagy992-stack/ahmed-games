@@ -30,23 +30,23 @@
    "emoji": "🚓",
    "hue": 190,
    "tag": "مدينة ساحلية مفتوحة بعربيات كبيرة وحرية حركة وبحر.",
-   "ver": "0.2.5",
+   "ver": "0.3.1",
    "apk": {
-    "id": "1E1_KrFmcYBaGHgWwuSxGzl_HRD30ej3J",
-    "file": "",
-    "mb": 0,
+    "id": "1jh-5LbOoLGIfsrF6hlFPf_PtSq7HCoCY",
+    "file": "HaramiCars-0.3.1.apk",
+    "mb": 0.3,
     "at": "2026-12-03"
    },
    "pc": {
-    "id": "19v3uTKVPhYVqPdsP97I-NY20peTNtcm4",
-    "file": "",
-    "mb": 0,
+    "id": "1o6R7ZsISXZEBW56x48sAomE3lufaSlGv",
+    "file": "HaramiCars-PC-0.3.1.zip",
+    "mb": 0.3,
     "at": "2026-12-03"
    },
-   "pcver": "0.2.5",
+   "pcver": "0.3.1",
    "web": "play/harami.html",
    "land": true,
-   "webver": "0.2.5"
+   "webver": "0.3.1"
   },
   {
    "slug": "harafish",
