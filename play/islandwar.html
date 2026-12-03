@@ -123,9 +123,9 @@ const ST=Object.assign({games:0,wins:0,kills:0,best:99},JSON.parse(localStorage.
 function saveS(){try{localStorage.setItem('br_s',JSON.stringify(S));localStorage.setItem('br_st',JSON.stringify(ST));}catch(e){}}
 const IS_TOUCH=()=>S.touch==='on'||(S.touch==='auto'&&(('ontouchstart' in window)||navigator.maxTouchPoints>0));
 const DIFF={
- easy:{fr:9,en:12,tf:100,te:80,botDmg:.4,acc:.3,react:1.0,sight:95,hunt:230,hints:3,regen:true,assist:true,hp:100,wait:1.25,bots:21},
- normal:{fr:11,en:15,tf:90,te:90,botDmg:.75,acc:.55,react:.6,sight:115,hunt:200,hints:1,regen:false,assist:true,hp:100,wait:1,bots:26},
- hard:{fr:12,en:19,tf:70,te:110,botDmg:1.1,acc:.8,react:.3,sight:135,hunt:170,hints:0,regen:false,assist:false,hp:100,wait:.85,bots:31}
+ easy:{fr:9,en:12,tf:40,te:40,botDmg:.4,acc:.3,react:1.0,sight:95,hunt:230,minNear:4,hints:3,regen:true,assist:true,hp:100,wait:1.25,bots:21},
+ normal:{fr:11,en:15,tf:35,te:55,botDmg:.75,acc:.55,react:.6,sight:115,hunt:200,minNear:5,hints:1,regen:false,assist:true,hp:100,wait:1,bots:26},
+ hard:{fr:12,en:19,tf:30,te:70,botDmg:1.1,acc:.8,react:.3,sight:135,hunt:170,minNear:6,hints:0,regen:false,assist:false,hp:100,wait:.85,bots:31}
 };
 const DN={easy:'سهل',normal:'عادي',hard:'صعب'};
 // ---------- rng / noise ----------
@@ -139,13 +139,13 @@ function baseH(x,z){const d=Math.hypot(x,z)/R;const mask=Math.max(0,1-Math.pow(d
 // villages
 const VILL=[];
 {
- const names=['الحارة','المرسى','الميناء','المصنع','القرية','التل','الغابة'];
+ const names=['الحارة','المرسى','الميناء','المصنع','القرية'];
  let tries=0;
- while(VILL.length<7&&tries<4000){tries++;
-  const a=WR()*TAU,r=Math.sqrt(WR())*400,x=Math.cos(a)*r,z=Math.sin(a)*r,h=baseH(x,z);
+ while(VILL.length<5&&tries<4000){tries++;
+  const a=WR()*TAU,r=Math.sqrt(WR())*250,x=Math.cos(a)*r,z=Math.sin(a)*r,h=baseH(x,z);
   if(h<3.5||h>16)continue;
   if(Math.abs(baseH(x+40,z)-baseH(x-40,z))>9||Math.abs(baseH(x,z+40)-baseH(x,z-40))>9)continue;
-  if(VILL.some(v=>Math.hypot(v.x-x,v.z-z)<170))continue;
+  if(VILL.some(v=>Math.hypot(v.x-x,v.z-z)<125))continue;
   VILL.push({x,z,h,name:names[VILL.length]});
  }
 }
@@ -649,11 +649,12 @@ function applyDamage(t,dmg,att,head,viaZone){
  if(t.hp<=0)killActor(t,att,viaZone);
 }
 function killActor(t,att,viaZone){
- t.alive=false;t.mode='dead';t.hp=0;t.deadT=0;t.place=aliveCount()+1;dropLoot(t);WAR.T[t.team]=Math.max(0,WAR.T[t.team]-1);if(t.isPlayer)t.respawnAt=G.t+5;else t.respawnAt=G.t+(t.team===1?9:7);
+ t.alive=false;t.mode='dead';t.hp=0;t.deadT=0;t.place=aliveCount()+1;dropLoot(t);{const w=t.team===1?(att&&att.isPlayer?1:att&&att.squad?.5:.1):(t.isPlayer?2:.1);WAR.T[t.team]=Math.max(0,WAR.T[t.team]-w)}if(t.isPlayer)t.respawnAt=G.t+5;else t.respawnAt=G.t+(t.team===1?4:6);
  const who=a=>a?(a.isPlayer?'أنت':a.name):'';
  if(att&&att!==t){att.kills++;if(att.isPlayer){ST.kills++;toast('قتلت '+t.name,1600)}feed((att.isPlayer?'🎯 ':'')+who(att)+' ⟵ '+(t.isPlayer?'أنت':t.name))}
  else feed((t.isPlayer?'أنت':t.name)+(viaZone?' مات برة الدائرة':' مات'));
  if(t.isPlayer){t.model.visible=true;toast('اتصبت. هترجع للمعركة بعد ثواني',2500)}
+ if(WAR.T[1]<=0&&P.kills<6)WAR.T[1]=3;if(WAR.T[0]<=0&&G.t-(WAR.landT||0)<90)WAR.T[0]=3;
  if(!G.over){if(WAR.T[0]<=0)setTimeout(()=>endGame(false,2),1500);else if(WAR.T[1]<=0)setTimeout(()=>endGame(true,1),1200)}
  updateHUD();
 }
@@ -720,9 +721,21 @@ function updateModel(a,dt,speed){
 }
 // ---------- zone ----------
 function zoneInit(){Z.cx=Z.cx0=0;Z.cz=Z.cz0=0;Z.r=Z.r0=99999;Z.tr=99999;Z.tcx=0;Z.tcz=0;Z.phase=0;Z.state='done';Z.t=0}
+function contactUpdate(dt){
+ WAR.ct=(WAR.ct||0)-dt;if(WAR.ct>0)return;WAR.ct=1;
+ if(G.state!=='play'||!P.alive)return;
+ const need=G.diff.minNear||4;let near=0;const far=[];
+ for(const a of actors){if(a.team!==1||a.isPlayer)continue;const d=Math.hypot(a.pos.x-P.pos.x,a.pos.z-P.pos.z);if(a.alive&&a.mode==='ground'){if(d<110)near++;else far.push({a,d})}else if(!a.alive)far.push({a,d:0,dead:true})}
+ if(near>=need)return;
+ far.sort((x,y)=>(y.dead?-1:0)-(x.dead?-1:0)||y.d-x.d);
+ const visible=!WAR.landFill;
+ for(let k=0;k<Math.min(2,need-near)&&k<far.length;k++){const f=far[k].a;const pt=nearPlayerPoint(visible?55:85,visible?100:130,!visible);if(!pt)continue;
+  if(f.alive){f.pos.set(pt.x,hgt(pt.x,pt.z),pt.z);f.tgt=null;f.goal={x:P.pos.x,z:P.pos.z};f.goalT=6}else{resetActor(f,pt,Math.atan2(-(P.pos.x-pt.x),-(P.pos.z-pt.z)));f.respawnAt=0}}
+ WAR.landFill=true;
+}
 function zoneUpdate(dt){
  zoneMesh.visible=false;
- if(!P||G.over)return;
+ if(!P||G.over)return;contactUpdate(dt);
  if(!P.alive&&P.respawnAt&&G.t>=P.respawnAt&&WAR.T[0]>0&&G.state==='play')respawnPlayer();
 }
 
@@ -735,7 +748,7 @@ function warSetup(){
  for(const v of VILL){if(v===WAR.b0||v===WAR.b1)continue;const d=Math.hypot(v.x-mx,v.z-mz);if(d<fd){fd=d;fr=v}}
  WAR.front=fr||VILL[0];WAR.objs=VILL.filter(v=>v!==WAR.b0&&v!==WAR.b1);if(!WAR.objs.length)WAR.objs=[WAR.front];
  const f=WAR.front,tow=(b,k)=>{const dx=b.x-f.x,dz=b.z-f.z,l=Math.hypot(dx,dz)||1;return {x:f.x+dx/l*k,z:f.z+dz/l*k}};
- const p0=tow(WAR.b0,115),p1=tow(WAR.b1,115);WAR.fp0=landPoint(p0.x,p0.z,0,25);WAR.fp1=landPoint(p1.x,p1.z,0,25);
+ const p0=tow(WAR.b0,75),p1=tow(WAR.b1,75);WAR.fp0=landPoint(p0.x,p0.z,0,25);WAR.fp1=landPoint(p1.x,p1.z,0,25);
  WAR.drop=landPoint(...(()=>{const q=tow(WAR.b0,40);return [q.x,q.z]})(),0,15);
 }
 function giveLoadout(a){
@@ -749,9 +762,18 @@ function resetActor(a,pt,facing){
  a.pos.set(pt.x,hgt(pt.x,pt.z),pt.z);a.yaw=facing;a.pitch=0;a.lastPos&&a.lastPos.copy(a.pos);
  giveLoadout(a);a.model.rotation.x=0;a.model.visible=true;a.respawnAt=0;
 }
+function nearPlayerPoint(rmin,rmax,hidden){
+ const pe=new T.Vector3(P.pos.x,P.pos.y+1.6,P.pos.z);
+ for(let i=0;i<40;i++){const a=Math.random()*TAU,r=rmin+Math.random()*(rmax-rmin),x=P.pos.x+Math.cos(a)*r,z=P.pos.z+Math.sin(a)*r;const y=hgt(x,z);
+  if(y<1.8||HOUSES.some(h=>inHouse(h,x,z,1.8)))continue;
+  if(hidden&&los(pe,new T.Vector3(x,y+1.2,z)))continue;return{x,z}}
+ return null}
 function respawnBot(b){
  const base=b.team===0?WAR.fp0:WAR.fp1,en=b.team===0?WAR.fp1:WAR.fp0;
- const pt=landPoint(base.x,base.z,5,40);resetActor(b,pt,Math.atan2(-(en.x-pt.x),-(en.z-pt.z)));
+ let pt=null;if(P&&P.alive&&G.state==='play')pt=b.team===1?nearPlayerPoint(85,140,true):nearPlayerPoint(30,70,true);
+ if(!pt)pt=landPoint(base.x,base.z,5,40);
+ const tw=(P&&P.alive&&G.state==='play')?P.pos:en;
+ resetActor(b,pt,Math.atan2(-(tw.x-pt.x),-(tw.z-pt.z)));
 }
 function respawnPlayer(){
  const pt=landPoint(WAR.fp0.x,WAR.fp0.z,5,30);resetActor(P,pt,Math.atan2(-(WAR.front.x-pt.x),-(WAR.front.z-pt.z)));P.hurtT=0;P.healing=0;
@@ -811,7 +833,7 @@ function botThink(b){
  if(b.tgt)return;
  if(b.alert&&G.t-b.alert.t<7&&b.hp>35&&!b.squad){b.goal={x:b.alert.x,z:b.alert.z};b.goalT=3;return}
  if(b.squad&&P&&P.alive&&P.mode==='ground'){const d=Math.hypot(P.pos.x-b.pos.x,P.pos.z-b.pos.z);const a=b.sqA||(b.sqA=Math.random()*TAU);if(d>10){b.goal={x:P.pos.x+Math.cos(a)*5,z:P.pos.z+Math.sin(a)*5};b.goalT=2}else b.goal=null;return}
- let hn=null,hd=D.hunt;for(const t of actors){if(!t.alive||t.team===b.team||t.mode!=='ground')continue;const d=Math.hypot(t.pos.x-b.pos.x,t.pos.z-b.pos.z);if(d<hd){hd=d;hn=t}}
+ let hn=null,hd=D.hunt*(b.team===1?1.5:1);for(const t of actors){if(!t.alive||t.team===b.team||t.mode!=='ground')continue;const d=Math.hypot(t.pos.x-b.pos.x,t.pos.z-b.pos.z)*(t.isPlayer&&b.team===1?.6:1);if(d<hd){hd=d;hn=t}}
  if(hn&&b.hp>35){b.goal={x:hn.pos.x+(Math.random()-.5)*14,z:hn.pos.z+(Math.random()-.5)*14};b.goalT=4;return}
  b.goalT-=.35;if(b.goal&&b.goalT>0)return;
  b.goal=missionPoint(b);b.goalT=10+Math.random()*10;
@@ -925,7 +947,7 @@ function playerUpdate(dt){
   if(I.jump){I.jump=false;openChute()}
   if(I.swap){cycleTarget();I.swap=0}
   if(I.dx||I.dy){playerLook(I.dx,I.dy);I.dx=I.dy=0}
-  if(!p.chute&&alt<(G.diff===DIFF.hard?80:160)){p.chute=true;toast('المظلة اتفتحت',1200)}
+  if(!p.chute&&alt<(G.diff===DIFF.hard?60:110)){p.chute=true;toast('المظلة اتفتحت',1200)}
   p.vy=p.chute?lerp(p.vy,-7,Math.min(1,dt*3)):Math.max(p.vy-25*dt,-48);
   FWD.set(-Math.sin(p.yaw),0,-Math.cos(p.yaw));RGT.set(Math.cos(p.yaw),0,-Math.sin(p.yaw));
   const sp=p.chute?16:30;let vx=(FWD.x*I.mz+RGT.x*I.mx)*sp,vz=(FWD.z*I.mz+RGT.z*I.mx)*sp;
@@ -933,7 +955,7 @@ function playerUpdate(dt){
   if(sd<.15&&tg){const dx=tg.x-p.pos.x,dz=tg.z-p.pos.z,dl=Math.hypot(dx,dz);if(dl>10){const s2=Math.min(sp,dl/.4);vx=dx/dl*s2;vz=dz/dl*s2}else{vx=0;vz=0}}
   else if(sd<.15){vx=FWD.x*5;vz=FWD.z*5}
   p.pos.x+=vx*dt;p.pos.z+=vz*dt;p.pos.y+=p.vy*dt;
-  if(p.pos.y<=gr){p.pos.y=gr;p.vy=0;p.mode='ground';G.state='play';p.chute=false;p.lastHit=G.t;toast('نزلت! دوّر على سلاح',2500);$('#bjump').textContent='قفز';$('#btarget').style.display='none';$('#navbox').classList.add('hide');beacon.visible=false;showPrompt('')}
+  if(p.pos.y<=gr){p.pos.y=gr;p.vy=0;p.mode='ground';G.state='play';WAR.landT=G.t;WAR.landFill=false;WAR.ct=0;p.chute=false;p.pitch=.05;p.lastHit=G.t;toast('نزلت! دوّر على سلاح',2500);$('#bjump').textContent='قفز';$('#btarget').style.display='none';$('#navbox').classList.add('hide');beacon.visible=false;showPrompt('')}
   if(G.state==='air')showPrompt(p.chute?'':'اضغط (قفز) لفتح المظلة');
   updateModel(p,dt,0);updateCamera(dt);return;
  }
@@ -1016,6 +1038,7 @@ function clearWorldGame(){
  for(const p of PICKS){scene.remove(p.g)}PICKS.length=0;
  $('#feed').innerHTML='';
 }
+const PA=240;
 function startGame(){
  clearWorldGame();G.diff=DIFF[S.diff]||DIFF.easy;G.over=false;G.paused=false;
  spawnLoot();
@@ -1027,8 +1050,8 @@ function startGame(){
  for(let i=0;i<G.diff.en;i++)dep(botNew(12+i,1,false),WAR.fp1,WAR.fp0);
  {const f=WAR.drop,bs=WAR.b0;const ang=Math.atan2(f.z-bs.z,f.x-bs.x)+(Math.random()-.5)*.5;PL.dir.set(Math.cos(ang),0,Math.sin(ang));
  const perp=new T.Vector3(-PL.dir.z,0,PL.dir.x);const off=(Math.random()*2-1)*40;
- PL.start=new T.Vector3(f.x,0,f.z).addScaledVector(PL.dir,-(R+120)).addScaledVector(perp,off);PL.start.y=450;}
- PL.t=0;PL.active=true;PL.dur=2*(R+120)/PL.speed;PL.pos.copy(PL.start);planeMesh.visible=true;
+ PL.start=new T.Vector3(f.x,0,f.z).addScaledVector(PL.dir,-PA).addScaledVector(perp,off);PL.start.y=330;}
+ PL.t=0;PL.active=true;PL.dur=2*PA/PL.speed;PL.pos.copy(PL.start);planeMesh.visible=true;
  zoneInit();G.hints=G.diff.hints;G.hintT=0;G.state='plane';G.t0=G.t;
  $('#sc').innerHTML='';$('#hud').classList.remove('hide');if(IS_TOUCH())$('#tc').classList.remove('hide');else $('#tc').classList.add('hide');
  $('#bhint').style.display=G.diff.hints?'flex':'none';
@@ -1049,7 +1072,7 @@ function endGame(win,place){
  if(win){ST.wins++}ST.best=Math.min(ST.best,place);saveS();
  exitLock();
  $('#tc').classList.add('hide');
- $('#sc').innerHTML=`<div class="ov"><h1>${win?'انتصرنا! العدو خلصت تذاكره':'اتهزمنا في المعركة'}</h1><h2>قواتنا ${WAR.T[0]} | العدو ${WAR.T[1]}</h2><p>قتلت: ${P.kills} ${win?'<br>مبروك يا بطل!':'<br>جرب تاني: ابقى مع فريقك واستخدم التلميح تعرف مكان العدو.'}</p><div class="row"><button class="btn" onclick="startGame()">العب تاني</button><button class="btn sec" onclick="toMenu()">القائمة</button></div><div class="stat">ألعاب: ${ST.games} | فوز: ${ST.wins} | قتلى: ${ST.kills} | أحسن ترتيب: ${ST.best}</div></div>`;
+ $('#sc').innerHTML=`<div class="ov"><h1>${win?'انتصرنا! العدو خلصت تذاكره':'اتهزمنا في المعركة'}</h1><h2>قواتنا ${Math.ceil(WAR.T[0])} | العدو ${Math.ceil(WAR.T[1])}</h2><p>قتلت: ${P.kills} ${win?'<br>مبروك يا بطل!':'<br>جرب تاني: ابقى مع فريقك واستخدم التلميح تعرف مكان العدو.'}</p><div class="row"><button class="btn" onclick="startGame()">العب تاني</button><button class="btn sec" onclick="toMenu()">القائمة</button></div><div class="stat">ألعاب: ${ST.games} | فوز: ${ST.wins} | قتلى: ${ST.kills} | أحسن ترتيب: ${ST.best}</div></div>`;
 }
 function toMenu(){beacon.visible=false;G.state='menu';G.over=false;clearWorldGame();P=null;PL.active=false;planeMesh.visible=false;zoneMesh.visible=false;$('#hud').classList.add('hide');$('#tc').classList.add('hide');exitLock();menuScreen()}
 function menuScreen(){
@@ -1077,7 +1100,7 @@ function howScreen(){
  <button class="btn" onclick="menuScreen()">رجوع</button></div>`;
 }
 function tutorial(){
- const steps=['١/٣ — حرب بين جيشين. اضغط «قفز» فوق الدايرة الزرقا، هتنزل عند خط المواجهة ومعاك ٣ من فريقك. المظلة بتفتح لوحدها.','٢/٣ — فريقك أزرق (شارة زرقا) والعدو أحمر. التصويب تلقائي في السهل، اضغط «نار». بدّل بين الأسلحة من الأسفل.','٣/٣ — كل قتيل بينقص تذاكر فريقه. لما تموت بترجع بعد ثواني. خلّص تذاكر العدو. بالتوفيق!'];
+ const steps=['١/٣ — حرب بين جيشين. اضغط «قفز» فوق الدايرة الزرقا، هتنزل عند خط المواجهة ومعاك ٣ من فريقك. المظلة بتفتح لوحدها.','٢/٣ — فريقك أزرق (شارة زرقا) والعدو أحمر. التصويب تلقائي في السهل، اضغط «نار». بدّل بين الأسلحة من الأسفل.','٣/٣ — كل عدو تقتله بينقص تذاكر العدو، وموتك بينقص تذاكرنا. لما تموت بترجع بعد ثواني. خلّص تذاكر العدو. بالتوفيق!'];
  let i=0;const el=document.createElement('div');el.className='ov';el.style.background='#000a';el.style.zIndex=20;
  const show=()=>{el.innerHTML=`<h2>${steps[i]}</h2><button class="btn">${i<2?'التالي':'يلا نلعب'}</button>`;el.querySelector('button').onclick=()=>{i++;if(i>=3){el.remove();S.seen=true;saveS();requestLock()}else show()}};
  show();document.body.appendChild(el);G.paused=true;const t=setInterval(()=>{if(!el.isConnected){clearInterval(t);G.paused=false}},200);
@@ -1094,7 +1117,7 @@ window.__back=function(){
 let slotSig='';
 function updateHUD(){
  if(!P)return;
- $('#alive').textContent='العدو '+WAR.T[1];$('#kills').textContent='فريقنا '+WAR.T[0]+' | قتلاك '+P.kills;
+ $('#alive').textContent='العدو '+Math.ceil(WAR.T[1]);$('#kills').textContent='فريقنا '+Math.ceil(WAR.T[0])+' | قتلاك '+P.kills;
  $('#hpb').style.width=Math.max(0,P.hp)+'%';$('#arb').style.width=P.armor+'%';$('#hptxt').textContent='صحة '+Math.ceil(Math.max(0,P.hp))+(P.armor>0?'  درع '+Math.ceil(P.armor):'')+(P.meds?'  علاج '+P.meds:'');
  let sig=P.cur+'|'+WORDER.map(t=>P.w[t]?P.w[t].mag+'/'+P.w[t].res:'-').join(',');
  if(sig!==slotSig){slotSig=sig;$('#slots').innerHTML=WORDER.map((t,i)=>{const s=P.w[t];return `<div class="slot ${P.cur===t?'on':''} ${s?'':'none'}" data-i="${i}">${i+1} ${WP[t].short}${s?`<small>${s.mag} / ${s.res}</small>`:'<small>-</small>'}</div>`}).join('');
