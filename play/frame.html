@@ -8,13 +8,16 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden}
 iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
 #fs{position:fixed;bottom:max(6px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:9;height:34px;padding:0 14px;border-radius:17px;border:1px solid #ffffff55;background:#000a;color:#fff;font:600 13px Tahoma,Arial,sans-serif;opacity:.55;cursor:pointer;display:flex;align-items:center;gap:6px}
 #fs:hover,#fs:active{opacity:1}
+#ver{position:fixed;top:max(4px,env(safe-area-inset-top));right:6px;z-index:9;max-width:70vw;padding:3px 8px;border-radius:10px;background:#000a;color:#fff;font:11px Tahoma,Arial,sans-serif;opacity:.6;pointer-events:none;direction:rtl}#ver.old{background:#7a3b00cc;opacity:.9}
 </style></head><body>
 <div id="w"><iframe id="f" allow="fullscreen; autoplay; gamepad; accelerometer; gyroscope" allowfullscreen></iframe></div>
 <button id="fs" type="button">⛶ <span id="t">ملء الشاشة</span></button>
+<div id="ver"></div>
 <script>
 const q=new URLSearchParams(location.search),g=(q.get('g')||'').replace(/[^a-z0-9]/g,''),land=q.get('l')==='1';
 const f=document.getElementById('f'),w=document.getElementById('w'),b=document.getElementById('fs'),t=document.getElementById('t');
 if(g){f.src=g+'.html';document.title='العب · '+g}
+fetch('../builds.json?'+Date.now()).then(r=>r.json()).then(d=>{const x=d.games.find(z=>z.slug===g);if(!x)return;const wv=x.webver||x.ver,e=document.getElementById('ver');let s='نسخة الويب '+wv+' · موبايل '+x.ver+(x.pcver?' · ويندوز '+x.pcver:'');if(wv!==x.ver){s+=' · نسخة الويب أقدم، حمّل الأحدث';e.className='old'}e.textContent=s}).catch(()=>{});
 const de=document.documentElement;
 const isFs=()=>document.fullscreenElement||document.webkitFullscreenElement;
 async function enter(){
