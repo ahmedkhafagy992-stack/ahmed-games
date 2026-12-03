@@ -52,7 +52,7 @@ h1 small{display:block;font-size:.34em;font-weight:600;color:#f6c453;margin-top:
 #rot{position:fixed;inset:0;background:#0b1018;z-index:40;display:none;align-items:center;justify-content:center;font-size:24px;text-align:center;padding:20px}
 @media (orientation:portrait){#rot{display:flex}}
 #stars{position:fixed;top:14px;left:50%;transform:translateX(-50%);margin-top:44px;color:#ffd34d;font-size:26px;letter-spacing:6px;text-shadow:0 2px 6px rgba(0,0,0,.6);z-index:30;pointer-events:none}
-#stick{position:fixed;left:18px;bottom:18px;width:132px;height:132px;border-radius:50%;background:rgba(12,16,22,.35);border:2px solid rgba(255,255,255,.25);z-index:20;touch-action:none;display:none}
+#stick{position:fixed;left:max(18px,env(safe-area-inset-left));bottom:18px;width:150px;height:150px;pointer-events:auto;border-radius:50%;background:rgba(12,16,22,.35);border:2px solid rgba(255,255,255,.25);z-index:20;touch-action:none;display:none}
 #stickKnob{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:rgba(255,255,255,.35);border:2px solid rgba(255,255,255,.5);pointer-events:none}
 </style></head><body>
 <canvas id="c"></canvas>
@@ -32678,8 +32678,58 @@ void main() {
     bus: (c) => build(SPECS.bus(), c),
     taxi: (c) => build(taxiSpec(), 1381653),
     tuk: (c) => build(tukSpec(), c),
+    bike: (c) => bikeBuild(c),
     police: (c) => build(policeSpec(), 1316380)
   };
+  function bikeBuild(color) {
+    const M = sharedMats();
+    const g = new Group();
+    const bodyMat = new MeshStandardMaterial({ color, metalness: 0.3, roughness: 0.4 });
+    const dark = new MeshStandardMaterial({ color: 1710618, roughness: 0.6 });
+    const bar = (y1, u1, y2, u2, t, mat, x = 0) => {
+      const a = new Vector3(x, y1, -u1), b = new Vector3(x, y2, -u2);
+      const len = a.distanceTo(b);
+      const m = new Mesh(new BoxGeometry(t, t, len), mat);
+      m.position.copy(a).add(b).multiplyScalar(0.5);
+      m.lookAt(b);
+      m.castShadow = true;
+      g.add(m);
+      return m;
+    };
+    const BB = [0.32, 0], ST = [0.95, -0.22], HT = [0.92, 0.5], RA = [0.34, -0.55], FA = [0.34, 0.58];
+    bar(BB[0], BB[1], ST[0], ST[1], 0.05, bodyMat);
+    bar(ST[0], ST[1], HT[0], HT[1], 0.045, bodyMat);
+    bar(BB[0], BB[1], HT[0], HT[1], 0.055, bodyMat);
+    for (const sx of [-0.05, 0.05]) {
+      bar(BB[0], BB[1], RA[0], RA[1], 0.03, bodyMat, sx);
+      bar(ST[0], ST[1], RA[0], RA[1], 0.03, bodyMat, sx);
+      bar(HT[0] + 0.05, HT[1], FA[0], FA[1], 0.035, dark, sx);
+    }
+    const hb = new Mesh(new BoxGeometry(0.58, 0.04, 0.04), dark);
+    hb.position.set(0, 1.02, -0.5);
+    g.add(hb);
+    const seat = new Mesh(new BoxGeometry(0.14, 0.05, 0.28), dark);
+    seat.position.set(0, 1, 0.24);
+    g.add(seat);
+    const crank = new Mesh(new BoxGeometry(0.3, 0.04, 0.04), dark);
+    crank.position.set(0, 0.32, 0);
+    g.add(crank);
+    const tailMat = new MeshStandardMaterial({ color: 10095632, emissive: 16715792, emissiveIntensity: 0.5 });
+    const tl = new Mesh(new BoxGeometry(0.08, 0.06, 0.03), tailMat);
+    tl.position.set(0, 0.82, 0.5);
+    g.add(tl);
+    const wheels = [];
+    for (const [u, front] of [[0.58, true], [-0.55, false]]) {
+      const piv = new Group();
+      piv.position.set(0, 0.34, -u);
+      const m = new Mesh(wheelGeo(0.34, 0.06), M.wheel);
+      m.castShadow = true;
+      piv.add(m);
+      g.add(piv);
+      wheels.push({ piv, m, r: 0.34, front });
+    }
+    return { group: g, wheels, tailMat, bodyMat, length: 1.8, width: 0.6, height: 1.1 };
+  }
   function makeVehicle(kind, color) {
     return builders[kind](color);
   }
@@ -32776,15 +32826,15 @@ void main() {
       const armAmp = run ? 0.85 : walk ? 0.45 : 0.05;
       p.arms[0].piv.rotation.x = s * armAmp;
       p.arms[1].piv.rotation.x = -s * armAmp;
-      p.arms[0].el.rotation.x = run ? -1.15 : -0.12;
-      p.arms[1].el.rotation.x = run ? -1.15 : -0.12;
+      p.arms[0].el.rotation.x = run ? 1.15 : 0.12;
+      p.arms[1].el.rotation.x = run ? 1.15 : 0.12;
       p.legs[0].piv.rotation.x = -s * legAmp;
       p.legs[1].piv.rotation.x = s * legAmp;
       const kneeAmp = run ? 1.5 : walk ? 0.7 : 0;
-      p.legs[0].kn.rotation.x = Math.max(0, s) * kneeAmp;
-      p.legs[1].kn.rotation.x = Math.max(0, -s) * kneeAmp;
+      p.legs[0].kn.rotation.x = -Math.max(0, s) * kneeAmp;
+      p.legs[1].kn.rotation.x = -Math.max(0, -s) * kneeAmp;
       p.torso.position.y = 1.08 + Math.abs(c) * 0.03 * (mode === "stand" ? 0.3 : 1);
-      p.group.rotation.x = run ? 0.12 : 0;
+      p.group.rotation.x = run ? -0.12 : 0;
     }
   }
 
@@ -32803,6 +32853,7 @@ void main() {
     }
   };
   var QUAL = { low: { pr: 1, shadow: 0, far: 420 }, med: { pr: 1.5, shadow: 1, far: 560 }, high: { pr: 2, shadow: 1, far: 700 } };
+  var VEHX = { tuk: { vmax: 21, acc: 6.5, steer: 0.85, dmg: 1.3 }, bike: { vmax: 9.5, acc: 3.4, steer: 1, dmg: 0.25 } };
   var CARS = { suv: { name: "\u062C\u064A\u0628", vmax: 50, acc: 10.5, steer: 0.62, dmg: 0.7, desc: "\u0643\u0628\u064A\u0631\u0629 \u0648\u0642\u0648\u064A\u0629" }, pickup: { name: "\u0631\u0628\u0639 \u0646\u0642\u0644", vmax: 47, acc: 9.5, steer: 0.58, dmg: 0.6, desc: "\u062A\u0642\u064A\u0644\u0629 \u0648\u062A\u0633\u062A\u062D\u0645\u0644" }, sedan: { name: "\u0645\u0644\u0627\u0643\u064A", vmax: 56, acc: 11.5, steer: 0.7, dmg: 1, desc: "\u0633\u0631\u064A\u0639\u0629 \u0648\u062E\u0641\u064A\u0641\u0629" } };
   if (!CARS[cfgS.car]) cfgS.car = "suv";
   var PLAYER_COLORS = [11673380, 15263972, 2047864, 1776928, 14262811];
@@ -33036,7 +33087,7 @@ void main() {
       if (sir) eng.o3.frequency.value = Math.floor(performance.now() / 340) % 2 ? 720 : 950;
     }
   }
-  var POOL_N = { sedan: 6, hatch: 4, taxi: 5, van: 4, tuk: 3, bus: 2, suv: 5, pickup: 4 };
+  var POOL_N = { sedan: 6, hatch: 4, taxi: 5, van: 4, tuk: 8, bus: 2, suv: 5, pickup: 4, bike: 5 };
   var SPEEDS = { suv: [9, 15], pickup: [8, 13], sedan: [10, 16], hatch: [9, 15], taxi: [10, 15], van: [8, 13], tuk: [5, 8], bus: [7, 11] };
   var pool = {};
   var traffic = [];
@@ -33047,7 +33098,7 @@ void main() {
       pool[k] = [];
       for (let n = 0; n < POOL_N[k]; n++) {
         const col = BODY_COLORS[(i++ * 3 + n) % BODY_COLORS.length];
-        const v = makeVehicle(k, k === "van" ? 15658730 : k === "bus" ? [2051994, 2976314][n % 2] : k === "tuk" ? [3115589, 1776411, 13738794][n % 3] : k === "pickup" ? [15329766, 12172480, 2047864, 14276044][n % 4] : col);
+        const v = makeVehicle(k, k === "van" ? 15658730 : k === "bus" ? [2051994, 2976314][n % 2] : k === "bike" ? [12597547, 2781109, 3115589, 14723118, 8011680][n % 5] : k === "tuk" ? [3115589, 1776411, 13738794][n % 3] : k === "pickup" ? [15329766, 12172480, 2047864, 14276044][n % 4] : col);
         v.group.visible = false;
         v.kind = k;
         scene.add(v.group);
@@ -33164,8 +33215,8 @@ void main() {
     }
   }
   function spawnParked() {
-    const kinds = ["sedan", "suv", "pickup", "hatch", "sedan", "suv", "taxi", "van"];
-    for (let n = 0; n < 14; n++) {
+    const kinds = ["sedan", "suv", "pickup", "hatch", "sedan", "suv", "taxi", "van", "tuk", "bike", "bike"];
+    for (let n = 0; n < 18; n++) {
       const vertical = Math.random() < 0.5;
       let x, z, h;
       if (vertical) {
@@ -33198,23 +33249,6 @@ void main() {
   var camH = Math.PI;
   var brakeOn = false;
   var inp = { thr: 0, brk: 0, left: 0, right: 0 };
-  function makePlayerCar(kind, x, z, h) {
-    if (pv) freeToPool(pv);
-    pv = takeFromPool(kind) || makeVehicle(kind, PLAYER_COLORS[cfgS.color]);
-    if (!pool[kind]) {
-      scene.add(pv.group);
-    }
-    pv.bodyMat.color.setHex(PLAYER_COLORS[cfgS.color]);
-    pv.group.traverse((o) => {
-      if (o.isMesh) o.castShadow = true;
-    });
-    P.x = x;
-    P.z = z;
-    P.h = h;
-    P.v = 0;
-    P.hp = 100;
-    placeCarV(pv, x, z, h, 0);
-  }
   function nearestCar(maxD) {
     let best = null, bd = maxD * maxD;
     for (const t of parked) {
@@ -33252,7 +33286,7 @@ void main() {
     P.hp = 100;
     P.mode = "drive";
     if (c.arr === traffic) addWanted(1, "\u0633\u0631\u0642\u062A \u0639\u0631\u0628\u064A\u0629 \u0642\u062F\u0627\u0645 \u0627\u0644\u0646\u0627\u0633! \u{1F694}");
-    person.group.visible = false;
+    person.group.visible = pv.kind === "bike";
     sfx("door");
     updateEnterBtn();
   }
@@ -33263,6 +33297,7 @@ void main() {
     P.mode = "foot";
     P.v = 0;
     person.group.visible = true;
+    person.group.rotation.z = 0;
     P.x += Math.cos(P.h + Math.PI / 2) * 1.6;
     P.z += Math.sin(P.h + Math.PI / 2) * 1.6;
     sfx("door");
@@ -33287,6 +33322,13 @@ void main() {
     const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
     return Math.atan2(dy, dx) * 180 / Math.PI + 90;
   }
+  var wStart = 0;
+  var wBase = 0;
+  var wNorm = (d) => {
+    while (d > 180) d -= 360;
+    while (d < -180) d += 360;
+    return d;
+  };
   wheelEl.addEventListener("pointerdown", (e) => {
     wheelDrag = true;
     wheelPid = e.pointerId;
@@ -33294,13 +33336,14 @@ void main() {
       wheelEl.setPointerCapture(e.pointerId);
     } catch (x) {
     }
-    wheelAng = Math.max(-135, Math.min(135, wAngle(e)));
+    wStart = wAngle(e);
+    wBase = wheelAng;
     audioInit();
     e.preventDefault();
   });
   wheelEl.addEventListener("pointermove", (e) => {
     if (!wheelDrag || e.pointerId !== wheelPid) return;
-    wheelAng = Math.max(-135, Math.min(135, wAngle(e)));
+    wheelAng = Math.max(-135, Math.min(135, wBase + wNorm(wAngle(e) - wStart)));
   });
   var wUp = (e) => {
     if (e.pointerId === wheelPid) wheelDrag = false;
@@ -33475,6 +33518,26 @@ void main() {
   $("play").onclick = () => startGame();
   $("resume").onclick = togglePause;
   $("menuP").onclick = toMenu;
+  function spawnStartVehicles() {
+    const sx = streetX(0) - 2.8;
+    for (let i = parked.length - 1; i >= 0; i--) {
+      const t = parked[i];
+      if (Math.abs(t.x - sx) < 6 && t.z > -40 && t.z < 40) {
+        freeToPool(t.v);
+        parked.splice(i, 1);
+      }
+    }
+    for (const [kind, z, own] of [[cfgS.car, 6, true], ["tuk", -10, false], ["bike", -20, false], ["bike", 17, false]]) {
+      const v = takeFromPool(kind);
+      if (!v) continue;
+      if (own) v.bodyMat.color.setHex(PLAYER_COLORS[cfgS.color]);
+      v.group.traverse((o) => {
+        if (o.isMesh) o.castShadow = true;
+      });
+      parked.push({ v, kind, x: sx, z, h: Math.PI / 2 });
+      placeCarV(v, sx, z, Math.PI / 2, 0);
+    }
+  }
   function startGame() {
     audioInit();
     if (pv) {
@@ -33493,8 +33556,10 @@ void main() {
     P.mode = "foot";
     person.group.visible = true;
     person.group.rotation.x = 0;
+    person.group.rotation.z = 0;
     camH = P.h;
     world.update(P.x, P.z, 999);
+    spawnStartVehicles();
     show("menu", false);
     show("pause", false);
     state = "foot";
@@ -33533,6 +33598,7 @@ void main() {
   }
   function damage(amount) {
     if (P.mode !== "drive") return;
+    if (pv && VEHX[pv.kind]) amount *= VEHX[pv.kind].dmg;
     P.hp = Math.max(0, P.hp - amount);
     shake = Math.min(1, shake + amount / 20);
     ui.vig.style.opacity = Math.min(1, 0.3 + amount / 25);
@@ -33554,7 +33620,8 @@ void main() {
     return target;
   }
   function stepDrive(dt) {
-    const CAR = CARS[pv.kind] || CARS.sedan;
+    const CAR = CARS[pv.kind] || VEHX[pv.kind] || CARS.sedan;
+    const isBike = pv.kind === "bike";
     const target = steerInput(dt);
     P.steer += (target - P.steer) * Math.min(1, dt * (target === 0 ? 8 : 12));
     const thr = Math.max(inp.thr, touch.gas), brk = Math.max(inp.brk, touch.brk);
@@ -33574,7 +33641,7 @@ void main() {
     P.h += P.v * Math.tan(delta) / 2.7 * dt;
     P.x += Math.cos(P.h) * P.v * dt;
     P.z += Math.sin(P.h) * P.v * dt;
-    const col = world.collide(P.x, P.z, 1.3);
+    const col = world.collide(P.x, P.z, isBike ? 0.7 : pv.kind === "tuk" ? 1 : 1.3);
     if (col) {
       P.x += col.x;
       P.z += col.z;
@@ -33634,7 +33701,17 @@ void main() {
       updateEnterBtn();
       return;
     }
-    placeCarV(pv, P.x, P.z, P.h, -P.steer * Math.min(1, Math.abs(P.v) / 30) * 0.05);
+    placeCarV(pv, P.x, P.z, P.h, -P.steer * Math.min(1, Math.abs(P.v) / (isBike ? 8 : 30)) * (isBike ? 0.35 : 0.05));
+    if (isBike) {
+      const gp = pv.group;
+      person.group.visible = true;
+      person.group.position.set(P.x, gp.position.y + 0.12, P.z);
+      person.group.rotation.order = "YXZ";
+      person.group.rotation.y = gp.rotation.y;
+      person.group.rotation.z = gp.rotation.z * 0.8;
+      animPerson(person, "walk", 2, dt * (0.3 + Math.abs(P.v) / 3));
+      person.group.rotation.x = -0.2;
+    }
     for (const w of pv.wheels) {
       w.m.rotation.x -= P.v / w.r * dt;
       if (w.front) w.piv.rotation.y = -P.steer * 0.35 / (1 + Math.abs(P.v) / 20);
@@ -33656,7 +33733,7 @@ void main() {
       P.h += Math.max(-4.2 * dt, Math.min(4.2 * dt, dh));
     } else {
       const target = steerInput(dt);
-      P.h += -target * dt * (swim ? 2.2 : 3.4);
+      P.h += target * dt * (swim ? 2.2 : 3.4);
     }
     const walk = !swim && Math.max(inp.brk, touch.brk) > 0;
     const stickMove = stick.active && stick.mag > 0.22;
@@ -33830,6 +33907,7 @@ void main() {
     wanted = 0;
     escapeT = 0;
     blockT = 0;
+    person.group.rotation.z = 0;
     P.mode = "foot";
     P.v = 0;
     P.hp = 100;
@@ -33966,10 +34044,7 @@ void main() {
     world.update(P.x, P.z, 999);
     spawnParked();
     for (let i = 0; i < 8; i++) spawnTraffic(P.x, P.z);
-    makePlayerCar(cfgS.car, streetX(0) - 2.8, 6, Math.PI / 2);
-    pv.kind = cfgS.car;
-    parked.push({ v: pv, kind: cfgS.car, x: P.x, z: P.z, h: P.h });
-    pv = null;
+    spawnStartVehicles();
     P.x = SEA_WALK + 1.8;
     P.z = 4;
     P.h = Math.PI / 2;
