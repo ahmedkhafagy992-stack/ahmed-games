@@ -1,0 +1,143 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>مين هيكسب المليون</title><style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:radial-gradient(circle at 50% 0,#1b2a8a,#050a2e 70%);color:#fff;font-family:system-ui,Segoe UI,Tahoma,sans-serif;font-size:18px;min-height:100vh}
+.wrap{max-width:640px;margin:0 auto;padding:10px 12px 60px}
+.hd{position:sticky;top:0;z-index:5;background:#08105a;padding:6px 0 2px;border-bottom:1px solid #2b3a9a}
+h1{font-size:26px;margin:8px 0;text-align:center;color:#fcd34d}.sub{color:#bcc6ff;text-align:center;margin-bottom:12px}
+.logo{width:90px;height:90px;border-radius:50%;background:#1e3a8a;margin:10px auto;display:flex;align-items:center;justify-content:center;font-size:44px;border:4px solid #fcd34d}
+button{display:block;width:100%;background:#2342c5;color:#fff;border:2px solid #7c93ff;border-radius:30px;padding:13px;font-size:19px;font-weight:600;margin:8px 0;font-family:inherit}
+button.go{background:#fcd34d;color:#2a1c00;border-color:#fff}
+.opt{text-align:right;padding-right:22px}.sel{background:#d97706!important;border-color:#fff}.ok{background:#16a34a!important}.bad{background:#b91c1c!important}.off{visibility:hidden}
+.q{font-size:19px!important;background:linear-gradient(#0b1a6b,#0a1450);border:2px solid #7c93ff;border-radius:16px;padding:16px;margin:10px 0;font-size:21px;line-height:1.6;min-height:96px;text-align:center}
+.top{display:flex;justify-content:space-between;align-items:center;color:#fcd34d;font-weight:700;font-size:16px}
+.ll{display:flex;gap:8px;margin:8px 0}.ll button{margin:0;padding:9px 4px;font-size:15px;border-radius:14px;background:#0d1a73}.ll button.used{opacity:.3;text-decoration:line-through}
+.lad{display:flex;flex-direction:column-reverse;gap:3px;margin:10px 0}.lad div{display:flex;justify-content:space-between;padding:5px 14px;border-radius:8px;background:#0b1450;font-size:16px}.lad .cur{background:#fcd34d;color:#2a1c00;font-weight:800}.lad .safe{color:#fff;font-weight:700;border:1px solid #fcd34d}.lad .past{opacity:.5}
+.box{background:#0b1450;border:1px solid #7c93ff;border-radius:12px;padding:10px 14px;margin:8px 0;font-size:16px;line-height:1.7}
+.bars{display:flex;gap:8px;align-items:flex-end;height:100px;margin-top:6px}.bars div{min-height:36px;flex:1;background:#fcd34d;color:#2a1c00;text-align:center;font-weight:700;border-radius:6px 6px 0 0;font-size:14px;position:relative}
+.big{font-size:44px;text-align:center;font-weight:800;color:#fcd34d;margin:10px 0}.c{text-align:center}.hide{display:none}
+</style></head><body><div class="wrap">
+<div id="home"><div class="logo">💰</div><h1>مين هيكسب المليون؟</h1><div class="sub">15 سؤال ثقافة عامة وتاريخ وجغرافيا. 3 وسائل مساعدة. نقط الأمان عند السؤال 5 و10 (فلوس لعبة بس 😄)</div>
+<div class="c sub" id="best"></div><button class="go" onclick="start()">▶ ابدأ اللعب</button>
+<div class="sub" style="font-size:13px;margin-top:16px">الجمهور والصديق في اللعبة محاكاة عشوائية (ممكن يغلطوا). معلومات الأسئلة متراجعة من مصادر عامة زي ويكيبيديا.</div></div>
+<div id="game" class="hide">
+<div class="hd"><div class="top"><span id="lvl"></span><span id="prize"></span></div>
+<div class="ll"><button id="l1" onclick="fifty()">٥٠:٥٠</button><button id="l2" onclick="aud()">👥 الجمهور</button><button id="l3" onclick="friend()">📞 صديق</button></div></div>
+<div id="info" class="box hide"></div>
+<div class="q" id="q"></div><div id="opts"></div>
+<button class="go" id="lock" onclick="lock()" style="display:none">🔒 الإجابة النهائية</button>
+<button id="walk" onclick="walk()">✋ أنسحب وأخد فلوسي</button>
+<div id="nx" class="hide"><button class="go" onclick="next()">التالي ◀</button></div>
+<div class="lad" id="lad"></div></div>
+<div id="end" class="hide"><div class="logo" id="elogo">🏆</div><h1 id="et"></h1><div class="big" id="es"></div><div class="c sub" id="em"></div><button class="go" onclick="start()">🔁 العب تاني</button><button onclick="home()">القائمة</button></div>
+</div>
+<script>
+// [سؤال, صح, خطأ1, خطأ2, خطأ3, تصنيف]
+let E=[
+["إيه عاصمة مصر؟","القاهرة","الإسكندرية","أسوان","الأقصر","جغرافيا"],
+["كام كوكب في المجموعة الشمسية؟","8","7","9","10","علوم"],
+["أكبر قارة في العالم بالمساحة؟","آسيا","إفريقيا","أوروبا","أمريكا الشمالية","جغرافيا"],
+["إيه عاصمة السعودية؟","الرياض","جدة","مكة المكرمة","الدمام","جغرافيا"],
+["أكبر محيط في العالم؟","المحيط الهادئ","المحيط الأطلسي","المحيط الهندي","المحيط المتجمد الشمالي","جغرافيا"],
+["مين كتب مسرحية «روميو وجولييت»؟","ويليام شكسبير","تشارلز ديكنز","مارك توين","نجيب محفوظ","ثقافة"],
+["الكوكب الأحمر اسمه؟","المريخ","الزهرة","المشتري","عطارد","علوم"],
+["في أي دولة يقع برج إيفل؟","فرنسا","إيطاليا","إسبانيا","ألمانيا","جغرافيا"],
+["إيه عاصمة اليابان؟","طوكيو","بكين","سول","بانكوك","جغرافيا"],
+["أنهي غاز بنحتاجه عشان نتنفس؟","الأكسجين","النيتروجين","ثاني أكسيد الكربون","الهيدروجين","علوم"],
+["مين بنى الهرم الأكبر في الجيزة؟","خوفو","خفرع","منقرع","رمسيس الثاني","تاريخ"],
+["إيه عاصمة الإمارات؟","أبوظبي","دبي","الشارقة","العين","جغرافيا"],
+["كام لون في قوس قزح؟","7","5","6","8","علوم"],
+["إيه عملة اليابان؟","الين","اليوان","الوون","الروبية","ثقافة"],
+["الأرض بتدور حوالين إيه؟","الشمس","القمر","المريخ","المشتري","علوم"],
+["أي من دول دي في قارة إفريقيا؟","كينيا","تايلاند","بيرو","النرويج","جغرافيا"],
+["الأهرامات موجودة في أي محافظة مصرية؟","الجيزة","الأقصر","أسوان","الإسكندرية","جغرافيا"],
+["كام لاعب بيلعب من كل فريق جوه ملعب كرة القدم؟","11","9","10","12","رياضة"],
+["أنهي حيوان هو ملك الغابة حسب المثل؟","الأسد","النمر","الفيل","الدب","ثقافة"],
+["مياه البحر طعمها؟","مالح","حلو","حامض","مر","علوم"]
+];
+let M=[
+["مين رسم لوحة الموناليزا؟","ليوناردو دافنشي","بابلو بيكاسو","فان جوخ","مايكل أنجلو","ثقافة"],
+["في أي سنة بدأت الحرب العالمية الأولى؟","1914","1905","1918","1939","تاريخ"],
+["في أي سنة انتهت الحرب العالمية التانية؟","1945","1939","1941","1950","تاريخ"],
+["إيه عاصمة أستراليا؟","كانبرا","سيدني","ملبورن","بيرث","جغرافيا"],
+["إيه عاصمة كندا؟","أوتاوا","تورونتو","فانكوفر","مونتريال","جغرافيا"],
+["إيه عاصمة تركيا؟","أنقرة","إسطنبول","إزمير","أنطاليا","جغرافيا"],
+["إيه عاصمة المغرب؟","الرباط","الدار البيضاء","مراكش","فاس","جغرافيا"],
+["أعلى قمة جبلية في العالم؟","إيفرست","كي 2","كليمنجارو","مون بلان","جغرافيا"],
+["كام عدد عظام جسم الإنسان البالغ؟","206","150","300","180","علوم"],
+["مين صاحب قانون الجاذبية الشهير؟","إسحاق نيوتن","ألبرت أينشتاين","جاليليو","داروين","علوم"],
+["العنصر الكيميائي رمزه Au هو؟","الذهب","الفضة","الحديد","النحاس","علوم"],
+["مين أول إنسان مشى على سطح القمر؟","نيل أرمسترونج","يوري جاجارين","بز ألدرين","جون جلين","تاريخ"],
+["أكبر صحراء حارة في العالم؟","الصحراء الكبرى","صحراء الربع الخالي","صحراء جوبي","صحراء كالاهاري","جغرافيا"],
+["مين القائد اللي فتح مصر في عهد الخليفة عمر بن الخطاب؟","عمرو بن العاص","خالد بن الوليد","سعد بن أبي وقاص","أبو عبيدة بن الجراح","تاريخ"],
+["مين الرئيس المصري اللي وقّع اتفاقية كامب ديفيد سنة 1978؟","أنور السادات","جمال عبد الناصر","حسني مبارك","محمد نجيب","تاريخ"],
+["في أي سنة افتتحت قناة السويس للملاحة؟","1869","1859","1914","1956","تاريخ"],
+["مدينة القاهرة اتأسست سنة 969م في عهد أي دولة؟","الدولة الفاطمية","الدولة الأيوبية","دولة المماليك","الدولة العباسية","تاريخ"],
+["كأس العالم 2022 اتنظمت في أي دولة؟","قطر","روسيا","البرازيل","السعودية","رياضة"],
+["أي دولة فازت بكأس العالم 2022؟","الأرجنتين","فرنسا","البرازيل","كرواتيا","رياضة"],
+["أكبر دولة في العالم بالمساحة؟","روسيا","كندا","الصين","الولايات المتحدة","جغرافيا"],
+["أصغر قارة في العالم بالمساحة؟","أستراليا","أوروبا","أنتاركتيكا","أمريكا الجنوبية","جغرافيا"]
+];
+let H=[
+["إيه عاصمة كازاخستان؟","أستانا","ألماتي","طشقند","بيشكيك","جغرافيا"],
+["أطول سلسلة جبلية على سطح الأرض؟","جبال الأنديز","جبال الهيمالايا","جبال الألب","جبال روكي","جغرافيا"],
+["أعمق بحيرة في العالم؟","بحيرة بايكال","بحيرة فيكتوريا","بحيرة سوبريور","بحيرة تنجانيقا","جغرافيا"],
+["مين مؤسس الدولة الأموية؟","معاوية بن أبي سفيان","عبد الملك بن مروان","عمر بن عبد العزيز","يزيد بن معاوية","تاريخ"],
+["معركة حطين سنة 1187 كان قائد المسلمين فيها؟","صلاح الدين الأيوبي","سيف الدين قطز","الظاهر بيبرس","نور الدين زنكي","تاريخ"],
+["معركة عين جالوت اتحققت فيها هزيمة المغول سنة 1260 بقيادة؟","سيف الدين قطز","صلاح الدين الأيوبي","محمد الفاتح","طارق بن زياد","تاريخ"],
+["الثورة الفرنسية بدأت في أي سنة؟","1789","1776","1815","1848","تاريخ"],
+["جدار برلين سقط في أي سنة؟","1989","1961","1975","1991","تاريخ"],
+["مين فتح القسطنطينية سنة 1453؟","محمد الفاتح","سليمان القانوني","صلاح الدين","عبد الحميد الثاني","تاريخ"],
+["أصغر دولة في العالم بالمساحة؟","الفاتيكان","موناكو","سان مارينو","ليختنشتاين","جغرافيا"],
+["إيه عاصمة البرازيل؟","برازيليا","ريو دي جانيرو","ساو باولو","سلفادور","جغرافيا"],
+["اتفاقية سايكس بيكو اتوقعت سنة؟","1916","1905","1923","1948","تاريخ"],
+["مين أول رئيس لجمهورية مصر؟","محمد نجيب","جمال عبد الناصر","أنور السادات","علي ماهر","تاريخ"],
+["حرب أكتوبر المجيدة كانت في سنة؟","1973","1967","1956","1979","تاريخ"],
+["مين كتب كتاب «الأيام» (سيرته الذاتية)؟","طه حسين","توفيق الحكيم","العقاد","يحيى حقي","ثقافة"],
+["مين أول عربي فاز بجائزة نوبل في الأدب؟","نجيب محفوظ","طه حسين","توفيق الحكيم","جبران خليل جبران","ثقافة"],
+["أحمد زويل فاز بنوبل في أي مجال؟","الكيمياء","الفيزياء","الطب","الأدب","علوم"],
+["العنصر رقم 1 في الجدول الدوري؟","الهيدروجين","الهيليوم","الأكسجين","الكربون","علوم"],
+["أكبر كواكب المجموعة الشمسية؟","المشتري","زحل","نبتون","الأرض","علوم"],
+["أعمق نقطة معروفة في المحيطات؟","خندق ماريانا","خندق بورتوريكو","خندق جاوة","خندق كرماديك","جغرافيا"],
+["الاسم الحالي لمدينة «طيبة» القديمة؟","الأقصر","أسوان","أبيدوس","المنيا","تاريخ"],
+["مين مكتشف البنسلين؟","ألكسندر فليمنج","لويس باستير","إدوارد جينر","روبرت كوخ","علوم"],
+["المضيق اللي بيفصل بين أوروبا وإفريقيا عند المغرب وإسبانيا؟","مضيق جبل طارق","مضيق البوسفور","مضيق هرمز","باب المندب","جغرافيا"],
+["المتحف اللي فيه لوحة الموناليزا؟","اللوفر","المتحف البريطاني","متحف الفاتيكان","متحف أورسيه","ثقافة"]
+];
+
+const PR=[100,200,300,500,1000,2000,4000,8000,16000,32000,64000,125000,250000,500000,1000000];
+const $=id=>document.getElementById(id);let qs=[],n=0,sel=null,done=false,used={},hid=[],best=+localStorage.getItem('mbest')||0;
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const fm=x=>x.toLocaleString('ar-EG');
+function home(){['game','end'].forEach(x=>$(x).classList.add('hide'));$('home').classList.remove('hide');$('best').textContent=best?'أعلى مبلغ كسبته: '+fm(best)+' جنيه':''}
+function start(){qs=[...shuf(E).slice(0,5),...shuf(M).slice(0,5),...shuf(H).slice(0,5)];n=0;used={};['l1','l2','l3'].forEach(x=>$(x).classList.remove('used'));$('home').classList.add('hide');$('end').classList.add('hide');$('game').classList.remove('hide');show()}
+function safeAmt(k){return k>=10?PR[9]:k>=5?PR[4]:0}
+function show(){done=false;sel=null;hid=[];$('info').classList.add('hide');$('nx').classList.add('hide');$('walk').style.display='block';$('lock').style.display='none';
+ const q=qs[n];$('lvl').textContent='سؤال '+(n+1)+'/15 • '+q[5];$('prize').textContent=fm(PR[n])+' جنيه';$('q').textContent=q[0];
+ q.o=shuf([q[1],q[2],q[3],q[4]]);$('opts').innerHTML='';q.o.forEach((t,i)=>{const b=document.createElement('button');b.className='opt';b.id='o'+i;b.textContent='ABCD'[i]+': '+t;b.onclick=()=>choose(i);$('opts').appendChild(b)});ladder()}
+function ladder(){$('lad').innerHTML=PR.map((p,i)=>`<div class="${i==n?'cur':i<n?'past':''} ${(i==4||i==9)?'safe':''}"><span>${i+1}</span><span>${fm(p)}</span></div>`).join('')}
+function choose(i){if(done||hid.includes(i))return;sel=i;[...$('opts').children].forEach((b,k)=>b.classList.toggle('sel',k==i));$('lock').style.display='block'}
+function lock(){if(done||sel==null)return;done=true;const q=qs[n];const ci=q.o.indexOf(q[1]);$('lock').style.display='none';$('walk').style.display='none';
+ $('o'+ci).classList.add('ok');if(sel!=ci)$('o'+sel).classList.add('bad');
+ setTimeout(()=>{if(sel==ci){if(n==14)return fin(PR[14],true);$('nx').classList.remove('hide')}else fin(safeAmt(n),false,q[1])},900)}
+function next(){n++;show()}
+function walk(){if(done)return;done=true;fin(n>0?PR[n-1]:0,null)}
+function fin(a,win,ans){$('game').classList.add('hide');$('end').classList.remove('hide');$('es').textContent=fm(a)+' جنيه';
+ $('elogo').textContent=win?'🎉':win===null?'✋':'😅';$('et').textContent=win?'مبروك! كسبت المليون!':win===null?'انسحبت بذكاء':'إجابة غلط';
+ $('em').textContent=win===false?'الإجابة الصحيحة: '+ans+(a?' • خدت مبلغ الأمان':''):'';if(a>best){best=a;localStorage.setItem('mbest',best)}}
+function lifeUse(id){if(done||used[id])return false;used[id]=1;$(id).classList.add('used');return true}
+function fifty(){if(!lifeUse('l1'))return;const q=qs[n],ci=q.o.indexOf(q[1]);const w=shuf([0,1,2,3].filter(i=>i!=ci));hid=w.slice(0,2);hid.forEach(i=>{$('o'+i).classList.add('off');if(sel==i){sel=null;$('lock').style.display='none'}})}
+function probs(){const q=qs[n],ci=q.o.indexOf(q[1]);const acc=Math.max(.35,.9-n*.045);const live=[0,1,2,3].filter(i=>!hid.includes(i));let w=live.map(i=>i==ci?acc*100+Math.random()*10:(100-acc*100)/(live.length-1)*(.4+Math.random()*1.2));if(Math.random()<(n>9?.25:n>5?.1:.03)){const k=live.filter(i=>i!=ci)[0];w[live.indexOf(k)]+=acc*100}const s=w.reduce((a,b)=>a+b);return live.map((i,k)=>[i,Math.round(w[k]/s*100)])}
+function aud(){if(!lifeUse('l2'))return;const p=probs();const i=$('info');i.classList.remove('hide');i.innerHTML='<b>👥 رأي الجمهور</b><div class="bars">'+p.map(([k,v])=>`<div style="height:${Math.max(v,8)}%">${'ABCD'[k]}<br>${v}%</div>`).join('')+'</div>'}
+function friend(){if(!lifeUse('l3'))return;const q=qs[n],ci=q.o.indexOf(q[1]);const live=[0,1,2,3].filter(i=>!hid.includes(i));const acc=Math.max(.4,.92-n*.04);let pick=Math.random()<acc?ci:live.filter(i=>i!=ci)[Math.floor(Math.random()*(live.length-1))];const conf=pick==ci?Math.round(60+Math.random()*35):Math.round(35+Math.random()*30);
+ const i=$('info');i.classList.remove('hide');i.innerHTML='<b>📞 صاحبك بيقول:</b><br>«'+(conf>70?'أنا شبه متأكد':'مش متأكد قوي بس')+' إن الإجابة <b>'+'ABCD'[pick]+'</b> ('+q.o[pick]+')، بنسبة '+conf+'%»'}
+home();
+
+/* live question bank: cached copy -> built-in fallback; refresh online in background */
+(function(){var U='https://raw.githubusercontent.com/ahmedkhafagy992-stack/figo-banks/main/millionaire.json',K='bank_million',CV=0;
+function ok(d){try{return d&&d.items&&d.items.length>=20&&d.items.every(function(x){return typeof x.q=='string'&&Array.isArray(x.a)&&x.a.length==4&&(x.l==1||x.l==2||x.l==3)})}catch(e){return false}}
+function ap(d){try{var e=[],m=[],h=[];d.items.forEach(function(x){var r=[x.q,x.a[0],x.a[1],x.a[2],x.a[3],x.c||''];(x.l==1?e:x.l==2?m:h).push(r)});if(e.length>=5&&m.length>=5&&h.length>=5){E=e;M=m;H=h}}catch(e){}}
+try{var c=JSON.parse(localStorage.getItem(K)||'null');if(ok(c)){CV=c.version||0;ap(c)}}catch(e){}
+try{fetch(U+'?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){if(ok(d)&&(d.version||0)>=CV){try{localStorage.setItem(K,JSON.stringify(d))}catch(e){}ap(d)}}).catch(function(){})}catch(e){}
+})();
+</script></body></html>
