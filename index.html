@@ -2,6 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b1020">
 <title>ألعاب أحمد</title>
@@ -50,7 +51,7 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;h
 .gc h3{font-size:16px}
 .gc small{color:var(--mut);font-size:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .plat{display:flex;gap:6px;margin-top:auto;padding-top:8px;font-size:11px;color:var(--mut)}
-.plat em{font-style:normal;background:#ffffff0e;padding:2px 8px;border-radius:8px}
+.plat em.pl{background:#f5b30133;color:#ffd166}.plat em{font-style:normal;background:#ffffff0e;padding:2px 8px;border-radius:8px}
 .empty{grid-column:1/-1;text-align:center;color:var(--mut);padding:40px}
 /* game page */
 .gp{padding:22px 0 60px}
@@ -73,7 +74,7 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;h
 .btn div small{color:var(--mut);font-size:12px}
 .btn.pri{background:linear-gradient(120deg,#1f9d75,#2a74c9);border-color:transparent}
 .btn.pri small{color:#e4f4ff}
-.btn.off{opacity:.5;pointer-events:none}
+.btn.play{background:linear-gradient(120deg,#f5b301,#ff7a18);border-color:transparent;color:#201300;grid-column:1/-1}.btn.play small{color:#3b2a00}.btn.play b{font-size:19px}.btn.off{opacity:.5;pointer-events:none}
 .note{margin-top:16px;background:#ffb74d14;border:1px solid #ffb74d40;color:#ffd9a0;border-radius:14px;padding:10px 14px;font-size:14px}
 .steps{margin-top:22px;display:grid;gap:12px}
 @media(min-width:640px){.steps{grid-template-columns:1fr 1fr}}
@@ -100,7 +101,7 @@ let DATA=null,state={cat:"all",q:""};
 const $=s=>document.querySelector(s);
 const art=g=>`<div class="art" style="background:linear-gradient(145deg,hsl(${g.hue} 70% 38%),hsl(${(g.hue+40)%360} 65% 16%))"><span class="em">${g.emoji}</span>${g.ver?`<span class="vb">v${g.ver}</span>`:""}</div>`;
 const link=f=>f&&f.id?`https://drive.google.com/file/d/${f.id}/view`:"#";
-function card(g){return `<a class="gc" href="#/${g.slug}">${art(g)}<div class="bd"><h3>${g.name}</h3><small>${g.tag}</small><div class="plat">${g.apk?"<em>📱 موبايل</em>":""}${g.pc?"<em>💻 ويندوز</em>":""}</div></div></a>`}
+function card(g){return `<a class="gc" href="#/${g.slug}">${art(g)}<div class="bd"><h3>${g.name}</h3><small>${g.tag}</small><div class="plat">${g.web?"<em class=\"pl\">▶ العب</em>":""}${g.apk?"<em>📱 موبايل</em>":""}${g.pc?"<em>💻 ويندوز</em>":""}</div></div></a>`}
 function home(){
  const n=DATA.games.length;
  $("#app").innerHTML=`<section class="hero"><h1>ألعاب <b>أحمد</b></h1><p>كورة وسباقات وكويز وإدارة. كل لعبة ليها صفحة، وفيها أحدث نسخة للموبايل والكمبيوتر.</p>
@@ -129,7 +130,7 @@ function page(s){
  <div class="ghero">${art(g)}<div class="ginfo"><h1>${g.name}</h1><p>${g.tag}</p>
  <div class="badges"><span>الإصدار <b>${g.ver||"-"}</b></span>${dv?`<span>نسخة الكمبيوتر <b>${g.pcver}</b></span>`:""}<span>آخر تحديث <b>${dt||"-"}</b></span></div>
  ${g.note?`<div class="note">${g.note}</div>`:""}
- <div class="dl">${isMobile?A+P:P+A}</div></div></div>
+ <div class="dl">${g.web?`<a class="btn play" href="${g.web}" target="_blank" rel="noopener"><span class="ic">▶</span><div><b>العب الآن</b><small>مباشرة من المتصفح${g.land&&isMobile?" · لف الموبايل بالعرض":""} · لمس وكيبورد</small></div></a>`:""}${isMobile?A+P:P+A}</div></div></div>
  <div class="steps"><div class="box"><h4>📱 تثبيت على الموبايل</h4><ol><li>نزّل ملف الـ APK من الزرار.</li><li>افتحه، ولو ظهر تحذير "مصدر غير معروف" اختار السماح.</li><li>لو Play Protect حذّر اختار "تثبيت على أي حال".</li><li>لو فيه نسخة قديمة، التثبيت بيحدّثها فوقها.</li></ol></div>
  <div class="box"><h4>💻 تشغيل على ويندوز</h4><ol><li>نزّل الملف المضغوط من الزرار.</li><li>فك الضغط (7-Zip لو الملف 7z).</li><li>شغّل ملف التثبيت أو البرنامج اللي جواه.</li><li>لو ظهر تحذير ويندوز اختار "مزيد من المعلومات" ثم "تشغيل على أي حال".</li></ol></div></div>
  ${rel.length?`<h2 class="sec">ألعاب شبهها</h2><div class="grid">${rel.map(card).join("")}</div>`:""}</div>`;
