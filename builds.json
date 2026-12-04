@@ -322,25 +322,25 @@
    "cat": "cars",
    "emoji": "🚗",
    "hue": 215,
-   "tag": "سباق في شوارع القاهرة بمنافسين وزحمة. النسخة 0.3.6 (Cairo Race 3).",
-   "ver": "0.3.6",
+   "tag": "سباق في شوارع القاهرة بمنافسين وزحمة. النسخة 0.3.7 (Cairo Race 3).",
+   "ver": "0.3.7",
    "apk": {
-    "id": "1InzVoEAt3UJ5i-WmkHzaEwAYZwHOTa1s",
-    "file": "CairoRace3-0.3.6.apk",
+    "id": "1aRMb9kBKTryFCuBVM_0EUaLgPdffuJCU",
+    "file": "CairoRace3-0.3.7.apk",
     "mb": 1.0,
     "at": "2026-12-04"
    },
    "pc": {
-    "id": "1-ksej2ese6x7XHwQptoHqV5LxflfIRKm",
-    "file": "CairoRace3-PC-0.3.6.zip",
+    "id": "1Bn5GFt7DB7t9hJQ6EQvSkSDQtdM44YJ_",
+    "file": "CairoRace3-PC-0.3.7.zip",
     "mb": 1.0,
     "at": "2026-12-04"
    },
-   "pcver": "0.3.6",
+   "pcver": "0.3.7",
    "web": "play/cairorace.html",
    "land": true,
-   "webver": "0.3.6",
-   "note": "ملحوظة: الإصدار 0.3.6 تطبيق منفصل (com.ahmed.cairorace3) بيتثبّت جنب النسخة القديمة 0.2.0 من غير ما يمسحها."
+   "webver": "0.3.7",
+   "note": "ملحوظة: الإصدار 0.3.7 تطبيق منفصل (com.ahmed.cairorace3) بيتثبّت جنب النسخة القديمة 0.2.0 من غير ما يمسحها."
   },
   {
    "slug": "carsmoto",
