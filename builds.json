@@ -983,31 +983,6 @@
    "web": "play/tayyar.html",
    "webver": "1.1.8",
    "land": true
-  },
-  {
-   "slug": "redseadiver",
-   "name": "غوّاص البحر الأحمر",
-   "cat": "sim",
-   "emoji": "🤿",
-   "hue": 195,
-   "tag": "غوص واقعي في البحر الأحمر وتصوير تحت الماية: شعاب وأسماك حقيقية، طفو وهوا وتوقف أمان، ومهام تصوير.",
-   "ver": "1.0.0",
-   "apk": {
-    "id": "1JuDRW1_weBbe1pTf6CNvC6432IxFyBjC",
-    "file": "RedSeaDiver-1.0.0.apk",
-    "mb": 0.2,
-    "at": "2026-12-04"
-   },
-   "pc": {
-    "id": "14H1xCjW0OlOGQoIPST7QLfbVMn6_G5h3",
-    "file": "RedSeaDiver-PC-1.0.0.zip",
-    "mb": 0.2,
-    "at": "2026-12-04"
-   },
-   "pcver": "1.0.0",
-   "web": "play/redseadiver.html",
-   "webver": "1.0.0",
-   "land": true
   }
  ]
 }
