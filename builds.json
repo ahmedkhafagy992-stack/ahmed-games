@@ -932,6 +932,31 @@
     "at": "2026-12-04"
    },
    "pcver": "1.0.0"
+  },
+  {
+   "slug": "captain",
+   "name": "قبطان",
+   "cat": "sim",
+   "emoji": "✈️",
+   "hue": 210,
+   "tag": "محاكي طيران مدني: شغّل الطيارة، ارفع العجلات، واتحكم في الفلابس والطيار الآلي.",
+   "ver": "1.0.1",
+   "apk": {
+    "id": "1MJRGmXH-rc3y_FYmkU3dnA35Mkc9hVCK",
+    "file": "Captain-1.0.1.apk",
+    "mb": 0.2,
+    "at": "2026-12-04"
+   },
+   "pc": {
+    "id": "1E77NPG2QBX6EhYHR-Srvk-vCv3WpZs3n",
+    "file": "Captain-PC-1.0.1.zip",
+    "mb": 0.2,
+    "at": "2026-12-04"
+   },
+   "pcver": "1.0.1",
+   "web": "play/captain.html",
+   "webver": "1.0.1",
+   "land": true
   }
  ]
 }
