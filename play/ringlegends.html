@@ -156,7 +156,7 @@ const spotCones=[];
 for(let i=0;i<4;i++){const a=i/4*TAU;const cone=new T.Mesh(new T.ConeGeometry(3.2,16,16,1,true),new T.MeshBasicMaterial({color:0xfff0c0,transparent:true,opacity:S.gfx==='light'?0:.045,side:T.DoubleSide,depthWrite:false}));cone.position.set(Math.cos(a)*9,10,Math.sin(a)*9);cone.lookAt(0,0,0);cone.rotateX(-Math.PI/2);SC.add(cone);spotCones.push(cone)}
 if(S.gfx!=='light')for(const [sx,sz] of[[-4,-4],[4,4]]){const halo=new T.Sprite(new T.SpriteMaterial({map:shadowTex,color:0xfff0c0,transparent:true,opacity:.4,blending:T.AdditiveBlending,depthWrite:false})); halo.scale.set(7,7,1); halo.position.set(sx,11.6,sz); SC.add(halo)}
 // ---------- arena ----------
-const TABLES=[], PIECES=[];
+const TABLES=[], PIECES=[], CHAIRS=[];
 let LADDER=null, CASEM=null, CASE_CABLE=null, screenTex=null, screenCv=null;
 function buildArena(){
  // floor
@@ -237,6 +237,11 @@ function buildArena(){
  TABLES.length=0;
  const tpos=[[0,-APRON-1.5,0],[APRON+1.5,.6,-Math.PI/2],[-APRON-1.5,.6,Math.PI/2]];
  for(const [tx,tz,ry] of tpos){const t=mkTable(); t.position.set(tx,0,tz); t.rotation.y=ry; SC.add(t); TABLES.push({mesh:t,pos:new T.Vector3(tx,.75,tz),broken:false})}
+ {const t=mkTable(); t.position.set(0,MAT,-2.1); t.rotation.y=.3; SC.add(t); TABLES.push({mesh:t,pos:new T.Vector3(0,MAT+.75,-2.1),broken:false,inRing:true})}
+ for(const tb of TABLES)tb.o={x:tb.mesh.position.x,y:tb.mesh.position.y,z:tb.mesh.position.z,ry:tb.mesh.rotation.y,py:tb.pos.y};
+ CHAIRS.length=0;
+ for(const [cx,cz,cy,cr] of [[-2.0,1.6,MAT,.5],[2.1,2.0,MAT,-.6],[-2.3,-APRON-1.0,0,.2],[2.6,-APRON-1.2,0,-.4],[APRON+1.4,-2.2,0,1.2],[-APRON-1.4,-2.4,0,-1.1],[1.5,APRON+1.4,0,3.0]]){
+  const c=mkChair(); c.position.set(cx,cy,cz); c.rotation.y=cr; SC.add(c); CHAIRS.push({mesh:c,pos:new T.Vector3(cx,cy,cz),taken:false,hp:2,o:{x:cx,y:cy,z:cz,ry:cr}})}
  // ladder (MITB)
  LADDER=mkLadder(); LADDER.position.set(.9,MAT,.4); LADDER.rotation.y=.4; SC.add(LADDER);
  // briefcase + cable
@@ -246,6 +251,10 @@ function buildArena(){
 }
 function mkTable(){const g=new T.Group();const top=bx(1.9,.07,1.0,0x9a7a4a); top.position.y=.75; top.castShadow=true; g.add(top);
  for(const sx of[-.8,.8])for(const sz of[-.4,.4]){const l=bx(.08,.75,.08,0x6a5232); l.position.set(sx,.37,sz); g.add(l)} return g}
+function mkChair(){const g=new T.Group(),c=0x8c93a0;
+ const seat=bx(.5,.05,.5,c); seat.position.y=.46; g.add(seat);
+ const back=bx(.5,.5,.05,c); back.position.set(0,.74,-.23); g.add(back);
+ for(const sx of[-.22,.22])for(const sz of[-.22,.22]){const l=bx(.04,.46,.04,0x5a606c); l.position.set(sx,.23,sz); g.add(l)} return g}
 function mkLadder(){const g=new T.Group();
  for(const sx of[-.28,.28]){const r=bx(.06,3.1,.06,0xb8b8c4); r.position.set(sx,1.55,0); g.add(r)}
  for(let i=0;i<7;i++){const ru=bx(.56,.05,.05,0xd0d0da); ru.position.set(0,.3+i*.42,0); g.add(ru)}
@@ -260,12 +269,14 @@ function updatePieces(dt){for(let i=PIECES.length-1;i>=0;i--){const p=PIECES[i];
  p.userData.v.y-=12*dt; p.position.addScaledVector(p.userData.v,dt);
  if(p.position.y<.03){p.position.y=.03; p.userData.v.set(0,0,0); p.userData.rv.set(0,0,0)}
  p.rotation.x+=p.userData.rv.x*dt; p.rotation.y+=p.userData.rv.y*dt; p.rotation.z+=p.userData.rv.z*dt}}
-function resetProps(){for(const tb of TABLES){tb.broken=false; tb.mesh.visible=true}
+function resetProps(){for(const tb of TABLES){tb.broken=false; tb.carried=false; tb.mesh.visible=true; if(tb.o){tb.mesh.position.set(tb.o.x,tb.o.y,tb.o.z); tb.mesh.rotation.set(0,tb.o.ry,0); tb.pos.set(tb.o.x,tb.o.py,tb.o.z)}
+  if(tb.inRing&&G.mode==='tables'){tb.broken=true; tb.mesh.visible=false}}
+ for(const c of CHAIRS){c.taken=false; c.hp=2; c.mesh.visible=true; c.mesh.position.set(c.o.x,c.o.y,c.o.z); c.mesh.rotation.set(0,c.o.ry,0); c.pos.set(c.o.x,c.o.y,c.o.z)}
  for(const p of PIECES)SC.remove(p); PIECES.length=0;
  CASEM.visible=G.mode==='mitb'; CASE_CABLE.visible=G.mode==='mitb';
  CASEM.position.set(0,4.0,0); CASEM.rotation.set(0,0,0);
  LADDER.visible=G.mode==='mitb'; LADDER.position.set(.9,MAT,.4); LADDER.rotation.set(0,.4,0);
- for(const t of TABLES)t.mesh.visible=true}
+ for(const t of TABLES)t.mesh.visible=!t.broken}
 // ---------- particles ----------
 const PARTS=[];
 const partGeo=new T.BoxGeometry(.09,.09,.09);
@@ -436,7 +447,7 @@ function buildModel(def){
   part(sph(.5,10,8),skinM,0,0,0,elb).scale.set(.06*b,.06,.06);
   const fo=part(cyl2(.06*b,.05*b,.26,10),skinM,0,-.14,0,elb);
   if(def.wrist){const wr=part(cyl2(.062*b,.062*b,.07,10),sm(def.wrist,.8),0,-.24,0,elb)}
-  const fist=part(sph(.5,10,8),sm(def.gloves||skin,.5),0,-.31,0,elb); fist.scale.set(.075*b,.09,.08);
+  const fist=part(sph(.5,10,8),sm(def.gloves||skin,.5),0,-.31,0,elb); fist.scale.set(.1*b,.115,.105);
   if(def.gloves){const cu=part(cyl2(.065*b,.065*b,.09,10),sm(def.gloves,.7),0,-.22,0,elb)}
  }
  // ---- legs ----
@@ -512,7 +523,7 @@ function poseW(w,dt){
   }else{const sx=w.strikeArm>0?'shoR':'shoL', dir=w.strikeArm>0?1:-1;
    const ex=sx+'x', eb=sx==='shoR'?'elbRx':'elbLx', ox=sx==='shoR'?'shoL':'shoR', ob=sx==='shoR'?'elbLx':'elbRx';
    if(p<.2){const q=ease(p/.2); D[ex]=lerp(-.5,-.05,q); D.bodyZ=-.14*dir*q; D.bodyX=.02; D[eb]=-1.1}
-   else if(p<.45){const q=ease((p-.2)/.25); D[ex]=lerp(-.05,-1.8,q); D[eb]=lerp(-1.1,-.06,q); D.bodyZ=lerp(-.14,.3,q)*dir; D.bodyX=lerp(.02,.24,q)}
+   else if(p<.45){const q=ease((p-.2)/.25); D[ex]=lerp(-.05,-1.5,q); D[eb]=lerp(-1.1,-.06,q); D.bodyZ=lerp(-.14,.3,q)*dir; D.bodyX=lerp(.02,.24,q)}
    else{const q=ease((p-.45)/.55); D[ex]=lerp(-1.8,-.5,q); D[eb]=lerp(-.06,-.35,q); D.bodyZ=lerp(.3,0,q)*dir; D.bodyX=lerp(.24,.06,q)}
    D[ox+'x']=-.75; D[ob]=-1.05}
  }else if(st==='groggy'){
@@ -558,6 +569,9 @@ function poseW(w,dt){
  }else if(st==='out'){
   const ph=w.walkPh; D.hipLx=Math.sin(ph)*.6; D.hipRx=-Math.sin(ph)*.6; D.shoLx=.2; D.shoRx=.2; D.headX=.35;
  }
+ if(w.weapon){const q=t/.52;
+  if(st==='strike'){if(q<.35){D.shoLx=-2.9;D.shoRx=-2.9;D.elbLx=-.5;D.elbRx=-.5;D.bodyX=-.2}else{D.shoLx=-1.3;D.shoRx=-1.3;D.elbLx=-.15;D.elbRx=-.15;D.bodyX=.4}}
+  else if(st==='idle'||st==='walk'){D.shoLx=-1.35;D.shoRx=-1.35;D.elbLx=-.7;D.elbRx=-.7;D.shoLz=.1;D.shoRz=-.1}}
  // recoil (weight of hits)
  if(w.recoil>0){w.recoil=Math.max(0,w.recoil-dt*5); D.bodyX-=w.recoil*.28; D.headX-=w.recoil*.45}
  lerpRot(P.shoL,'x',D.shoLx,k); lerpRot(P.shoR,'x',D.shoRx,k);
@@ -595,6 +609,28 @@ function breakFree(w){const c=w.carriedBy; if(!c)return;
  const p=w.root.position; p.y=groundY(p.x,p.z); const a=Math.atan2(p.x-c.root.position.x,p.z-c.root.position.z); w.vel.x+=Math.sin(a)*3; w.vel.z+=Math.cos(a)*3;
  toast('فلتّ!',1.2); snd('hit',.6); shake(.25); feed(w.def.n+' فلت من المسكة!')}
 function struggle(w){if(w.state==='carried'&&w.carriedBy){w.struggle=(w.struggle||0)+1; if(w.struggle>=3||!w.isPlayer&&w.struggle>=1)breakFree(w); return true} return false}
+// ---------- weapons: chair / table ----------
+function nearestWeapon(p,maxD=1.7){let best=null,bd=maxD;
+ for(const c of CHAIRS){if(c.taken)continue; const d=Math.hypot(p.x-c.pos.x,p.z-c.pos.z); if(d<bd&&Math.abs(p.y-c.pos.y)<1.2){bd=d;best={kind:'chair',ref:c}}}
+ if(G.mode!=='tables')for(const t of TABLES){if(t.broken||t.carried)continue; const d=Math.hypot(p.x-t.pos.x,p.z-t.pos.z); if(d<bd&&Math.abs(p.y-(t.pos.y-.75))<1.2){bd=d;best={kind:'table',ref:t}}}
+ return best}
+function pickWeapon(w,wp){wp.ref.taken=true; if(wp.kind==='table')wp.ref.carried=true; w.weapon=wp; w.atkCd=Math.max(w.atkCd,.35); snd('whoosh',.5)
+ if(w.isPlayer)toast(wp.kind==='chair'?'مسكت كرسي! دوس ضربة':'شلت طاولة! دوس ضربة',1.4)}
+function dropWeapon(w,quiet){const wp=w.weapon; if(!wp)return; w.weapon=null; const p=w.root.position, gy=groundY(p.x,p.z);
+ if(wp.kind==='chair'){wp.ref.taken=false; wp.ref.pos.set(p.x,gy,p.z); wp.ref.mesh.position.set(p.x,gy,p.z); wp.ref.mesh.rotation.set(0,rnd(TAU),0)}
+ else{wp.ref.carried=false; wp.ref.pos.set(p.x,gy+.75,p.z); wp.ref.mesh.position.set(p.x,gy,p.z); wp.ref.mesh.rotation.set(0,rnd(TAU),0)}}
+function weaponMesh(w){const wp=w.weapon; if(!wp)return; const p=w.root.position, f=w.face, sf=Math.sin(f), cf=Math.cos(f);
+ const m=wp.ref.mesh; let fw=.55, up=1.35, rx=0;
+ if(w.state==='strike'){const q=w.t/.52; if(q<.35){fw=.1; up=2.25; rx=-1.1}else{fw=1.0; up=1.0; rx=.6}}
+ m.position.set(p.x+sf*fw, p.y+(wp.kind==='table'?up-.2:up-.45), p.z+cf*fw);
+ m.rotation.set(wp.kind==='table'?Math.PI/2*.9:rx, f+(wp.kind==='table'?Math.PI/2:0), 0)}
+function weaponHit(w,o){const wp=w.weapon; if(!wp)return;
+ const ip=o.root.position.clone().setY(o.root.position.y+1.3);
+ if(wp.kind==='table'){hurt(o,24,w,3); if(['idle','walk','strike','groggy'].includes(o.state)){o.state='down'; o.t=0; o.downT=2.8}
+  w.weapon=null; wp.ref.carried=false; wp.ref.pos.set(ip.x,ip.y-.5,ip.z); breakTable(wp.ref); impactFx(ip,0xffffff,true); impactFx(ip,0xffd54a,true); burst(ip,0xc9a066,20,5); popup({x:ip.x,y:ip.y+.5,z:ip.z},'طاولة!','#ffd54a'); shake(.6)}
+ else{hurt(o,15,w,2.4); if(o.hp<70&&['idle','walk','strike'].includes(o.state)&&Math.random()<.6){o.state='groggy'; o.t=0; o.groggy=1.6}
+  impactFx(ip,0xffffff,true); burst(ip,0xdde3ee,14,4.5); popup({x:ip.x,y:ip.y+.5,z:ip.z},'كرسي!','#dde3ee'); snd('snap',.6); shake(.4);
+  wp.ref.hp--; if(wp.ref.hp<=0){w.weapon=null; wp.ref.mesh.visible=false; wp.ref.taken=true; burst(ip,0x8c93a0,10,3.5); feed('الكرسي اتكسر!')}}}
 // ---------- damage ----------
 function hurt(w,dmg,src,kb=1.2){
  if(!w.active||w.eliminated)return;
@@ -613,23 +649,23 @@ function hurt(w,dmg,src,kb=1.2){
 }
 // ---------- strike ----------
 function doStrike(w){if(struggle(w))return; if(!canAct(w)||w.atkCd>0)return;
- w.state='strike'; w.t=0; w.atkCd=w.isPlayer?.4:rnd(.9,1.6); w.kick=Math.random()<.3; w.strikeArm*=-1; w.hitDone=false; w.lunge=.3;
+ w.state='strike'; w.t=0; w.atkCd=w.isPlayer?.4:rnd(.9,1.6); w.comboN=(w.comboN||0)+1; w.kick=w.weapon?false:w.isPlayer?(w.comboN%3===0):Math.random()<.2; w.strikeArm*=-1; w.hitDone=false; w.lunge=.3;
  const o=nearestOpp(w,3.5); if(o)faceTo(w,o.root.position.x,o.root.position.z,1)}
 // ---------- grapple ----------
 function nearRopes(p){return Math.abs(p.x)>RING-.85||Math.abs(p.z)>RING-.85}
-function nearestTable(p,maxD){let best=null,bd=maxD; for(const t of TABLES){if(t.broken)continue; const d=Math.hypot(p.x-t.pos.x,p.z-t.pos.z); if(d<bd){bd=d;best=t}} return best}
+function nearestTable(p,maxD){let best=null,bd=maxD; for(const t of TABLES){if(t.broken||t.carried)continue; const d=Math.hypot(p.x-t.pos.x,p.z-t.pos.z); if(d<bd){bd=d;best=t}} return best}
 function doGrapple(w){if(struggle(w))return; if(!canAct(w)||w.atkCd>0)return;
  const o=nearestOpp(w,1.6); if(!o)return; faceTo(w,o.root.position.x,o.root.position.z,1);
  const vuln=o.state==='down'||o.state==='groggy'||o.groggy>0||o.hp<55;
  if(!w.isPlayer&&o.isPlayer){if(o.guard>0||G.time<(G.noGrabUntil||0))return; G.noGrabUntil=G.time+5}
  // rumble: weak opponent gets carried to the ropes and tossed (auto-walk)
- if(G.mode==='rumble'&&vuln&&!(o.isPlayer&&o.hp>=45)){startLift(w,o,'toss'); return}
+ if((G.mode==='rumble'||G.mode==='singles')&&vuln&&!(o.isPlayer&&o.hp>=45)&&!(G.mode==='singles'&&o.state==='down')){startLift(w,o,'toss'); return}
  // tables: slam through table
  if(G.mode==='tables'&&vuln){const tb=nearestTable(o.root.position,3.4); if(tb){startLift(w,o,'table',tb); return}}
  // singles: pin on downed opponent goes through act; grapple = lift-slam
  if(!vuln&&o.hp>w.hp+15&&Math.random()<.2&&actionable(o)){ // reversal
   startLift(o,w,'slam'); feed(o.def.n+' عكس الحركة!'); return}
- startLift(w,o,'slam')}
+ w.grabN=(w.grabN||0)+1; startLift(w,o,(w.grabN%2===0&&G.mode!=='tables')?'throw':'slam')}
 function startLift(w,o,kind,tb){
  if(kind==='toss'){const p=o.root.position, e=RING-.35; let tx,tz; if(Math.abs(p.x)>=Math.abs(p.z)){tx=Math.sign(p.x||1)*e; tz=clamp(p.z,-e,e)}else{tz=Math.sign(p.z||1)*e; tx=clamp(p.x,-e,e)}
   w.tossTgt={x:tx,z:tz}; w.tossDur=clamp(.8+Math.hypot(tx-w.root.position.x,tz-w.root.position.z)/3.6,.8,2.2)}
@@ -649,9 +685,14 @@ function finishLift(w){const o=w.carry; if(!o)return; w.carry=null; o.carriedBy=
  if(w.liftKind==='toss'){
   const d=Math.atan2(o.root.position.x,o.root.position.z)||.01;
   const ox=Math.sin(d)*(APRON+2.4), oz=Math.cos(d)*(APRON+2.4);
-  o.state='tossed'; o.t=0; o.ball={x0:o.root.position.x,y0:o.root.position.y,z0:o.root.position.z,x1:ox,z1:oz,dur:.85};
-  o.eliminated=true; o.active=false; w.elims++; G.elimCount++;
-  feed(w.def.n+' طرح '+o.def.n+' خارج الحلبة!'); snd('cheer',.7); snd('bell',.5,.3); shake(.4);
+  o.state='tossed'; o.t=0; o.ball={x0:o.root.position.x,y0:o.root.position.y,z0:o.root.position.z,x1:ox,z1:oz,y1:0,dur:.85}; o.tosser=w;
+  if(G.mode==='rumble'){o.eliminated=true; o.active=false; w.elims++; G.elimCount++;
+   feed(w.def.n+' طرح '+o.def.n+' خارج الحلبة!'); snd('cheer',.7); snd('bell',.5,.3); shake(.4)}
+  else{feed(w.def.n+' رمى '+o.def.n+' خارج الحلبة!'); snd('cheer',.6); shake(.4)}
+ }else if(w.liftKind==='throw'){
+  const p=o.root.position, dx=Math.sin(w.face), dz=Math.cos(w.face), e=RING-.55;
+  const x1=clamp(w.root.position.x+dx*4.2,-e,e), z1=clamp(w.root.position.z+dz*4.2,-e,e);
+  o.state='tossed'; o.t=0; o.tosser=w; o.throwLand=true; o.ball={x0:p.x,y0:p.y,z0:p.z,x1,z1,y1:MAT,dur:.6}; snd('whoosh',.7); shake(.2);
  }else if(w.liftKind==='table'&&w.liftTb){
   const tb=w.liftTb; breakTable(tb);
   o.root.position.set(tb.pos.x,0,tb.pos.z); o.state='down'; o.downT=4.5; hurt(o,22,w,0);
@@ -678,6 +719,8 @@ function sigImpact(w,o){const slam=SIG_SLAM.includes(w.def.sigT);
  snd('slam',1); snd('cheer',.8,.1); shake(.65)}
 // ---------- context action ----------
 function doAct(w){if(struggle(w))return; if(!canAct(w))return;
+ if(w.weapon){dropWeapon(w); return}
+ {const wp=nearestWeapon(w.root.position,1.7); const oo=nearestOpp(w,1.1); if(wp&&!oo){pickWeapon(w,wp); return}}
  if(G.mode==='mitb'){
   if(G.climber)return;
   const d=Math.hypot(w.root.position.x-LADDER.position.x, w.root.position.z-LADDER.position.z);
@@ -694,6 +737,7 @@ function startPin(w,o){w.state='pin'; w.t=0; o.state='pinned'; o.t=0; G.pinW=w; 
 function updateW(w,dt){
  w.t+=dt; w.lastHit+=dt; if(w.atkCd>0)w.atkCd-=dt;
  if(w.groggy>0)w.groggy-=dt; if(w.guard>0)w.guard-=dt;
+ if(w.weapon&&['down','slamfall','carried','tossed','sigv','pinned','out','gone','climb','unhook','lift','sig','pin'].includes(w.state))dropWeapon(w);
  const p=w.root.position;
  // regen
  if(w.lastHit>5&&(w.state==='idle'||w.state==='walk')&&w.hp<65)w.hp=Math.min(65,w.hp+4*dt);
@@ -710,17 +754,18 @@ function updateW(w,dt){
    break}
   case 'strike':{if(w.lunge>0&&w.t<.42){w.lunge-=dt; p.x+=Math.sin(w.face)*2.2*dt; p.z+=Math.cos(w.face)*2.2*dt}
    if(!w.hitDone&&w.t>.23){w.hitDone=true;
-    const o=nearestOpp(w,1.75);
+    const o=nearestOpp(w,w.weapon?2.1:1.75);
     if(o){const dx=o.root.position.x-p.x, dz=o.root.position.z-p.z, d=Math.hypot(dx,dz);
      const dot=(Math.sin(w.face)*dx+Math.cos(w.face)*dz)/(d||1);
-     if(dot>.25){hurt(o,w.kick?9:6.5,w,1.1); const ip=o.root.position.clone().setY(o.root.position.y+1.4); burst(ip,0xffe0b0,10,3.2); impactFx(ip,w.kick?0xff8a65:0xffe082,w.kick); snd('hit',.7); shake(.12);
+     if(dot>.25&&w.weapon){weaponHit(w,o)}
+     else if(dot>.25){hurt(o,w.kick?9:6.5,w,1.1); const ip=o.root.position.clone().setY(o.root.position.y+1.4); burst(ip,0xffe0b0,10,3.2); impactFx(ip,w.kick?0xff8a65:0xffe082,w.kick); popup({x:ip.x,y:ip.y+.5,z:ip.z},w.kick?'ركلة!':'لكمة!',w.kick?'#ff8a65':'#fff59d'); snd('hit',.7); shake(.12);
       if(o.hp<32&&o.state!=='down'&&Math.random()<.3&&['idle','walk','strike'].includes(o.state)){o.state='groggy'; o.t=0; o.groggy=1.7}}}
    }
    if(w.t>.52){w.state='idle'; w.t=0} break}
   case 'groggy':{w.speed=0; if(Math.random()<dt*1.1){p.x+=rnd(-.05,.05); p.z+=rnd(-.05,.05)}
    if(w.groggy<=0||w.t>3){w.state='idle'; w.groggy=0; w.t=0} break}
   case 'lift':{resolveCarry(w,dt);
-   const dur=w.liftKind==='toss'?(w.tossDur||.8):w.liftKind==='table'?1.15:1.0;
+   const dur=w.liftKind==='toss'?(w.tossDur||.8):w.liftKind==='throw'?.75:w.liftKind==='table'?1.15:1.0;
    if(w.t>=dur)finishLift(w); break}
   case 'carried':{if(!w.carriedBy){w.state='down'; w.downT=1.2} break}
   case 'slamfall':{p.y=lerp(p.y,groundY(p.x,p.z)+.12,dt*16); if(w.t>.24){w.state='down'; w.downT=1.7+(1-w.hp/100)*1.8; w.bounce=.3} break}
@@ -747,8 +792,10 @@ function updateW(w,dt){
     endMatch(w.isPlayer, w)}
    break}
   case 'tossed':{const b=w.ball; w.t+=0; const pr=Math.min(1,w.t/b.dur);
-   p.x=lerp(b.x0,b.x1,pr); p.z=lerp(b.z0,b.z1,pr); p.y=b.y0+(0-b.y0)*pr*pr+Math.sin(pr*Math.PI)*1.1;
-   if(pr>=1){w.state='out'; w.t=0; p.y=0; burst(p.clone().setY(.5),0xcccccc,6,2); snd('slam',.4)}
+   p.x=lerp(b.x0,b.x1,pr); p.z=lerp(b.z0,b.z1,pr); p.y=b.y0+((b.y1||0)-b.y0)*pr*pr+Math.sin(pr*Math.PI)*(w.throwLand?1.6:1.1);
+   if(pr>=1&&w.throwLand){w.throwLand=false; w.state='slamfall'; w.t=0; hurt(w,15,w.tosser,0); burst(p.clone().setY(p.y+.5),0xffffff,10,3); snd('slam',.9); shake(.5)}
+   else if(pr>=1&&!w.eliminated){w.state='down'; w.t=0; w.downT=3; p.y=0; hurt(w,16,w.tosser,0); snd('slam',.8); shake(.4); if(w.isPlayer)toast('ارجع الحلبة!',1.5)}
+   else if(pr>=1){w.state='out'; w.t=0; p.y=0; burst(p.clone().setY(.5),0xcccccc,6,2); snd('slam',.4)}
    break}
   case 'out':{ // walk to ramp, fade
    const d=Math.atan2(0-p.x,-10-p.z); p.x+=Math.sin(d)*2.2*dt; p.z+=Math.cos(d)*2.2*dt; w.walkPh+=dt*5; w.face=d;
@@ -774,7 +821,7 @@ function updateW(w,dt){
  // ground height (not during airborne states)
  if(!['carried','tossed','slamfall','down','climb','unhook','sig'].includes(w.state)){
   p.y=lerp(p.y,groundY(p.x,p.z),Math.min(1,dt*9))}
- poseW(w,dt);
+ poseW(w,dt); weaponMesh(w);
 }
 // pairwise push-apart
 function collide(){const ws=G.wrestlers;
@@ -785,7 +832,7 @@ function collide(){const ws=G.wrestlers;
   if(d<m&&d>1e-4){const push=(m-d)/2; a.root.position.x-=dx/d*push; a.root.position.z-=dz/d*push; b.root.position.x+=dx/d*push; b.root.position.z+=dz/d*push}}}
 // ===== w4: match flow + AI =====
 const MODES={
- singles:{n:'نزال فردي', d:'ضرب وامسك وثبّت خصمك لعدّة 3. الحركة الخاصة تقرّبك من الفوز.'},
+ singles:{n:'نزال فردي', d:'لكمات وركلات، مسك يرمي خصمك عبر الحلبة أو يضربه في الأرض، والضعيف يترمي من فوق الحبال. ثبّته لعدّة 3 عشان تفوز.'},
  rumble:{n:'رويال رامبل', d:'8 مصارعين، يدخلوا واحد ورا التاني. اضرب الخصم لحد ما يضعف وبعدين دوس مسك (اطرح) وهيتشال ويترمي برة الحلبة لوحده. آخر واحد واقف يفوز.'},
  tables:{n:'نزال الطاولات', d:'أول واحد يكسر خصمه على طاولة يفوز. الطاولات برة الحلبة.'},
  mitb:{n:'حقيبة المال', d:'اتسلق السلم وافك الحقيبة المعلقة قبل خصمك. اضرب اللي على السلم عشان يسقط.'},
@@ -893,6 +940,8 @@ function aiThink(w,dt){
   const dl=Math.hypot(me.x-LADDER.position.x,me.z-LADDER.position.z);
   if(o&&(o.state==='down'||o.state==='groggy'||dist2(w,o)>4)&&dl<1.4&&Math.random()<.5){doAct(w); return}
   if(o&&(o.state==='down'||o.state==='groggy')&&Math.random()<.35){w.aiMove={x:(LADDER.position.x-me.x),z:(LADDER.position.z-me.z),sp:4.2}; const l=Math.hypot(w.aiMove.x,w.aiMove.z); w.aiMove.x/=l; w.aiMove.z/=l; w.aiMoveT=.4; return}}
+ if(!w.weapon&&Math.random()<.5){let bc=null,bd=7; for(const c of CHAIRS){if(c.taken)continue; const dd=Math.hypot(me.x-c.pos.x,me.z-c.pos.z); if(dd<bd&&Math.abs(me.y-c.pos.y)<1.2){bd=dd;bc=c}}
+  if(bc){ if(bd<1.3){pickWeapon(w,{kind:'chair',ref:bc}); return} if(Math.random()<.4){w.aiMove={x:(bc.pos.x-me.x)/bd,z:(bc.pos.z-me.z)/bd,sp:4.2}; w.aiMoveT=.4; return}}}
  const o=nearestOpp(w,99); if(!o)return;
  const d=dist2(w,o), op=o.root.position;
  const vuln=o.state==='down'||o.state==='groggy';
@@ -948,9 +997,11 @@ function hud(){
  // act button label
  const ba=$('bgrapple'); let lbl='مسك';
  if(G.mode==='mitb'){const d=Math.hypot(pl.root.position.x-LADDER.position.x,pl.root.position.z-LADDER.position.z); lbl=d<1.3?'تسلق':'مسك'}
- if(G.mode==='singles'){const o=nearestOpp(pl,1.6); lbl=(o&&o.state==='down')?'تثبيت':'مسك'}
+ if(G.mode==='singles'){const o=nearestOpp(pl,1.6); lbl=(o&&o.state==='down')?'تثبيت':(o&&(o.state==='groggy'||o.hp<55))?'اطرح':'مسك'}
  if(G.mode==='rumble'){const o=nearestOpp(pl,1.6); lbl=(o&&(o.state==='down'||o.state==='groggy'||o.hp<55))?'اطرح':'مسك'}
  if(G.mode==='tables'){const o=nearestOpp(pl,2); lbl=(o&&(o.state==='down'||o.state==='groggy'))?'طاولة':'مسك'}
+ {const wp=pl.weapon?null:nearestWeapon(pl.root.position,1.7), oo=nearestOpp(pl,1.1); if(pl.weapon)lbl='ارمي'; else if(wp&&!oo)lbl=wp.kind==='chair'?'خد كرسي':'خد طاولة'}
+ $('bstrike').textContent=pl.weapon?(pl.weapon.kind==='chair'?'كرسي!':'طاولة!'):'ضربة';
  ba.textContent=lbl; const pr=$('prompt'); if(pl.state==='carried'){pr.textContent='دوس ضربة بسرعة 3 مرات عشان تفلت!'; pr.className='sv'}else pr.className='hide';
  // opp box
  const o=nearestOpp(pl,99);
@@ -980,7 +1031,7 @@ function showMenu(){
   '<div class="wn">'+d.n+'</div><div class="ws">الحركة: '+d.sig+'</div></div>').join('');
  let mcards=Object.keys(MODES).map(k=>'<div class="mcard'+(k===S.mode?' on':'')+'" data-m="'+k+'"><div class="mn">'+MODES[k].n+'</div><div class="md">'+MODES[k].d+'</div></div>').join('');
  $('sc').innerHTML='<div class="ov"><h1>أساطير الحلبة</h1>'+
-  '<p class="stat">اختار مصارعك ونوع النزال · ذراع يسار للحركة · ضربة · مسك (بيرمي الخصم الضعيف برة الحلبة لوحده) · خاصة · كيبورد: WASD وJ ضربة وK مسك وL خاصة</p>'+
+  '<p class="stat">اختار مصارعك ونوع النزال · ذراع يسار للحركة · ضربة · ضربة (لكمات وركلة) · قرب من كرسي أو طاولة ودوس مسك تاخدها وبعدين ضربة · مسك (رمية أو ضربة أرضية، والضعيف يترمي برة الحلبة) · خاصة · كيبورد: WASD وJ ضربة وK مسك وL خاصة</p>'+
   '<div class="wgrid">'+cards+'</div>'+
   '<div class="mgrid">'+mcards+'</div>'+
   '<div class="row stick"><button class="btn" id="b-start">ابدأ النزال</button><button class="btn sec" id="b-snd">'+(S.mute?'الصوت: مقفول':'الصوت: شغال')+'</button><button class="btn sec" id="b-gfx">'+(S.gfx==='light'?'جرافيكس: خفيف':'جرافيكس: عالي')+'</button></div></div>';
