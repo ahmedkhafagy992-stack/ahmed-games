@@ -25,28 +25,28 @@
   },
   {
    "slug": "harami",
-   "name": "حرامي عربيات 2",
+   "name": "حرامي العربيات",
    "cat": "cars",
    "emoji": "🚓",
    "hue": 190,
-   "tag": "النسخة 2 من حرامي عربيات: مدينة مفتوحة وعربيات وحرية حركة.",
-   "ver": "0.4.0",
+   "tag": "مدينة ساحلية مفتوحة بعربيات كبيرة وحرية حركة وبحر.",
+   "ver": "0.3.1",
    "apk": {
-    "id": "1jVwVlfb8EgMm9eAfIRbLNcuJUO5DLecm",
-    "file": "HaramiCars2-0.4.0.apk",
-    "mb": 0.2,
-    "at": "2026-12-04"
+    "id": "1E1_KrFmcYBaGHgWwuSxGzl_HRD30ej3J",
+    "file": "",
+    "mb": 0,
+    "at": "2026-12-03"
    },
    "pc": {
-    "id": "1H5Jk2gDt2J0RX4RvqxePANXDMzwiIPYg",
-    "file": "HaramiCars2-PC-0.4.0.zip",
-    "mb": 0.2,
-    "at": "2026-12-04"
+    "id": "19v3uTKVPhYVqPdsP97I-NY20peTNtcm4",
+    "file": "",
+    "mb": 0,
+    "at": "2026-12-03"
    },
-   "pcver": "0.4.0",
+   "pcver": "0.3.1",
    "web": "play/harami.html",
-   "webver": "0.4.0",
-   "land": true
+   "land": true,
+   "webver": "0.3.1"
   },
   {
    "slug": "harafish",
@@ -941,22 +941,22 @@
    "emoji": "✈️",
    "hue": 210,
    "tag": "محاكي طيران مدني: شغّل الطيارة، ارفع العجلات، واتحكم في الفلابس والطيار الآلي.",
-   "ver": "1.1.3",
+   "ver": "1.1.6",
    "apk": {
-    "id": "1uYkCWMy6uMjt7q0WGed7D1sbZOC96bOV",
-    "file": "Tayyar-1.1.3.apk",
+    "id": "1Z9FCq-r2aAooCGPs-Fy1226suB3noJwc",
+    "file": "Tayyar-1.1.6.apk",
     "mb": 0.2,
     "at": "2026-12-04"
    },
    "pc": {
-    "id": "1N3b8Ud7ZwBU_anC1eA4zT_no2_DPkQQs",
-    "file": "Tayyar-PC-1.1.3.zip",
+    "id": "1vCMk1HICErspC3TVPjOzfC0eM7IRjqL8",
+    "file": "Tayyar-PC-1.1.6.zip",
     "mb": 0.2,
     "at": "2026-12-04"
    },
-   "pcver": "1.1.3",
+   "pcver": "1.1.6",
    "web": "play/tayyar.html",
-   "webver": "1.1.3",
+   "webver": "1.1.6",
    "land": true
   },
   {
