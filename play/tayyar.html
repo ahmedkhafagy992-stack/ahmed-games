@@ -87,7 +87,7 @@ h2{margin:0 0 8px;font-size:22px}
  <div id="apPanel" class="hide"><button class="tb" id="apAU">▲ ارتفاع</button><button class="tb" id="apAD">▼ ارتفاع</button><div id="apInfo"></div><button class="tb" id="apHL">◀ اتجاه</button><button class="tb" id="apHR">اتجاه ▶</button><button class="tb" id="apSU">+ سرعة</button><button class="tb" id="apSD">− سرعة</button></div>
 </div>
 <div id="sMenu" class="scr"><h1>✈ طيّار</h1><div class="sub">محاكي طيران مدني • أقلع، طِر، واهبط بين المطارات</div>
- <button class="btn" id="mPlay">ابدأ رحلة جديدة</button><button class="btn sec" id="mSet">الإعدادات</button><button class="btn sec" id="mHelp">طريقة اللعب</button><div class="sub" style="margin-top:12px">الإصدار 1.1.2 • الخريطة خيالية وليست جغرافيا حقيقية</div></div>
+ <button class="btn" id="mPlay">ابدأ رحلة جديدة</button><button class="btn sec" id="mSet">الإعدادات</button><button class="btn sec" id="mHelp">طريقة اللعب</button><div class="sub" style="margin-top:12px">الإصدار 1.1.3 • الخريطة خيالية وليست جغرافيا حقيقية</div></div>
 <div id="sSetup" class="scr hide"><h2>جهّز رحلتك</h2>
  <div class="row" style="align-items:stretch">
   <div class="card" style="min-width:260px"><h3>الطائرة</h3><div class="row"><button class="btn sm sec" id="acPrev">◀</button><div style="text-align:center;min-width:190px"><div id="acName"></div><div class="stat" id="acStat"></div></div><button class="btn sm sec" id="acNext">▶</button></div><div class="row" id="livRow"></div></div>
@@ -131,7 +131,8 @@ const AIRPORTS0=[
  {id:'CAI',name:'القاهرة',en:'Cairo',x:0,z:-12000,hdg:50,len:4300,wid:100,elev:12},
  {id:'ALX',name:'الإسكندرية',en:'Alexandria',x:-30000,z:-38000,hdg:100,len:3800,wid:90,elev:12},
  {id:'HRG',name:'الغردقة',en:'Hurghada',x:48000,z:14000,hdg:20,len:4000,wid:90,elev:12},
- {id:'LXR',name:'الأقصر',en:'Luxor',x:6000,z:46000,hdg:180,len:3800,wid:90,elev:12}
+ {id:'LXR',name:'الأقصر',en:'Luxor',x:6000,z:46000,hdg:180,len:3800,wid:90,elev:12},
+ {id:'SPX',name:'سفنكس (قريب)',en:'Sphinx',x:10000,z:-2000,hdg:130,len:3400,wid:80,elev:14}
 ];
 const AIRPORTS=AIRPORTS0.map(a=>Object.assign({},a,{x:a.x*WK,z:a.z*WK}));
 const CITIES=[{x:-3500,z:-17000,r:9000,d:1},{x:-34000,z:-43500,r:6000,d:.8},{x:52500,z:10000,r:3500,d:.6},{x:2500,z:44000,r:4500,d:.7}].map(c=>({x:c.x*WK,z:c.z*WK,r:c.r*1.7,d:c.d}));
@@ -450,6 +451,38 @@ function buildAircraft(spec,liv){
   mk(parts.gearL,{x:-gs.m.x,y:gs.m.y,z:gs.m.z,y0:gs.m.h,r:gs.m.r,w:gs.m.w,n:gs.m.n||1,sp:gs.m.sp||0},true);
   mk(parts.gearR,{x:gs.m.x,y:gs.m.y,z:gs.m.z,y0:gs.m.h,r:gs.m.r,w:gs.m.w,n:gs.m.n||1,sp:gs.m.sp||0},true);
   if(spec.kind==='light'&&spec.fixedGear){parts.fixed=true}
+  // ---- 1.1.3 detail pass ----
+  {const R=spec.R,jet=spec.kind!=='light';
+   // cheatline along windows + belly band
+   const zA=-spec.len*(spec.winA||.3),zB=spec.len*(spec.winB||.25);
+   if(spec.kind!=='light'){for(const sd of [-1,1]){const ln=new THREE.Mesh(new THREE.BoxGeometry(.04,R*.06,zB-zA+spec.len*.12),acc);ln.position.set(sd*R*.986,R*.06+(spec.winY||0),(zA+zB)/2);body.add(ln)}}
+   else{for(const sd of [-1,1]){const ln=new THREE.Mesh(new THREE.BoxGeometry(.03,R*.1,spec.len*.55),acc);ln.position.set(sd*R*.985,R*.05,spec.len*.02);body.add(ln)}}
+   // cockpit window frames (center pillar + side windows)
+   const ws0=-spec.len/2+spec.len*spec.noseF*.78;
+   if(spec.kind!=='light'){const pil=new THREE.Mesh(new THREE.BoxGeometry(.05,spec.R*.3,spec.R*.08),M.dark);pil.position.set(0,spec.R*.38,ws0-spec.R*.22);pil.rotation.x=-.32;body.add(pil);
+     for(const sd of [-1,1]){const sw=new THREE.Mesh(new THREE.BoxGeometry(.03,spec.R*.22,spec.R*.45),M.glass);sw.position.set(sd*spec.R*.9,spec.R*.38,ws0+spec.R*.35);body.add(sw)}
+     // doors
+     for(const sd of [-1,1]){const dr=new THREE.Mesh(new THREE.BoxGeometry(.03,R*.62,R*.34),paint(0xd8dce0,.5));dr.position.set(sd*R*.995,R*.06,-spec.len*(spec.winA||.3)-R*.9);body.add(dr)}
+     // belly fairing + dark radome
+     const bf=new THREE.Mesh(new THREE.SphereGeometry(1,16,10),paint(0xb9bdc3,.5));bf.scale.set(R*.95,R*.45,spec.len*.17);bf.position.set(0,-R*.82,spec.wing.z+spec.wing.sweep*.3);body.add(bf);
+     const rad=new THREE.Mesh(new THREE.SphereGeometry(R*.34,12,8),paint(0x2a2c30,.6));rad.position.set(0,0,-spec.len/2+R*.12);rad.scale.set(1,1,.8);body.add(rad)}
+   // spoiler panels + flap tracks, landing lights, beacon
+   const wg=spec.wing;parts.spoilL=[];parts.spoilR=[];
+   if(spec.spoiler){for(const sd of [-1,1]){for(let k=0;k<3;k++){const pv=new THREE.Group();const m=new THREE.Mesh(new THREE.BoxGeometry(wg.half*.12,.04,wg.rootC*.2),white);m.position.set(0,.02,wg.rootC*.1);pv.add(m);
+     pv.position.set(sd*(R*.7+wg.half*(.2+k*.14)),wg.y+wg.rise*.03+.25,wg.z+wg.sweep*(.2+k*.14)+wg.rootC*.5*lerp(1,wg.tipC/wg.rootC,.2+k*.14));body.add(pv);(sd<0?parts.spoilL:parts.spoilR).push(pv)}}}
+   for(const sd of [-1,1]){const ll=new THREE.Mesh(new THREE.SphereGeometry(.16,8,6),new THREE.MeshBasicMaterial({color:0xfff6d0}));ll.position.set(sd*(R*.7+wg.half*.16),wg.y-.1,wg.z+wg.sweep*.12-.1);body.add(ll);(parts.llights=parts.llights||[]).push(ll)}
+   const bc=new THREE.Mesh(new THREE.SphereGeometry(.16,8,6),new THREE.MeshBasicMaterial({color:0xff2010}));bc.position.set(0,-R*.97,0);body.add(bc);parts.beacon=bc;
+   // engine details
+   parts.fanBlades=[];
+   for(const e of spec.engines||[]){if(spec.kind!=='jet')continue;const eg=body.children.find(o=>o.isGroup&&Math.abs(o.position.x-e.x)<.01&&Math.abs(o.position.z-e.z)<.01&&o.position.y===e.y);if(!eg)continue;
+     const ring=new THREE.Mesh(new THREE.TorusGeometry(e.r*.97,e.r*.07,8,22),acc);ring.position.z=-e.l/2+.12;eg.add(ring);
+     const fb=new THREE.Group();for(let b=0;b<12;b++){const bl=new THREE.Mesh(new THREE.BoxGeometry(e.r*.1,e.r*.8,.03),M.metal);bl.position.y=e.r*.45;const h=new THREE.Group();h.add(bl);h.rotation.z=b/12*Math.PI*2;bl.rotation.x=.4;fb.add(h)}fb.position.z=-e.l/2+.3;eg.add(fb);parts.fanBlades.push(fb)}
+   // gear detail: wheel hubs, torque links, doors-ish
+   for(const k of ['gearN','gearL','gearR']){const gp=parts[k];const st=gp.children[0];if(!st)continue;const hh=st.geometry.parameters.height;
+     const tl=new THREE.Mesh(new THREE.BoxGeometry(.05,hh*.45,.06),M.metal);tl.position.set(0,-hh*.55,.12);tl.rotation.x=.5;gp.add(tl);
+     const ob=new THREE.Mesh(new THREE.CylinderGeometry(.04,.04,hh*.5,6),M.metal);ob.position.set(0,-hh*.25,-.1);gp.add(ob);
+     for(const w of gp.children){if(w.geometry&&w.geometry.type==='CylinderGeometry'&&w.material===M.tire){const hub=new THREE.Mesh(new THREE.CylinderGeometry(w.geometry.parameters.radiusTop*.55,w.geometry.parameters.radiusTop*.55,w.geometry.parameters.height*1.04,10),M.metal);hub.rotation.z=Math.PI/2;hub.position.copy(w.position);gp.add(hub)}}}
+  }
   root.userData={spec,parts,body};
   // wheel contact points in body frame (x,y,z)
   spec.contacts=[[0,gs.n.y-gs.n.h-gs.n.r,gs.n.z],[-gs.m.x,gs.m.y-gs.m.h-gs.m.r,gs.m.z],[gs.m.x,gs.m.y-gs.m.h-gs.m.r,gs.m.z]];
@@ -653,15 +686,18 @@ class Flight{
       // speed
       const sp=A.spd,e=(sp-V);this.apThr=clamp((this.apThr==null?this.thr:this.apThr)+e*.0004*dt*60*.1,0,1);c.thr=this.apThr;
     } else this.apThr=null;
+    if(c.assist&&this.onGround&&c.thr>.5&&!this.ap.on&&!(this.la&&this.la.roll)){this.climbHold=true;const iasG=V*Math.sqrt(rho/1.225);if(Math.abs(c.pitch)<.1&&iasG>=s.vr*.97&&st.pitchR*R2D<11)pitchIn=Math.max(pitchIn,.5)}
     if(c.assist&&!this.onGround&&!(this.ap.on)){
       // gamma hold when stick released; bank levels
-      if(Math.abs(c.pitch)<.05){if(this.holdG==null)this.holdG=st.gammaR;pitchIn=this.gammaCtl(st.gammaR,this.holdG,V)}else{this.holdG=null}
+      if(Math.abs(c.pitch)<.05){if(this.holdG==null)this.holdG=this.climbHold?Math.max(st.gammaR,.085):st.gammaR;pitchIn=this.gammaCtl(st.gammaR,this.holdG,V)}else{this.holdG=null}
       if(Math.abs(c.roll)<.05){rollIn=clamp(-st.bank*.06,-1,1)}else rollIn=c.roll*(Math.abs(st.bank)>55&&Math.sign(st.bank)===Math.sign(c.roll)?.1:1);
     } else if(!this.ap.on){this.holdG=null}
+    if(!this.onGround&&this.flightTime>12)this.climbHold=false;
     {const LA=this.la;if(LA&&LA.on&&LA.act&&!this.onGround&&!this.ap.on){
       if(Math.abs(c.pitch)<.15){const q=this.laPP==null?0:(st.pitchR-this.laPP)/Math.max(dt,1e-3);this.laQ=(this.laQ||0)*.8+q*.2;const kp=LA.flare?10:(s.kind==='light'?9:8);this.laI=clamp((this.laI||0)+(LA.gam-st.gammaR)*dt*(LA.flare?1.5:.9),-.5,.5);pitchIn=clamp((LA.gam-st.gammaR)*kp+this.laI-this.laQ/Math.max(s.pitchRate,.05)*LAD,-1,1)*.9}
       this.laPP=st.pitchR;
       if(Math.abs(c.roll)<.15)rollIn=clamp((LA.bank-st.bank)*.03,-1,1);
+      {const pdl=st.pitchR*R2D,cap=s.kind==='light'?7:(s.id==='b777'?6:7.5);if(false&&LA.flare&&pdl>cap&&Math.abs(c.pitch)<.15)pitchIn=Math.min(pitchIn,-.15-(pdl-cap)*.1)}
       c.thr=LA.thr}
     if(LA&&LA.on&&this.onGround&&LA.roll){if(Math.abs(c.yaw)<.1)yawIn=LA.yaw;c.thr=0}}
     if(c.assist&&!this.onGround){const pd=st.pitchR*R2D;const lim=(s.jet?18:s.kind==='light'?12:18);if(pd>lim)pitchIn=Math.min(pitchIn*clamp(1-(pd-lim)/5,0,1),-clamp((pd-lim-2)/6,0,1)*.9);else if(pd<-18)pitchIn=Math.max(pitchIn*clamp(1-(-18-pd)/5,0,1),clamp((-18-pd-2)/6,0,1)*.9)}
@@ -723,7 +759,7 @@ class Flight{
     // hard points
     const hp=s.hard||(s.hard=this.hardPoints());
     for(const h of hp){const wp0=_v4.set(h[0],h[1],h[2]).applyQuaternion(this.q);const P=this.pos.clone().add(wp0);const gy=Math.max(terrH(P.x,P.z),0);if(P.y<gy+.05){
-        const spd=this.vel.length();const hi=hp.indexOf(h);const gup=this.gearPos<.6&&!s.noGear;const bad=hi===2||hi===3?spd>28:(hi===1?Math.abs(this.vel.y)>3:(Math.abs(this.vel.y)>3.5||(gup&&spd>25)));if(bad){this.crash(h[3]||'اصطدام');hardHit=true}else{const pen=gy+.05-P.y;Fgr.y+=kS*pen*2;Fgr.addScaledVector(this.vel.clone().setY(0),-s.mass*.5)}}}
+        const spd=this.vel.length();const hi=hp.indexOf(h);const gup=this.gearPos<.6&&!s.noGear;const bad=hi===2||hi===3?(spd>28&&Math.abs(st.bank)>9):(hi===1?Math.abs(this.vel.y)>4.2:(Math.abs(this.vel.y)>3.5||(gup&&spd>25)));if(bad){this.crash(h[3]||'اصطدام');hardHit=true}else{const pen=gy+.05-P.y;Fgr.y+=kS*pen*2;Fgr.addScaledVector(this.vel.clone().setY(0),-s.mass*.5)}}}
     if(this.pos.y<-5)this.crash('هبوط اضطراري في الماء');
     // total
     const Ftot=Fw.clone().add(Fgr);
@@ -770,9 +806,10 @@ class Flight{
 }
 // ===== game core: settings, flight session, camera, hud data =====
 const LS='qaptan_v1';
-const S=Object.assign({q:'norm',invY:false,assist:true,sens:1,vol:1,tips:true,ac:0,liv:0,from:0,to:1,time:'day',wx:'clear',start:'rwy'},(()=>{try{return JSON.parse(localStorage.getItem(LS)||'{}')}catch(e){return{}}})());
+const S=Object.assign({q:'norm',invY:false,assist:true,sens:1,vol:1,tips:true,ac:0,liv:0,from:0,to:4,time:'day',wx:'clear',start:'rwy'},(()=>{try{return JSON.parse(localStorage.getItem(LS)||'{}')}catch(e){return{}}})());
 function saveS(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
 if(S.q!=='high')S.q='norm';
+if(!S.v113){S.v113=1;S.from=0;S.to=4;S.start='rwy';saveS()}
 const QUAL={norm:{pr:1,pmin:.55,aa:false,cl:12,bld:.4,trees:.35,low:1},high:{pr:1.75,pmin:1.1,aa:false,cl:40,bld:1,trees:1,low:0}};
 const WX={clear:{cover:.25,wind:4,turb:.3,name:'صافي'},cloudy:{cover:.75,wind:7,turb:.7,name:'غائم'},windy:{cover:.5,wind:13,turb:1.5,name:'رياح قوية'}};
 const $=id=>document.getElementById(id);
@@ -796,18 +833,28 @@ function cruiseTarget(){const leg=dist2(AIRPORTS[GM.from],AIRPORTS[GM.dest]);ret
 function descGrad(){return F.s.kind==='light'?.06:.0787}
 function guideAlt(dd){const el=AIRPORTS[GM.dest].elev,A=9500,g2=descGrad();const h=dd<=A?dd*.0524:(A*.0524+(dd-A)*g2);return el+12+Math.min(h,Math.max(cruiseTarget()-el,0))}
 function todDist(){const el=AIRPORTS[GM.dest].elev,A=9500;return A+Math.max(cruiseTarget()-el-A*.0524,0)/descGrad()}
-function navTarget(){const ai=approachInfo(),r=ai.r;if(ai.ok&&ai.along<22000)return{hdg:ai.hdg-clamp(ai.locDev*8,-18,18),mode:'loc',ai};
-  const fx=r.tdx-r.fx*14000,fz=r.tdz-r.fz*14000;return{hdg:bearingTo(F.pos.x,F.pos.z,{x:fx,z:fz}),mode:'fix',ai}}
+function navTarget(){const ai=approachInfo(),r=ai.r;
+  if(ai.ok&&ai.along<22000&&Math.abs(ai.lat)<ai.along*.22+250)return{hdg:ai.hdg-clamp(ai.locDev*8,-18,18),mode:'loc',ai};
+  const fd=ai.along>16000||ai.along<0?14000:Math.max(14000,ai.along+1500);
+  const fx=r.tdx-r.fx*fd,fz=r.tdz-r.fz*fd;const toFix=Math.hypot(F.pos.x-fx,F.pos.z-fz);
+  return{hdg:bearingTo(F.pos.x,F.pos.z,{x:fx,z:fz}),mode:'fix',ai,gdd:toFix+fd+330}}
 function navUpdate(){if(!F||!F.ap.on||!F.ap.nav||F.onGround||GM.landed)return;const st=F.state();const d=AIRPORTS[GM.dest],dd=dist2(F.pos,d);const t=navTarget();
-  F.ap.hdg=((t.hdg%360)+360)%360;const el=d.elev;F.ap.alt=Math.max(guideAlt(dd),el+120);
-  const sp=F.s,vapp=sp.vs*1.3,vcr=sp.cruise*.95;const agl=st.agl;let v=clamp(vapp*1.25+(agl/4000)*(vcr-vapp*1.25),vapp*1.25,vcr);if(dd<14000)v=vapp*1.2;F.ap.spd=clamp(v,sp.vs*1.15,sp.vne*.95);
-  if(t.ai&&t.ai.ok&&t.ai.along<4200&&agl<400){F.ap.on=false;F.ap.nav=false;F.apThr=null;setMsg('!الطيار الآلي توقف • هبّط يدوياً الآن (خفّض المانع، العجلات والفلاب)',7)}}
-function effWarp(){if(!F||F.onGround||F.crashed||F.stall>.3)return 1;const agl=F.pos.y-Math.max(terrH(F.pos.x,F.pos.z),0);const dd=GM.dd==null?0:GM.dd;
-  if(GM.warpMode===0){if(agl<1200)return 1;if(dd>70000)return 6;if(dd>45000)return 4;if(dd>25000)return 2;return 1}
+  F.ap.hdg=((t.hdg%360)+360)%360;const el=d.elev;const gdd=t.mode==='loc'?t.ai.along+330:(t.gdd||dd);F.ap.alt=Math.max(guideAlt(gdd),el+120);
+  const sp=F.s,vapp=sp.vs*1.3,vcr=sp.cruise*.95;const agl=st.agl;let v=vapp*1.25+sstep(12000,42000,dd)*(vcr-vapp*1.25);if(dd<14000)v=vapp*1.2;F.ap.spd=clamp(v,sp.vs*1.15,sp.vne*.95);
+  if(sp.spoiler&&!F.onGround){const ov=st.ias>F.ap.spd+18&&dd<48000&&agl>350;F.ctl.spoiler=ov?1:0}
+  if(dd<16000&&F.ctl.gear===0&&!sp.noGear)toggleGear();if(dd<13000&&F.ctl.flaps<1)F.ctl.flaps=1;
+  if(t.mode==='loc'&&F.la&&F.la.on&&agl<900&&((t.ai.along<9500&&st.ias<vapp*1.5)||t.ai.along<6500)){F.ctl.spoiler=0;F.ap.on=false;F.ap.nav=false;F.apThr=null;GM.arrived=true;setMsg('وصلنا! بدأ الهبوط التلقائي على '+d.name+' • راقب فقط',8);return}
+  if(t.mode==='loc'&&t.ai.along<4200&&agl<400){F.ap.on=false;F.ap.nav=false;F.apThr=null;setMsg('!الطيار الآلي توقف • هبّط يدوياً الآن (خفّض المانع، العجلات والفلاب)',7)}}
+function effWarp(){if(!F||F.crashed||F.stall>.3)return 1;
+  if(F.onGround){return(GM.warpMode===0&&GM.landed&&F.la&&F.la.roll&&F.la.on)?(F.vel.length()>14?3:2):1}
+  const agl=F.pos.y-Math.max(terrH(F.pos.x,F.pos.z),0);const dd=GM.dd==null?0:GM.dd;
+  if(GM.warpMode===0){const la=F.la&&F.la.act;if(!F.ap.on&&!la)return 1;if(agl<200)return 1;const kk=clamp(210/F.s.cruise,1,3);
+    if(F.ap.on){if(dd>45000)return Math.round(12*kk);if(dd>28000)return Math.round(6*kk);if(dd>16000)return Math.round(3*kk);if(dd>9800&&F.ap.nav)return 2}
+    if(la&&agl>220&&GM.ai){if(GM.ai.along>5200)return 4;if(GM.ai.along>3200)return 2}return 1}
   if(agl<500||dd<14000)return 1;return GM.warpMode}
-function etaMin(){const st=F.state();const dd=GM.dd||dist2(F.pos,AIRPORTS[GM.dest]);const hs=Math.max(st.hs,F.s.cruise*.6);let t=0;const Z=GM.warpMode===0?[[70000,1e9,6],[45000,70000,4],[25000,45000,2],[0,25000,1]]:[[0,1e9,GM.warpMode]];for(const z of Z){const part=clamp(dd,z[0],z[1])-z[0];t+=part/hs/z[2]}return t/60}
+function etaMin(){const st=F.state();const dd=GM.dd||dist2(F.pos,AIRPORTS[GM.dest]);const hs=Math.max(st.hs,F.s.cruise*.6);let t=0;const Z=GM.warpMode===0?[[45000,1e9,12],[28000,45000,6],[16000,28000,3],[9800,16000,2],[0,9800,1]]:[[0,1e9,GM.warpMode]];for(const z of Z){const part=clamp(dd,z[0],z[1])-z[0];t+=part/hs/z[2]}return t/60}
 function startFlight(opts){
-  Object.assign(S,opts||{});saveS();
+  Object.assign(S,opts||{});saveS();GM.navAuto=false;GM.arrived=false;
   const spec=AC[S.ac],liv=LIVERIES[S.liv%LIVERIES.length];
   if(acObj){scene.remove(acObj)}
   acObj=buildAircraft(spec,liv);scene.add(acObj);
@@ -850,7 +897,10 @@ function updateAcModel(dt){
   acObj.position.copy(F.pos);acObj.quaternion.copy(F.q);
   if(p){
     const g=F.gearPos;if(!spec.noGear){for(const k of ['gearN','gearL','gearR']){const o=p[k];o.visible=g>.04;o.scale.set(1,Math.max(g,.05),1);o.rotation.x=(1-g)*(k==='gearN'?-1.4:0);if(k!=='gearN')o.rotation.z=(1-g)*(k==='gearL'?-1.3:1.3)}}
-    const fa=F.flapPos*.75;p.flapL.rotation.x=fa;p.flapR.rotation.x=fa;
+    const fa=F.flapPos*.75;p.flapL.rotation.x=fa;p.flapR.rotation.x=fa;{const sl=F.flapPos*(spec.wing.rootC*.18);if(p.flapL.userData.z0==null){p.flapL.userData.z0=p.flapL.position.z;p.flapR.userData.z0=p.flapR.position.z}p.flapL.position.z=p.flapL.userData.z0+sl;p.flapR.position.z=p.flapR.userData.z0+sl}
+    if(p.spoilL){const sa=-(F.spoil||0)*1.0-((F.onGround&&F.vel.length()>20&&F.thr<.05)?.0:0);for(const q of p.spoilL)q.rotation.x=sa;for(const q of p.spoilR)q.rotation.x=sa}
+    if(p.fanBlades)for(const fb of p.fanBlades)fb.rotation.z+=dt*(6+F.rpm*40);
+    if(p.beacon)p.beacon.visible=(Math.floor(performance.now()/900)%2===0);if(p.llights)for(const l of p.llights)l.visible=F.gearPos>.5||F.agl<2000;
     GM.vis=GM.vis||{p:0,r:0,y:0};GM.vis.p+=(F.ctl.pitch-GM.vis.p)*.2;GM.vis.r+=(F.ctl.roll-GM.vis.r)*.2;GM.vis.y+=(F.ctl.yaw-GM.vis.y)*.2;
     p.ailL.rotation.x=-GM.vis.r*.4;p.ailR.rotation.x=GM.vis.r*.4;p.elev.rotation.x=GM.vis.p*.4;p.rud.rotation.y=-GM.vis.y*.5;
     for(const pg of p.props){pg.rotation.z+=dt*(8+F.rpm*70)*(F.thr>.03||F.rpm>.1?1:0.0);const d=pg.userData.disc;if(d)d.material.opacity=clamp(F.rpm*.25,0,.16)}
@@ -872,11 +922,11 @@ function updateCamera(dt,snap){
     _eu.set(GM.camPitch,GM.camYaw,0,'YXZ');_cq.setFromEuler(_eu);camera.quaternion.copy(F.q).multiply(_cq);camera.near=.25;camera.fov=70;
     acObj.userData.body.visible=true;
   }else{
-    camera.near=.6;camera.fov=62;
+    camera.near=.5;camera.fov=58;
     // smoothed orientation: only follow heading & mild pitch so horizon stays natural
     const e=new THREE.Euler().setFromQuaternion(F.q,'YXZ');const tgt=new THREE.Euler(e.x*.55,e.y,e.z*.25,'YXZ');const tq=new THREE.Quaternion().setFromEuler(tgt);
     if(snap)GM.camQ.copy(tq);else GM.camQ.slerp(tq,1-Math.exp(-dt*4));
-    const d=spec.len*1.15+8,h=spec.len*.16+3;
+    const d=spec.len*.78+5.5,h=spec.len*.12+2.2;
     if(GM.cam===2){GM.orbitA+=dt*.25;_eu.set(-.2,GM.orbitA+GM.camYaw,0,'YXZ')}else _eu.set(-GM.camPitch*0+GM.camPitch,GM.camYaw,0,'YXZ');
     const oq=new THREE.Quaternion().setFromEuler(_eu);
     _off.set(0,h,d).applyQuaternion(oq).applyQuaternion(GM.camQ);
@@ -918,13 +968,13 @@ function landUpdate(dt){
   if(near&&LA.on){ensureGuide(Object.assign({a:AIRPORTS[GM.dest]},ai.r),GM.dest+':'+ai.sg);if(guideGrp)guideGrp.visible=!F.onGround}
   if(!LA.on)return;
   if(F.onGround&&GM.landed&&LA.r){const r=LA.r;const dx=F.pos.x-r.tdx,dz=F.pos.z-r.tdz;const lat=dx*Math.cos(r.hdg*D2R)+dz*Math.sin(r.hdg*D2R);const he=wrap180(st.hdg-r.hdg);
-    LA.roll=true;const hr=LA.pH==null?0:wrap180(he-LA.pH)/Math.max(dt,1e-3);LA.pH=he;LA.hr=(LA.hr||0)*.85+hr*.15;{const fg=.12+.75*(1-sstep(8,45,st.V));LA.yaw=clamp(-(he+clamp(lat*.15,-4,4))*.02-LA.hr*.03,-.4,.4)*.12/fg*(sp.kind==='light'?.5:1)}LA.brk=st.V>40?.25:(st.V>12?.45:.6);return}
+    LA.roll=true;if(sp.spoiler&&st.V>25)F.ctl.spoiler=1;const hr=LA.pH==null?0:wrap180(he-LA.pH)/Math.max(dt,1e-3);LA.pH=he;LA.hr=(LA.hr||0)*.85+hr*.15;{const fg=.12+.75*(1-sstep(8,45,st.V));LA.yaw=clamp(-(he+clamp(lat*.15,-4,4))*.02-LA.hr*.03,-.4,.4)*.12/fg*(sp.kind==='light'?.5:1)}LA.brk=st.V>40?.25:(st.V>12?.45:.6);return}
   if(F.onGround||GM.landed||F.ap.on||!near)return;
   const agl=st.agl,V=st.ias;
   if(!ai.late&&!LA.lat&&(ai.along>15000||agl>2200||ai.gsDev>6))return; // too high/far: assist waits
   LA.r=ai.r;LA.act=true;LA.lat=true;
   // lateral
-  LA.latI=clamp((LA.latI||0)+(ai.late?0:ai.lat)*dt*.004,-8,8);const th=ai.hdg-clamp(ai.locDev*8,-18,18)-LA.latI-(ai.late?clamp(ai.lat*.05,-3,3):0);const mb=agl<25?2:(agl<120?9:22);LA.bank=clamp(wrap180(th-st.hdg)*.8,-mb,mb);
+  LA.latI=clamp((LA.latI||0)+(ai.late?0:ai.lat)*dt*.004,-8,8);const lr=LA.pLat==null||ai.late?0:(ai.lat-LA.pLat)/Math.max(dt,1e-3);LA.pLat=ai.lat;LA.lrs=(LA.lrs||0)*.9+lr*.1;const trk=Math.atan2(LA.lrs,Math.max(st.V,30))*R2D;const th=ai.hdg-clamp(ai.locDev*5+trk*1.6,-14,14)-LA.latI-(ai.late?clamp(ai.lat*.05,-3,3):0);const mb=agl<25?2:(agl<120?9:22);LA.bank=clamp(wrap180(th-st.hdg)*.8,-mb,mb);
   // vertical: 3 deg glide, correct by deviation, flare near ground
   const flareH=sp.kind==='light'?14:(sp.id==='b777'?36:30);
   let gam=-.0524-clamp(ai.gsDev*.02,-.035,.04);
@@ -950,6 +1000,8 @@ function phaseUpdate(dt){
   else if(!F.onGround&&agl>8&&agl<350&&F.gearPos>.5&&!spec.noGear&&st.vs>1&&!GM.landed)m='ارفع العجلات (زر العجلات)';
   else if(!F.onGround&&agl>350&&F.ctl.flaps>0&&st.vs>0)m='اسحب الفلاب بالكامل';
   GM.dep=GM.dep;
+  if(!F.onGround&&F.ctl.assist&&!GM.landed&&dd>12000){GM.cfgT=(GM.cfgT||0)+dt;if(agl>110&&st.vs>1&&F.ctl.gear===1&&!spec.noGear&&F.gearPos>.9)toggleGear();if(agl>350&&F.ctl.flaps>0&&GM.cfgT>3){GM.cfgT=0;F.ctl.flaps--}}
+  if(!F.onGround&&!GM.navAuto&&S.autonav!==false&&!F.ap.on&&agl>300&&dd>20000&&st.vs>-3){GM.navAuto=true;toggleNav();setMsg('الملاحة التلقائية شغّالة: الطيار الآلي هيوصّلك ويهبّط • اضغط «ملاحة» للإيقاف',7)}
   if(!F.onGround&&dd>35000&&agl>400&&!F.ap.on&&!m)m='اضغط «ملاحة» ليطير الطيار الآلي للوجهة تلقائياً • '+d.name+' '+(dd/1000).toFixed(0)+' كم';
   if(!F.onGround&&dd<30000&&dd>9000&&!m&&!GM.landed)m='اقتربت من '+d.name+'. ابدأ النزول وخفف المانع وأخفض السرعة';
   if(!F.onGround&&!GM.landed&&!m){const cr=cruiseTarget(),tod=todDist();
@@ -1156,7 +1208,7 @@ function hudUpdate(dt){
   const ai=GM.ai;const g=$('gsw'),l=$('locw');const sh=ai&&ai.ok&&!F.onGround;g.classList.toggle('hide',!sh);l.classList.toggle('hide',!sh);
   if(sh){g.firstChild.style.top=(50+clamp(-ai.gsDev/1.5,-1,1)*44)+'px';l.firstChild.style.left=(52+clamp(ai.locDev/2.5,-1,1)*46)+'px'}
   const gsF=GM.msgT-=0.1;if(GM.msgT<=0&&GM.msg){GM.msg='';$('msg').classList.add('hide')}
-  $('dbg').textContent='v1.1.2 '+(GM.fps||0)+'fps';
+  $('dbg').textContent='v1.1.3 '+(GM.fps||0)+'fps';
 }
 // ---- audio ----
 const AU={ctx:null};
