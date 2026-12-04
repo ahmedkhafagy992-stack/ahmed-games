@@ -866,22 +866,22 @@
    "hue": 275,
    "tag": "كويز بالصوت: اللعبة بتسألك بصوتها وانت تجاوب بصوتك.",
    "note": "ملحوظة: اللعبة بتتكلم وتسمع صوتك. التعرف على الصوت ممكن مايشتغلش في المتصفح، فالتطبيق المثبّت هو الطريقة الأساسية. لو مفيش ميكروفون المس الإجابة.",
-   "ver": "1.0.0",
+   "ver": "1.0.1",
    "apk": {
-    "id": "1Cbze4lL_v9EaXXDGhpj7cFhC4M3BwZWK",
-    "file": "VoiceQuiz-1.0.0.apk",
+    "id": "1Yrwr6WVK1gZzbyJJaIPJeF97J3rR2wpU",
+    "file": "VoiceQuiz-1.0.1.apk",
     "mb": 0.1,
     "at": "2026-12-04"
    },
    "pc": {
-    "id": "1QCqxZ0Q2QXVqN8DQDgnBE27MDamED2Gq",
-    "file": "VoiceQuiz-PC-1.0.0.zip",
+    "id": "1Tii2ujJEwa5SCOW-Ew5iheToc8gYzp6N",
+    "file": "VoiceQuiz-PC-1.0.1.zip",
     "mb": 0.1,
     "at": "2026-12-04"
    },
-   "pcver": "1.0.0",
+   "pcver": "1.0.1",
    "web": "play/voicequiz.html",
-   "webver": "1.0.0",
+   "webver": "1.0.1",
    "land": true
   },
   {
@@ -892,22 +892,22 @@
    "hue": 45,
    "tag": "مين هيكسب المليون بالصوت: اللعبة بتسألك وانت تجاوب بصوتك.",
    "note": "ملحوظة: اللعبة بتتكلم وتسمع صوتك. التعرف على الصوت ممكن مايشتغلش في المتصفح، فالتطبيق المثبّت هو الطريقة الأساسية. لو مفيش ميكروفون المس الإجابة.",
-   "ver": "1.0.0",
+   "ver": "1.0.1",
    "apk": {
-    "id": "1ZEjWm6Z-6O7sI4TemopKykUcYQi-kcMi",
-    "file": "VoiceMillionaire-1.0.0.apk",
+    "id": "1JBN5GpqYHcb6pifK1OWzusV_9njPvMDn",
+    "file": "VoiceMillionaire-1.0.1.apk",
     "mb": 0.1,
     "at": "2026-12-04"
    },
    "pc": {
-    "id": "1MFuYtOrkPDmStnFhEvrQ1EqxmjaKC8ov",
-    "file": "VoiceMillionaire-PC-1.0.0.zip",
+    "id": "1Y-NQIDXsICEgp6lHLNXkTvmRCqxwM1aq",
+    "file": "VoiceMillionaire-PC-1.0.1.zip",
     "mb": 0.1,
     "at": "2026-12-04"
    },
-   "pcver": "1.0.0",
+   "pcver": "1.0.1",
    "web": "play/voicemillionaire.html",
-   "webver": "1.0.0",
+   "webver": "1.0.1",
    "land": true
   },
   {
