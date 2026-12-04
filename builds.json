@@ -49,6 +49,32 @@
    "webver": "0.3.1"
   },
   {
+   "slug": "harami2",
+   "name": "حرامي عربيات 2",
+   "cat": "cars",
+   "emoji": "🚓",
+   "hue": 200,
+   "tag": "النسخة 2 من حرامي عربيات: مدينة مفتوحة وعربيات وحرية حركة.",
+   "note": "ملحوظة: ده تطبيق منفصل (com.ahmed.harami3) بيتثبّت جنب حرامي العربيات 0.3.1 من غير ما يمسحه.",
+   "ver": "0.4.0",
+   "apk": {
+    "id": "1jVwVlfb8EgMm9eAfIRbLNcuJUO5DLecm",
+    "file": "HaramiCars2-0.4.0.apk",
+    "mb": 0.2,
+    "at": "2026-12-04"
+   },
+   "pc": {
+    "id": "1H5Jk2gDt2J0RX4RvqxePANXDMzwiIPYg",
+    "file": "HaramiCars2-PC-0.4.0.zip",
+    "mb": 0.2,
+    "at": "2026-12-04"
+   },
+   "pcver": "0.4.0",
+   "web": "play/harami2.html",
+   "webver": "0.4.0",
+   "land": true
+  },
+  {
    "slug": "harafish",
    "name": "كورة الحارة (حرفيش)",
    "cat": "football",
