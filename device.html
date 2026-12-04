@@ -8,7 +8,7 @@ body{padding:calc(12px + env(safe-area-inset-top)) 14px 24px}
 h1{font-size:30px;margin:6px 0 12px}
 .r{background:#161b22;border-radius:12px;padding:10px 14px;margin:8px 0;font-size:24px;line-height:1.5}
 .r b{color:#ffd84a;display:block;font-size:18px}
-.v{direction:ltr;text-align:left;word-break:break-all;font-weight:700}
+.v{display:block;unicode-bidi:isolate;direction:ltr;text-align:left;word-break:break-all;font-weight:700}
 .n{font-size:16px;opacity:.7}
 #probe{position:fixed;left:0;top:0;width:0;height:0;padding-top:env(safe-area-inset-top);padding-right:env(safe-area-inset-right);padding-bottom:env(safe-area-inset-bottom);padding-left:env(safe-area-inset-left);visibility:hidden}
 </style></head><body>
@@ -19,7 +19,7 @@ h1{font-size:30px;margin:6px 0 12px}
 var out=document.getElementById('out');
 var rows={};
 function row(k,l,v){var d=rows[k];if(!d){d=rows[k]=document.createElement('div');d.className='r';out.appendChild(d);}
- d.innerHTML='<b></b><span class="v"></span>';d.firstChild.textContent=l;d.lastChild.textContent=v;}
+ d.innerHTML='<b></b><span class="v" dir="ltr"></span>';d.firstChild.textContent=l;d.lastChild.textContent=v;}
 function info(){
  var s=screen,o=(s.orientation&&s.orientation.type)||(innerWidth>innerHeight?'landscape':'portrait');
  var vv=window.visualViewport;
