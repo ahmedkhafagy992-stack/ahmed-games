@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>سباق سيارات وموتسيكلات</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:Tahoma,"Noto Naskh Arabic","Segoe UI",Arial,sans-serif;color:#fff;touch-action:none}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+#touch{position:fixed;inset:0;z-index:2}
+.ov{position:fixed;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;z-index:10}
+.ov.show{display:flex}
+#menu{background:linear-gradient(270deg,rgba(6,10,18,.88),rgba(6,10,18,.2) 72%);align-items:stretch;justify-content:center}
+#menu .box{position:absolute;right:4vw;top:50%;transform:translateY(-50%);width:min(54vw,560px);display:flex;flex-direction:column;gap:min(1.3vh,6px)}
+h1{font-size:min(7vh,44px);margin:0 0 2px;font-weight:900;text-shadow:0 3px 14px #000}
+h1 small{display:block;font-size:.34em;font-weight:600;color:#f6c453;margin-top:3px}
+.lbl{font-size:min(3vh,13px);opacity:.75;margin-top:2px}
+.btn{border:0;border-radius:14px;padding:min(2vh,9px) 14px;font:inherit;font-size:min(4.4vh,19px);font-weight:800;color:#fff;background:rgba(255,255,255,.16);cursor:pointer;border:2px solid rgba(255,255,255,.2)}
+.btn.main{background:linear-gradient(180deg,#f6a823,#e0701a);border-color:#ffd37a;color:#1d1204;font-size:min(5.4vh,23px)}
+.btn:active{transform:scale(.97)}
+.row{display:flex;gap:8px;align-items:center}
+.chip{flex:1;padding:min(1.6vh,7px) 6px;border-radius:12px;background:rgba(255,255,255,.12);text-align:center;font-weight:700;border:2px solid transparent;cursor:pointer;font-size:min(3.4vh,15px);white-space:nowrap}
+.chip.on{border-color:#f6c453;background:rgba(246,196,83,.25)}
+.sw{width:min(6.4vh,32px);height:min(6.4vh,32px);border-radius:50%;border:3px solid transparent;cursor:pointer;flex:0 0 auto}
+.sw.on{border-color:#fff;box-shadow:0 0 0 3px #f6c453}
+.vsel{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.1);border-radius:16px;padding:6px 10px}
+.vsel .arr{width:min(8vh,42px);height:min(8vh,42px);border-radius:50%;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;font-size:min(5vh,24px);cursor:pointer}
+#vname{flex:1;text-align:center;font-size:min(5.4vh,24px);font-weight:900}
+#vstats{display:flex;gap:12px;font-size:min(3vh,13px);opacity:.9;justify-content:center}
+.bars{display:inline-flex;gap:2px;vertical-align:middle;margin-right:4px}.bars i{width:7px;height:10px;background:rgba(255,255,255,.25);border-radius:2px}.bars i.f{background:#f6c453}
+#best{font-size:13px;color:#f6c453;min-height:16px}
+#ver{position:absolute;left:14px;bottom:10px;font-size:13px;opacity:.7}
+#hud{position:fixed;inset:0;z-index:5;display:none;pointer-events:none}#hud.show{display:block}
+.pill{position:absolute;background:rgba(10,14,22,.55);border-radius:14px;padding:5px 14px;backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,.18)}
+#posBox{right:max(14px,env(safe-area-inset-right));top:10px;text-align:center}
+#pos b{font-size:min(10vh,52px);line-height:1;color:#f6c453}#pos span{font-size:min(5vh,24px);opacity:.8}
+#posBox small{display:block;font-size:11px;opacity:.7}
+#timeBox{left:max(14px,env(safe-area-inset-left));top:10px;text-align:center}
+#timeBox b{font-size:min(6vh,30px);font-variant-numeric:tabular-nums;display:block}#timeBox small{font-size:11px;opacity:.7}
+#prog{left:50%;top:10px;transform:translateX(-50%);width:min(36vw,420px)}
+#pbar{height:10px;border-radius:6px;background:rgba(255,255,255,.2);position:relative;margin:7px 0 4px}
+.dot{position:absolute;top:-3px;width:15px;height:15px;border-radius:50%;border:2px solid #fff;margin-right:-7px;box-shadow:0 0 4px #000}
+.dot.me{width:19px;height:19px;top:-5px;margin-right:-9px;border-color:#f6c453;z-index:2}
+#remT{font-size:12px;text-align:center;opacity:.9}
+#gap{position:absolute;left:50%;top:min(17vh,70px);transform:translateX(-50%);font-size:13px;text-shadow:0 1px 5px #000;white-space:nowrap;opacity:.95}
+#spdBox{left:50%;bottom:8px;transform:translateX(-50%);text-align:center;min-width:120px}
+#spd{font-size:min(9vh,48px);font-weight:900;font-variant-numeric:tabular-nums;line-height:1}#spdBox small{font-size:11px;opacity:.7;display:block}
+#nbarW{height:7px;border-radius:5px;background:rgba(255,255,255,.18);overflow:hidden;margin-top:3px}#nbar{height:100%;width:100%;background:linear-gradient(90deg,#2aa0ff,#9be7ff)}
+#cd{position:fixed;inset:0;z-index:6;display:flex;align-items:center;justify-content:center;font-size:min(30vh,170px);font-weight:900;color:#fff;text-shadow:0 6px 30px #000;pointer-events:none;opacity:0;transition:opacity .15s}
+#cd.show{opacity:1}#cd.go{font-size:min(16vh,90px);color:#7dff9a}
+#ctl{position:fixed;inset:0;z-index:7;pointer-events:none;display:none}
+#ctl>*{pointer-events:auto}
+.cbtn{position:absolute;border-radius:50%;background:rgba(10,14,22,.5);border:2px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff}
+#nitroBtn{left:max(18px,env(safe-area-inset-left));bottom:18px;width:min(20vh,98px);height:min(20vh,98px);font-size:min(4.4vh,19px);opacity:.75}
+#nitroBtn.rdy{background:rgba(42,160,255,.55);border-color:#aee3ff;opacity:1}#nitroBtn.on{background:rgba(255,140,30,.7);border-color:#ffd07a;opacity:1}
+#brakeBtn{right:max(18px,env(safe-area-inset-right));bottom:18px;width:min(17vh,84px);height:min(17vh,84px);font-size:min(3.6vh,16px);display:none}
+#brakeBtn.on{background:rgba(220,40,40,.7)}
+#camBtn,#pauseBtn{top:10px;width:min(9vh,44px);height:min(9vh,44px);font-size:min(4.4vh,20px)}
+#camBtn{right:50%;margin-right:min(23vw,250px)}#pauseBtn{left:50%;margin-left:min(23vw,250px)}
+#hint{direction:ltr;position:fixed;left:0;right:0;bottom:30vh;display:none;justify-content:space-between;padding:0 6vw;pointer-events:none;z-index:3}
+#hint div{width:min(15vh,80px);height:min(15vh,80px);border-radius:50%;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;font-size:min(7vh,36px)}
+#hint div.on{background:rgba(255,255,255,.35)}
+#wheel{position:absolute;right:max(14px,env(safe-area-inset-right));bottom:10px;width:min(40vh,200px);height:min(40vh,200px);display:none;touch-action:none}
+#wheel svg{width:100%;height:100%;opacity:.85}
+.card{background:rgba(10,14,22,.86);border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:18px 24px;width:min(86vw,560px);max-height:92vh;overflow:auto;text-align:center}
+#rtitle{font-size:min(8vh,38px);font-weight:900;margin:0}#rtitle.win{color:#f6c453}#rtitle.lose{color:#ff8a7a}#rsub{opacity:.85;margin:4px 0 8px;font-size:min(3.6vh,15px)}
+#rlist{display:flex;flex-direction:column;gap:3px;margin-bottom:10px}
+.rrow{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border-radius:10px;padding:3px 10px;font-size:min(3.6vh,15px)}
+.rrow.me{background:rgba(246,196,83,.28);border:1px solid #f6c453}.rrow b{width:20px}.rrow i{width:12px;height:12px;border-radius:50%;border:1px solid #fff}.rrow span{flex:1;text-align:right}.rrow em{opacity:.7;font-style:normal;font-size:.85em}.rrow u{text-decoration:none;font-variant-numeric:tabular-nums;min-width:62px;text-align:left}
+</style></head><body>
+<canvas id="c"></canvas>
+<div id="touch"></div>
+<div id="hud">
+ <div class="pill" id="posBox"><div id="pos"></div><small>الترتيب</small></div>
+ <div class="pill" id="timeBox"><b id="tm">0:00.0</b><small>الوقت</small></div>
+ <div class="pill" id="prog"><div id="pbar"></div><div id="remT">باقي <span id="rem"></span></div></div>
+ <div id="gap"></div>
+ <div class="pill" id="spdBox"><span id="spd">0</span><small>كم/س</small><div id="nbarW"><div id="nbar"></div></div></div>
+</div>
+<div id="cd"></div>
+<div id="ctl">
+ <div class="cbtn" id="nitroBtn">نيترو</div>
+ <div class="cbtn" id="brakeBtn">فرامل</div>
+ <div class="cbtn" id="camBtn">📷</div><div class="cbtn" id="pauseBtn">⏸</div>
+ <div id="wheel"><svg viewBox="0 0 100 100"><g style="transform-origin:50px 50px"><circle cx="50" cy="50" r="44" fill="none" stroke="#222" stroke-width="9"/><circle cx="50" cy="50" r="44" fill="none" stroke="#777" stroke-width="3"/><circle cx="50" cy="50" r="10" fill="#333" stroke="#999" stroke-width="2"/><rect x="8" y="46" width="84" height="8" rx="3" fill="#333"/><rect x="46" y="50" width="8" height="42" rx="3" fill="#333"/><rect x="47" y="6" width="6" height="10" fill="#f6a823"/></g></svg></div>
+</div>
+<div id="hint"><div id="hintL">◀</div><div id="hintR">▶</div></div>
+<div class="ov" id="menu"><div class="box">
+ <h1>سباق سيارات وموتسيكلات<small>٨ متسابقين • سيارات وموتسيكلات حقيقية • طريق واسع</small></h1>
+ <div class="vsel"><div class="arr" id="next">›</div><div id="vname"></div><div class="arr" id="prev">‹</div></div>
+ <div id="vstats"></div>
+ <div class="row" id="swatches" style="justify-content:center;flex-wrap:wrap"></div>
+ <div class="lbl">الطريق</div><div class="row" id="routes"></div>
+ <div class="lbl">طول السباق</div><div class="row" id="lens"></div>
+ <div class="lbl">التحكم (البنزين تلقائي)</div><div class="row" id="ctls"></div>
+ <div class="row"><div class="row" id="qs" style="flex:1"></div><div class="row" id="snd" style="flex:1"></div></div>
+ <div id="best"></div>
+ <button class="btn main" id="start">ابدأ السباق</button>
+</div><div id="ver"></div></div>
+<div class="ov" id="result"><div class="card"><h2 id="rtitle"></h2><div id="rsub"></div><div id="rlist"></div><div class="row"><button class="btn main" id="rematch" style="flex:1">سباق تاني</button><button class="btn" id="tomenu" style="flex:1">القائمة</button></div></div></div>
+<div class="ov" id="pause" style="background:rgba(0,0,0,.55)"><div class="card"><h2>إيقاف مؤقت</h2><div style="display:flex;flex-direction:column;gap:8px"><button class="btn main" id="presume">كمّل</button><button class="btn" id="prestart">ابدأ من جديد</button><button class="btn" id="pmenu">القائمة</button></div></div></div>
+<script src="game.js"></script>
+</body></html>
