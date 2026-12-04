@@ -8,20 +8,21 @@
    "emoji": "⚽",
    "hue": 145,
    "tag": "لعبة كورة 3D بإحساس eFootball: 37 فريق، ماتشات لحد 20 دقيقة، تعليق عربي وجمهور.",
-   "ver": "0.7.85",
+   "ver": "0.7.93",
    "apk": {
-    "id": "16KGW5KLLe0o0rHuVCjRsq53C1gdeoo44",
-    "file": "Figa-0.7.85-android.apk",
-    "mb": 26.2,
-    "at": "2026-12-03"
+    "id": "1VqN7RLdn02pPNnimaMu2VrYiuWo2UuPl",
+    "file": "Figa-0.7.93.apk",
+    "mb": 24.3,
+    "at": "2026-12-04"
    },
    "pc": {
-    "id": "1R0ZMdpQQQDpTLTs-wYhESg53IC0xX9Js",
-    "file": "Figa-0.7.85-setup.7z",
-    "mb": 23.8,
-    "at": "2026-12-03"
+    "id": "1w-q0YbE9qWH5alR_afStK32yQGjIj3ds",
+    "file": "Figa-0.7.93-windows-setup.7z.001",
+    "mb": 22.0,
+    "at": "2026-12-04"
    },
-   "pcver": "0.7.85"
+   "pcver": "0.7.93",
+   "note": "نسخة الكمبيوتر مقسومة لجزئين (7z): نزّل الجزء 1 (الزرار تحت) والجزء 2 في نفس الفولدر، وفك ضغط الجزء الأول بس. <a href=\"https://drive.google.com/file/d/1ayekIqWFgV3voqBVTlgkTb7lbDnvxCKE/view\" target=\"_blank\" rel=\"noopener\"><b>تحميل الجزء 2 (13.3 ميجا)</b></a>"
   },
   {
    "slug": "harami",
