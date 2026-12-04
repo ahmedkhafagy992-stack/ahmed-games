@@ -318,28 +318,29 @@
   },
   {
    "slug": "cairorace",
-   "name": "سباق عربيات القاهرة",
+   "name": "سباق عربيات القاهرة 3",
    "cat": "cars",
    "emoji": "🚗",
    "hue": 215,
-   "tag": "سباق في شوارع القاهرة بمنافسين وزحمة.",
-   "ver": "0.2.0",
+   "tag": "سباق في شوارع القاهرة بمنافسين وزحمة. النسخة 0.3.0 (Cairo Race 3).",
+   "ver": "0.3.0",
    "apk": {
-    "id": "1we43jhmVi8rkhmg2V4SeYdFk22PR1A3d",
-    "file": "CairoRace-0.2.0.apk",
-    "mb": 0.2,
-    "at": "2026-12-03"
+    "id": "11h0X724gWSm06_IudWaXtlglMmN72gKs",
+    "file": "CairoRace3-0.3.0.apk",
+    "mb": 0.3,
+    "at": "2026-12-04"
    },
    "pc": {
-    "id": "18UvjENU5JNFWj1E5GWzUP9x369IyWzmy",
-    "file": "CairoRace-PC-0.2.0.zip",
-    "mb": 0.2,
-    "at": "2026-12-03"
+    "id": "122PfUgYmzzC5G10l3ktaudi4BIUa1bcD",
+    "file": "CairoRace3-PC-0.3.0.zip",
+    "mb": 0.3,
+    "at": "2026-12-04"
    },
-   "pcver": "0.2.0",
+   "pcver": "0.3.0",
    "web": "play/cairorace.html",
    "land": true,
-   "webver": "0.2.0"
+   "webver": "0.3.0",
+   "note": "ملحوظة: الإصدار 0.3.0 تطبيق منفصل (com.ahmed.cairorace3) بيتثبّت جنب النسخة القديمة 0.2.0 من غير ما يمسحها."
   },
   {
    "slug": "runhurdles",
