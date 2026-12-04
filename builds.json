@@ -816,23 +816,24 @@
    "emoji": "🪂",
    "hue": 150,
    "tag": "انزل بالمظلة في وسط حرب بين جيشين.",
-   "ver": "1.2.0",
+   "ver": "1.3.0",
    "apk": {
-    "id": "1C4Fn-bd997sDgEErs9WWKL-21kI0boFT",
-    "file": "IslandWar-1.2.0.apk",
+    "id": "11j6VuLqiRuMgtm_miPxSgvRBIV8epwVB",
+    "file": "IslandWar-1.3.0.apk",
     "mb": 0.2,
     "at": "2026-12-04"
    },
    "pc": {
-    "id": "18QSMZZKyL0mEElG3dohKDpKYNIuqasyz",
-    "file": "IslandWar-PC-1.2.0.zip",
+    "id": "1v5CsD-hzmvuVS8O1YqHQd4rfv6RmR17_",
+    "file": "IslandWar-PC-1.3.0.zip",
     "mb": 0.2,
     "at": "2026-12-04"
    },
-   "pcver": "1.2.0",
+   "pcver": "1.3.0",
    "web": "play/islandwar.html",
-   "webver": "1.2.0",
-   "land": true
+   "webver": "1.3.0",
+   "land": true,
+   "note": "الجديد في 1.3.0: أوضاع لعب جديدة. حرب كبيرة، أو 5 جولات بـ5 أسلحة، من لاعب واحد لحد 5 ضد 5."
   },
   {
    "slug": "ringlegends",
