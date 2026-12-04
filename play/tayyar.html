@@ -69,12 +69,12 @@ h2{margin:0 0 8px;font-size:22px}
 .help b{color:#8fc4ff}
 @media (max-height:420px){#adi{width:92px;height:92px}#pfd .pbox b{font-size:16px}h1{font-size:26px}.btn{padding:9px 16px;font-size:15px}.card{padding:6px 10px}}
 
-/* 1.1.6 simple UI */
+/* 1.1.7 simple UI */
 #adi,#nav,#sys,#lg,#pfd .pbox:nth-child(2),#pfd .pbox:nth-child(4){display:none!important}
 body.more #sys{display:block!important}
 #btns,#btns2,#apPanel,#rudL,#rudR,#brk{display:none}body.more #rudL,body.more #rudR,body.more #brk{display:block}
 body.more #btns{display:grid}body.more body.more #btns2{display:flex}
-#btns2{top:118px}#mm{left:8px!important;top:8px!important;width:104px!important;height:104px!important;display:block}#route{position:absolute;left:50%;top:62px;transform:translateX(-50%);background:#0a1626d0;border:1px solid #ffffff40;border-radius:12px;padding:3px 14px;font-size:14px;font-weight:700;white-space:nowrap}#warpI{position:absolute;left:50%;top:92px;transform:translateX(-50%);background:#c47a00dd;border:1px solid #ffd27a;border-radius:12px;padding:3px 14px;font-size:14px;font-weight:800;pointer-events:auto}#dmark{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none}#dmark .m{position:absolute;transform:translate(-50%,-50%);color:#ff7ae8;font-weight:800;font-size:13px;text-align:center;text-shadow:0 1px 3px #000;white-space:nowrap}#dmark .m i{display:block;font-style:normal;font-size:26px;line-height:1}#msg{top:126px!important}
+#btns2{top:118px}#mm{left:8px!important;top:8px!important;width:104px!important;height:104px!important;display:block}#route{position:absolute;left:50%;top:62px;transform:translateX(-50%);background:#0a1626d0;border:1px solid #ffffff40;border-radius:12px;padding:3px 14px;font-size:14px;font-weight:700;white-space:nowrap}#warpI{position:absolute;left:50%;top:92px;transform:translateX(-50%);background:#c47a00dd;border:1px solid #ffd27a;border-radius:12px;padding:3px 14px;font-size:14px;font-weight:800;pointer-events:auto}#dmark{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none}#dmark .m{position:absolute;transform:translate(-50%,-50%);color:#ff7ae8;font-weight:800;font-size:13px;text-align:center;text-shadow:0 1px 3px #000;white-space:nowrap}#dmark .m i{display:block;font-style:normal;font-size:26px;line-height:1}#msg{top:126px!important}#cue{position:absolute;right:10px;top:56px;width:178px;background:#0a1626d8;border:1px solid #ffffff44;border-radius:12px;padding:6px 10px;font-size:17px;font-weight:800;line-height:1.5;text-align:right;direction:rtl}#cue .g{color:#6dff8a}#cue .y{color:#ffd24a}#cue .r{color:#ff7a5a}
 body.cockpit #adi{display:block!important;left:50%;bottom:10px;width:118px;height:118px;z-index:7}
 body.cockpit #dash{height:30%!important;background:linear-gradient(0deg,#101318,#1a1e25 55%,#1a1e2500)!important;border-top:3px solid #3a414b!important}
 body.cockpit #dash::before{content:'';position:absolute;left:18%;right:18%;top:-14px;height:14px;background:#0b0d10;border-radius:14px 14px 0 0}
@@ -92,7 +92,7 @@ body.cockpit #dash::after{content:'';position:absolute;left:50%;bottom:-70px;wid
 <div id="hud" class="hide">
  <div id="pfd"><div class="pbox"><b id="vSpd">0</b><i>SPEED kt</i></div><div class="pbox"><b id="vHdg">000</b><i>HDG</i></div><div class="pbox"><b id="vAlt">0</b><i>ALT ft</i></div><div class="pbox"><b id="vVs">0</b><i>V/S fpm</i></div></div>
  <canvas id="adi" width="256" height="256"></canvas>
- <div id="route"></div><div id="warpI" style="display:none"></div><div id="dmark"><div class="m" id="dm"><i>◆</i><span></span></div></div><div id="nav"></div><canvas id="mm" width="224" height="224"></canvas><canvas id="lg" width="300" height="172"></canvas><div id="sys"></div><div id="msg" class="hide"></div><div id="warn" class="hide"></div><div id="dbg"></div>
+ <div id="route"></div><div id="cue" style="display:none"></div><div id="warpI" style="display:none"></div><div id="dmark"><div class="m" id="dm"><i>◆</i><span></span></div></div><div id="nav"></div><canvas id="mm" width="224" height="224"></canvas><canvas id="lg" width="300" height="172"></canvas><div id="sys"></div><div id="msg" class="hide"></div><div id="warn" class="hide"></div><div id="dbg"></div>
  <div id="gsw" class="hide"><i></i></div><div id="locw" class="hide"><i></i></div>
 </div>
 <div id="tc" class="hide">
@@ -106,7 +106,7 @@ body.cockpit #dash::after{content:'';position:absolute;left:50%;bottom:-70px;wid
  <div id="apPanel" class="hide"><button class="tb" id="apAU">▲ ارتفاع</button><button class="tb" id="apAD">▼ ارتفاع</button><div id="apInfo"></div><button class="tb" id="apHL">◀ اتجاه</button><button class="tb" id="apHR">اتجاه ▶</button><button class="tb" id="apSU">+ سرعة</button><button class="tb" id="apSD">− سرعة</button></div>
 </div>
 <div id="sMenu" class="scr"><h1>✈ طيّار</h1><div class="sub">محاكي طيران مدني • أقلع، طِر، واهبط بين المطارات</div>
- <button class="btn" id="mPlay">▶ العب الآن</button><button class="btn sec" id="mSet">الإعدادات</button><button class="btn sec" id="mSetup">اختر الطائرة والرحلة</button><button class="btn sec" id="mHelp">طريقة اللعب</button><div class="sub" style="margin-top:12px">الإصدار 1.1.6 • الخريطة خيالية وليست جغرافيا حقيقية</div></div>
+ <button class="btn" id="mPlay">▶ العب الآن</button><button class="btn sec" id="mSet">الإعدادات</button><button class="btn sec" id="mSetup">اختر الطائرة والرحلة</button><button class="btn sec" id="mHelp">طريقة اللعب</button><div class="sub" style="margin-top:12px">الإصدار 1.1.7 • الخريطة خيالية وليست جغرافيا حقيقية</div></div>
 <div id="sSetup" class="scr hide"><h2>جهّز رحلتك</h2>
  <div class="row" style="align-items:stretch">
   <div class="card" style="min-width:260px"><h3>الطائرة</h3><div class="row"><button class="btn sm sec" id="acPrev">◀</button><div style="text-align:center;min-width:190px"><div id="acName"></div><div class="stat" id="acStat"></div></div><button class="btn sm sec" id="acNext">▶</button></div><div class="row" id="livRow"></div></div>
@@ -718,7 +718,7 @@ class Flight{
       if(Math.abs(c.roll)<.15)rollIn=clamp((LA.bank-st.bank)*.03,-1,1);
       {const pdl=st.pitchR*R2D,cap=s.kind==='light'?7:(s.id==='b777'?6:7.5);if(false&&LA.flare&&pdl>cap&&Math.abs(c.pitch)<.15)pitchIn=Math.min(pitchIn,-.15-(pdl-cap)*.1)}
       c.thr=LA.thr}
-    if(LA&&LA.on&&this.onGround&&LA.roll){if(Math.abs(c.yaw)<.1)yawIn=LA.yaw;c.thr=0}}
+    if(LA&&this.onGround&&LA.roll){if(Math.abs(c.yaw)<.1)yawIn=LA.yaw;c.thr=0}}
     if(c.assist&&!this.onGround){const pd=st.pitchR*R2D;const lim=(s.jet?18:s.kind==='light'?12:18);if(pd>lim)pitchIn=Math.min(pitchIn*clamp(1-(pd-lim)/5,0,1),-clamp((pd-lim-2)/6,0,1)*.9);else if(pd<-18)pitchIn=Math.max(pitchIn*clamp(1-(-18-pd)/5,0,1),clamp((-18-pd-2)/6,0,1)*.9)}
     if(this.levelT>0){this.levelT-=dt;if(!this.onGround||this.wowAny)rollIn=clamp(-st.bank*.08,-1,1)}this.yawEff=yawIn;
     // moment-like rate targets
@@ -985,7 +985,7 @@ function landUpdate(dt){
     if(along<400&&along>-3500&&Math.abs(lat)<260){ai=Object.assign({},ai,{ok:true,along,lat,r,hdg:r.hdg,sg:ai.sg,gsDev:0,locDev:0,late:true});near=true}else if(along<=-3500)LA.lat=false}
   if(guideGrp){guideGrp.visible=!!(LA.on&&near&&!F.onGround)}
   if(near&&LA.on){ensureGuide(Object.assign({a:AIRPORTS[GM.dest]},ai.r),GM.dest+':'+ai.sg);if(guideGrp)guideGrp.visible=!F.onGround}
-  if(!LA.on)return;
+  if(!LA.on&&!(F.onGround&&GM.landed))return;
   if(F.onGround&&GM.landed&&LA.r){const r=LA.r;const dx=F.pos.x-r.tdx,dz=F.pos.z-r.tdz;const lat=dx*Math.cos(r.hdg*D2R)+dz*Math.sin(r.hdg*D2R);const he=wrap180(st.hdg-r.hdg);
     LA.roll=true;if(sp.spoiler&&st.V>25)F.ctl.spoiler=1;const hr=LA.pH==null?0:wrap180(he-LA.pH)/Math.max(dt,1e-3);LA.pH=he;LA.hr=(LA.hr||0)*.85+hr*.15;{const fg=.12+.75*(1-sstep(8,45,st.V));LA.yaw=clamp(-(he+clamp(lat*.15,-4,4))*.02-LA.hr*.03,-.4,.4)*.12/fg*(sp.kind==='light'?.5:1)}LA.brk=st.V>40?.25:(st.V>12?.45:.6);return}
   if(F.onGround||GM.landed||F.ap.on||!near)return;
@@ -1012,6 +1012,7 @@ function phaseUpdate(dt){
   if(!F.onGround&&!GM.cruiseSet&&F.state().agl>450&&!GM.landed&&!F.ap.on){GM.cruiseSet=true;IN.thr=.8;F.ctl.thr=.8;setThrKnob(.8)}
   if(F.onGround&&GM.cruiseSet&&!GM.landed)GM.cruiseSet=false;
   {const dd2=GM.dd||1e9,agl2=st0.agl;if(!F.onGround&&!GM.landed&&!F.s.noGear){if(dd2<9000&&agl2<900&&F.ctl.gear===0&&F.gearPos<.5)toggleGear();else if(agl2>110&&st0.vs>1&&F.ctl.gear===1&&F.gearPos>.9&&F.time>8&&dd2>9000)toggleGear()}}
+  if(!F.onGround&&!GM.landed&&st0.agl<1000&&!F.ap.on){const fm=Math.min(3,F.s.flaps.length-1),dq=GM.dd||1e9;const w2=dq<4500?fm:(dq<6200?Math.ceil(fm*.66):(dq<8000?Math.ceil(fm/3):0));if(F.ctl.flaps<w2)F.ctl.flaps=w2}
   if(F.roughMsg){setMsg(F.roughMsg,4);F.roughMsg=''}
   navUpdate();landUpdate(dt);
   const st=F.state();const spec=F.s;const d=AIRPORTS[GM.dest];const dd=dist2(F.pos,d);GM.dd=dd;
@@ -1051,7 +1052,7 @@ function phaseUpdate(dt){
   GM.warn=w;const we=$('warn');if(w){we.textContent=w;we.classList.remove('hide')}else we.classList.add('hide');
   // landing evaluation
   if(!F.onGround&&F.state().agl>60)GM.airborne=true;if(F.touch&&!GM.airborne&&!GM.landed)F.touch=null;
-  if(F.touch&&!GM.landed&&!F.crashed){GM.landed=true;GM.landedT=GM.stat.t;GM.touch=F.touch}
+  if(F.touch&&!GM.landed&&!F.crashed){GM.landed=true;GM.landedT=GM.stat.t;GM.touch=F.touch;{const ix=Math.max(0,AIRPORTS.findIndex(q=>q.id===F.touch.apId));let bs=null;for(const sg of [1,-1]){const r=apRunwayFrame(ix,sg);const e=Math.abs(wrap180(st0.hdg-r.hdg));if(!bs||e<bs.e)bs={e,r}}if(F.la)F.la.r=bs.r}}
   if(GM.landed&&F.onGround&&st.V<2.5&&GM.stat.t-GM.landedT>2&&!GM.ended)endFlight(false);
   if(F.crashed&&!GM.ended){GM.crashT=(GM.crashT||0)+dt;if(GM.crashT>2.2){GM.crashT=0;endFlight(true)}}
 }
@@ -1225,6 +1226,14 @@ function hudUpdate(dt){
   if(!F.onGround){if(dd>todDist()+2500&&alt<cr-300)ag='اصعد إلى '+Math.round(cr*FT/100)*100+' قدم';else if(dd<todDist()+2500&&dd>1500){const dv=(alt-ga)*FT;ag='الارتفاع المطلوب '+Math.round(ga*FT/100)*100+' قدم • '+(Math.abs(dv)<250?'على المسار ✓':(dv>0?'أنت أعلى '+Math.round(dv/100)*100:'أنت أوطأ '+Math.round(-dv/100)*100))}else if(dd>1500)ag='ارتفاع الرحلة '+Math.round(cr*FT/100)*100+' قدم ✓'}
   $('nav').innerHTML='<b>'+d.name+'</b> ('+d.id+')<br>'+(dd/1000).toFixed(0)+' كم • وصول بعد ~'+Math.max(1,Math.round(eta))+' د'+turn+'<span class="alt">'+ag+'</span><br>رياح '+Math.round(wd)+'° / '+Math.round(F.wind.length()*KT)+' عقدة';
   drawMap(st,d,rel);
+  {const cu=$('cue'),ai=GM.ai;const show=F&&!F.onGround&&!GM.landed&&ai&&ai.ok&&ai.along<14000&&mode==='fly';cu.style.display=show?'block':'none';
+   if(show){const g=ai.gsDev,l=ai.lat,v=st.ias,vt=F.la&&F.la.vapp?F.la.vapp:F.s.vs*1.3,agl=st.agl;
+    const row=(c,tx)=>'<div class="'+c+'">'+tx+'</div>';let s='';
+    if(agl<28)s=row('g','اسحب العصا برفق ✋')+row(Math.abs(l)<25?'g':'y',Math.abs(l)<25?'على المدرج ✓':(l>0?'⬅ يسار':'➡ يمين'));
+    else{s+=row(Math.abs(g)<.6?'g':'y',Math.abs(g)<.6?'النزول ✓':(g>0?'⬇ أنزل':'⬆ ارفع'));
+     s+=row(Math.abs(ai.locDev)<.8?'g':'y',Math.abs(ai.locDev)<.8?'المحور ✓':(l>0?'⬅ يسار':'➡ يمين'));
+     s+=row(Math.abs(v-vt)<6?'g':'y',Math.abs(v-vt)<6?'السرعة ✓':(v>vt?'خفّف المانع':'زِد المانع'))}
+    s+='<div style="font-size:12px;opacity:.8">'+(ai.along/1000).toFixed(1)+' كم للمدرج</div>';cu.innerHTML=s}}
   {const wi=$('warpI');if(wi){wi.style.display=(GM.warp>1&&mode==='fly')?'block':'none';wi.textContent='⏩ تسريع ×'+GM.warp+' • المس للإيقاف/التشغيل'}}
   {const fa=AIRPORTS[GM.from==null?0:GM.from];$('route').textContent=fa.name+'  ←  '+d.name+'   •   '+(dd/1000).toFixed(dd<10000?1:0)+' كم';
    const dm=$('dm'),W=innerWidth,H=innerHeight;const v=new THREE.Vector3(d.x,d.elev+80,d.z);const cp=camera.position;const fwd=new THREE.Vector3();camera.getWorldDirection(fwd);const to=v.clone().sub(cp);const front=to.dot(fwd)>0;v.project(camera);
@@ -1240,7 +1249,7 @@ function hudUpdate(dt){
   const ai=GM.ai;const g=$('gsw'),l=$('locw');const sh=ai&&ai.ok&&!F.onGround;g.classList.toggle('hide',!sh);l.classList.toggle('hide',!sh);
   if(sh){g.firstChild.style.top=(50+clamp(-ai.gsDev/1.5,-1,1)*44)+'px';l.firstChild.style.left=(52+clamp(ai.locDev/2.5,-1,1)*46)+'px'}
   const gsF=GM.msgT-=0.1;if(GM.msgT<=0&&GM.msg){GM.msg='';$('msg').classList.add('hide')}
-  $('dbg').textContent='v1.1.6 '+(GM.fps||0)+'fps';
+  $('dbg').textContent='v1.1.7 '+(GM.fps||0)+'fps';
 }
 // ---- audio ----
 const AU={ctx:null};
