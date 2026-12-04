@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>معلومات الجهاز</title>
+<style>
+html,body{margin:0;background:#0d1117;color:#fff;font-family:Tahoma,'Noto Sans Arabic',sans-serif}
+body{padding:calc(12px + env(safe-area-inset-top)) 14px 24px}
+h1{font-size:30px;margin:6px 0 12px}
+.r{background:#161b22;border-radius:12px;padding:10px 14px;margin:8px 0;font-size:24px;line-height:1.5}
+.r b{color:#ffd84a;display:block;font-size:18px}
+.v{direction:ltr;text-align:left;word-break:break-all;font-weight:700}
+.n{font-size:16px;opacity:.7}
+#probe{position:fixed;left:0;top:0;width:0;height:0;padding-top:env(safe-area-inset-top);padding-right:env(safe-area-inset-right);padding-bottom:env(safe-area-inset-bottom);padding-left:env(safe-area-inset-left);visibility:hidden}
+</style></head><body>
+<h1>📱 معلومات الجهاز</h1>
+<div class="n">خد سكرين شوت للصفحة كلها وابعتها. لو الصفحة طويلة اسحب وخد سكرين شوت تاني.</div>
+<div id="out"></div><div id="probe"></div>
+<script>
+var out=document.getElementById('out');
+var rows={};
+function row(k,l,v){var d=rows[k];if(!d){d=rows[k]=document.createElement('div');d.className='r';out.appendChild(d);}
+ d.innerHTML='<b></b><span class="v"></span>';d.firstChild.textContent=l;d.lastChild.textContent=v;}
+function info(){
+ var s=screen,o=(s.orientation&&s.orientation.type)||(innerWidth>innerHeight?'landscape':'portrait');
+ var vv=window.visualViewport;
+ row('win','حجم النافذة (innerWidth x innerHeight)',innerWidth+' x '+innerHeight+(vv?'  | visualViewport '+Math.round(vv.width)+' x '+Math.round(vv.height):''));
+ row('scr','حجم الشاشة (screen)',s.width+' x '+s.height+'  | avail '+s.availWidth+' x '+s.availHeight);
+ row('dpr','devicePixelRatio',String(devicePixelRatio)+'  | بكسلات فعلية ~ '+Math.round(s.width*devicePixelRatio)+' x '+Math.round(s.height*devicePixelRatio));
+ row('ori','الاتجاه',o);
+ var cs=getComputedStyle(document.getElementById('probe'));
+ row('safe','Safe-area (أعلى/يمين/أسفل/يسار)',cs.paddingTop+' / '+cs.paddingRight+' / '+cs.paddingBottom+' / '+cs.paddingLeft);
+}
+info();addEventListener('resize',info);addEventListener('orientationchange',info);
+row('ua','User Agent',navigator.userAgent);
+row('mem','ذاكرة / أنوية (تقريبي)',(navigator.deviceMemory||'؟')+' GB / '+(navigator.hardwareConcurrency||'؟')+' cores | touch points '+(navigator.maxTouchPoints||0));
+try{
+ var c=document.createElement('canvas'),gl=c.getContext('webgl2')||c.getContext('webgl')||c.getContext('experimental-webgl');
+ if(!gl)row('gl','WebGL','غير مدعوم');else{
+  var e=gl.getExtension('WEBGL_debug_renderer_info');
+  row('gl','WebGL renderer / vendor',e?gl.getParameter(e.UNMASKED_RENDERER_WEBGL)+'  /  '+gl.getParameter(e.UNMASKED_VENDOR_WEBGL):'مخفي ('+gl.getParameter(gl.RENDERER)+' / '+gl.getParameter(gl.VENDOR)+')');
+  row('ver','إصدار WebGL',gl.getParameter(gl.VERSION));
+  row('tex','أقصى حجم Texture',String(gl.getParameter(gl.MAX_TEXTURE_SIZE)));
+ }
+}catch(x){row('gl','WebGL','خطأ: '+x.message);}
+row('fps','FPS / معدل التحديث','بيقيس... 5 ثواني (سيب الصفحة مفتوحة)');
+var t0=0,n=0,last=0,d=[];
+function f(t){
+ if(!t0){t0=t;last=t;}else{d.push(t-last);last=t;}
+ n++;
+ if(t-t0<5000)requestAnimationFrame(f);else{
+  var fps=(n-1)/((t-t0)/1000);
+  var s=d.slice().sort(function(a,b){return a-b}),med=s[Math.floor(s.length/2)];
+  var hz=Math.round(1000/med);
+  var cand=[30,48,60,72,90,120,144],best=cand.reduce(function(p,q){return Math.abs(q-hz)<Math.abs(p-hz)?q:p});
+  row('fps','FPS مقاس خلال 5 ثواني / معدل التحديث المقدّر',fps.toFixed(1)+' FPS  |  وسيط الفريم '+med.toFixed(2)+' ms  |  ~'+best+' Hz');
+ }
+}
+requestAnimationFrame(f);
+</script></body></html>
