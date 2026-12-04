@@ -348,24 +348,24 @@
    "cat": "cars",
    "emoji": "🏍️",
    "hue": 18,
-   "tag": "سباق عربيات وموتسيكلات. النسخة 1.0.1.",
-   "ver": "1.0.1",
+   "tag": "سباق عربيات وموتسيكلات. النسخة 1.0.2.",
+   "ver": "1.0.2",
    "apk": {
-    "id": "1WP7jC_XOojbpgn63E6IgmBvsFjwG09NQ",
-    "file": "CarsMoto-1.0.1.apk",
+    "id": "1OadnuIPcb9JBIuhSogklC1XtjErDMhh0",
+    "file": "CarsMoto-1.0.2.apk",
     "mb": 0.2,
     "at": "2026-12-04"
    },
    "pc": {
-    "id": "1TE3irmJvIVBlV2zfgoMga_QAPEpCilaz",
-    "file": "CarsMotoRace-PC-1.0.1.zip",
+    "id": "1g6qyBvIOY-pQ-YLE-aHHbOozzYcemHiN",
+    "file": "CarsMotoRace-PC-1.0.2.zip",
     "mb": 0.2,
     "at": "2026-12-04"
    },
-   "pcver": "1.0.1",
+   "pcver": "1.0.2",
    "web": "play/carsmoto.html",
    "land": true,
-   "webver": "1.0.1"
+   "webver": "1.0.2"
   },
   {
    "slug": "runhurdles",
