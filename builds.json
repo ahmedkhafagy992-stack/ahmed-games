@@ -815,22 +815,22 @@
    "hue": 8,
    "tag": "لعبة مصارعة عربي: انزل الحلبة وواجه خصومك.",
    "note": "ملحوظة: الشخصيات مرسومة بشكل تخيلي (stylized) ومش لاعيبة حقيقيين.",
-   "ver": "1.2.1",
+   "ver": "1.3.0",
    "apk": {
-    "id": "1bFYheBYSn9U8-wMWYjXGt3l8W4K_6t8h",
-    "file": "RingLegends-1.2.1.apk",
+    "id": "1GruplJfcU0RSlOCwR6-WU8E1VgBCMNTw",
+    "file": "RingLegends-1.3.0.apk",
     "mb": 0.2,
     "at": "2026-12-04"
    },
    "pc": {
-    "id": "19jIE9BJctXN81ECKl-x272uamVK_ce4W",
-    "file": "RingLegends-PC-1.2.1.zip",
+    "id": "1kcYWFwI2EDetgNggWGjMRMRprscINIcp",
+    "file": "RingLegends-PC-1.3.0.zip",
     "mb": 0.4,
     "at": "2026-12-04"
    },
-   "pcver": "1.2.1",
+   "pcver": "1.3.0",
    "web": "play/ringlegends.html",
-   "webver": "1.2.1",
+   "webver": "1.3.0",
    "land": true
   },
   {
@@ -940,22 +940,22 @@
    "emoji": "✈️",
    "hue": 210,
    "tag": "محاكي طيران مدني: شغّل الطيارة، ارفع العجلات، واتحكم في الفلابس والطيار الآلي.",
-   "ver": "1.1.4",
+   "ver": "1.1.3",
    "apk": {
-    "id": "1AZq2sBAPjU6EW6FmlKN2UAi6pBhRasss",
-    "file": "Tayyar-1.1.4.apk",
+    "id": "1uYkCWMy6uMjt7q0WGed7D1sbZOC96bOV",
+    "file": "Tayyar-1.1.3.apk",
     "mb": 0.2,
     "at": "2026-12-04"
    },
    "pc": {
-    "id": "1Zf8UwrHfPEczFEx0GgVXTf2woXgrmqnQ",
-    "file": "Tayyar-PC-1.1.4.zip",
+    "id": "1N3b8Ud7ZwBU_anC1eA4zT_no2_DPkQQs",
+    "file": "Tayyar-PC-1.1.3.zip",
     "mb": 0.2,
     "at": "2026-12-04"
    },
-   "pcver": "1.1.4",
+   "pcver": "1.1.3",
    "web": "play/tayyar.html",
-   "webver": "1.1.4",
+   "webver": "1.1.3",
    "land": true
   },
   {
