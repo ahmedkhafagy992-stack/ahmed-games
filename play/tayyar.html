@@ -69,12 +69,12 @@ h2{margin:0 0 8px;font-size:22px}
 .help b{color:#8fc4ff}
 @media (max-height:420px){#adi{width:92px;height:92px}#pfd .pbox b{font-size:16px}h1{font-size:26px}.btn{padding:9px 16px;font-size:15px}.card{padding:6px 10px}}
 
-/* 1.1.4 simple UI */
-#adi,#nav,#mm,#sys,#lg,#pfd .pbox:nth-child(2),#pfd .pbox:nth-child(4){display:none!important}
+/* 1.1.5 simple UI */
+#adi,#nav,#sys,#lg,#pfd .pbox:nth-child(2),#pfd .pbox:nth-child(4){display:none!important}
 body.more #sys{display:block!important}
 #btns,#btns2,#apPanel,#rudL,#rudR,#brk{display:none}body.more #rudL,body.more #rudR,body.more #brk{display:block}
 body.more #btns{display:grid}body.more #bGearS{display:none!important}body.more #btns2{display:flex}
-#btns2{top:56px}
+#btns2{top:118px}#mm{left:8px!important;top:8px!important;width:104px!important;height:104px!important;display:block}#route{position:absolute;left:50%;top:62px;transform:translateX(-50%);background:#0a1626d0;border:1px solid #ffffff40;border-radius:12px;padding:3px 14px;font-size:14px;font-weight:700;white-space:nowrap}#dmark{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none}#dmark .m{position:absolute;transform:translate(-50%,-50%);color:#ff7ae8;font-weight:800;font-size:13px;text-align:center;text-shadow:0 1px 3px #000;white-space:nowrap}#dmark .m i{display:block;font-style:normal;font-size:26px;line-height:1}#msg{top:96px!important}
 #btns .tb,#btns2 .tb{pointer-events:auto}
 #bGearS{position:absolute;right:178px;bottom:16px;min-width:78px;height:54px;font-size:15px}
 #bMore{position:absolute;left:50%;margin-left:228px;top:6px;min-width:44px;width:44px;height:36px}
@@ -88,7 +88,7 @@ body.more #btns{display:grid}body.more #bGearS{display:none!important}body.more 
 <div id="hud" class="hide">
  <div id="pfd"><div class="pbox"><b id="vSpd">0</b><i>SPEED kt</i></div><div class="pbox"><b id="vHdg">000</b><i>HDG</i></div><div class="pbox"><b id="vAlt">0</b><i>ALT ft</i></div><div class="pbox"><b id="vVs">0</b><i>V/S fpm</i></div></div>
  <canvas id="adi" width="256" height="256"></canvas>
- <div id="nav"></div><canvas id="mm" width="224" height="224"></canvas><canvas id="lg" width="300" height="172"></canvas><div id="sys"></div><div id="msg" class="hide"></div><div id="warn" class="hide"></div><div id="dbg"></div>
+ <div id="route"></div><div id="dmark"><div class="m" id="dm"><i>◆</i><span></span></div></div><div id="nav"></div><canvas id="mm" width="224" height="224"></canvas><canvas id="lg" width="300" height="172"></canvas><div id="sys"></div><div id="msg" class="hide"></div><div id="warn" class="hide"></div><div id="dbg"></div>
  <div id="gsw" class="hide"><i></i></div><div id="locw" class="hide"><i></i></div>
 </div>
 <div id="tc" class="hide">
@@ -102,7 +102,7 @@ body.more #btns{display:grid}body.more #bGearS{display:none!important}body.more 
  <div id="apPanel" class="hide"><button class="tb" id="apAU">▲ ارتفاع</button><button class="tb" id="apAD">▼ ارتفاع</button><div id="apInfo"></div><button class="tb" id="apHL">◀ اتجاه</button><button class="tb" id="apHR">اتجاه ▶</button><button class="tb" id="apSU">+ سرعة</button><button class="tb" id="apSD">− سرعة</button></div>
 </div>
 <div id="sMenu" class="scr"><h1>✈ طيّار</h1><div class="sub">محاكي طيران مدني • أقلع، طِر، واهبط بين المطارات</div>
- <button class="btn" id="mPlay">▶ العب الآن</button><button class="btn sec" id="mSet">الإعدادات</button><button class="btn sec" id="mSetup">اختر الطائرة والرحلة</button><button class="btn sec" id="mHelp">طريقة اللعب</button><div class="sub" style="margin-top:12px">الإصدار 1.1.4 • الخريطة خيالية وليست جغرافيا حقيقية</div></div>
+ <button class="btn" id="mPlay">▶ العب الآن</button><button class="btn sec" id="mSet">الإعدادات</button><button class="btn sec" id="mSetup">اختر الطائرة والرحلة</button><button class="btn sec" id="mHelp">طريقة اللعب</button><div class="sub" style="margin-top:12px">الإصدار 1.1.5 • الخريطة خيالية وليست جغرافيا حقيقية</div></div>
 <div id="sSetup" class="scr hide"><h2>جهّز رحلتك</h2>
  <div class="row" style="align-items:stretch">
   <div class="card" style="min-width:260px"><h3>الطائرة</h3><div class="row"><button class="btn sm sec" id="acPrev">◀</button><div style="text-align:center;min-width:190px"><div id="acName"></div><div class="stat" id="acStat"></div></div><button class="btn sm sec" id="acNext">▶</button></div><div class="row" id="livRow"></div></div>
@@ -705,7 +705,7 @@ class Flight{
     if(c.assist&&!this.onGround&&!(this.ap.on)){
       // gamma hold when stick released; bank levels
       if(Math.abs(c.pitch)<.05){if(this.holdG==null)this.holdG=this.climbHold?Math.max(st.gammaR,.085):st.gammaR;pitchIn=this.gammaCtl(st.gammaR,this.holdG,V)}else{this.holdG=null}
-      if(Math.abs(c.roll)<.05){rollIn=clamp(-st.bank*.06,-1,1)}else rollIn=c.roll*(Math.abs(st.bank)>55&&Math.sign(st.bank)===Math.sign(c.roll)?.1:1);
+      if(Math.abs(c.roll)<.05){rollIn=clamp(-st.bank*.06,-1,1)}else{const mb=s.kind==='light'?38:45;const tb=clamp(c.roll,-1,1)*mb;rollIn=clamp((tb-st.bank)*.05,-1,1)}
     } else if(!this.ap.on){this.holdG=null}
     if(!this.onGround&&this.flightTime>12)this.climbHold=false;
     {const LA=this.la;if(LA&&LA.on&&LA.act&&!this.onGround&&!this.ap.on){
@@ -1200,7 +1200,7 @@ function drawMap(st,d,rel){const cv=$('mm'),x=cv.getContext('2d'),S2=224,c=S2/2;
   x.save();x.beginPath();x.arc(c,c,c-2,0,7);x.clip();
   x.strokeStyle='#ffffff25';x.lineWidth=1.5;for(const r of [.33,.66,1]){x.beginPath();x.arc(c,c,(c-14)*r,0,7);x.stroke()}
   for(const a of AIRPORTS){const [px,py]=P(a.x,a.z);const isD=a===d;x.fillStyle=isD?'#ff4fd8':'#9ab';x.beginPath();x.arc(px,py,isD?7:4,0,7);x.fill();x.fillStyle='#fff';x.font='bold 17px sans-serif';x.fillText(a.id,px+8,py-6)}
-  const [dx2,dy2]=P(d.x,d.z);x.strokeStyle='#ff4fd8';x.lineWidth=3;x.setLineDash([10,8]);x.beginPath();x.moveTo(c,c);x.lineTo(dx2,dy2);x.stroke();x.setLineDash([]);
+  {const fa=AIRPORTS[GM.from==null?0:GM.from];const [fx1,fy1]=P(fa.x,fa.z);const [fx2,fy2]=P(d.x,d.z);x.strokeStyle='#ffffff55';x.lineWidth=2;x.beginPath();x.moveTo(fx1,fy1);x.lineTo(fx2,fy2);x.stroke()}const [dx2,dy2]=P(d.x,d.z);x.strokeStyle='#ff4fd8';x.lineWidth=3;x.setLineDash([10,8]);x.beginPath();x.moveTo(c,c);x.lineTo(dx2,dy2);x.stroke();x.setLineDash([]);
   x.restore();
   // destination direction marker on rim
   const ang=rel*D2R;x.save();x.translate(c,c);x.rotate(ang);x.fillStyle='#ff4fd8';x.beginPath();x.moveTo(0,-(c-2));x.lineTo(-9,-(c-18));x.lineTo(9,-(c-18));x.fill();x.restore();
@@ -1219,6 +1219,12 @@ function hudUpdate(dt){
   if(!F.onGround){if(dd>todDist()+2500&&alt<cr-300)ag='اصعد إلى '+Math.round(cr*FT/100)*100+' قدم';else if(dd<todDist()+2500&&dd>1500){const dv=(alt-ga)*FT;ag='الارتفاع المطلوب '+Math.round(ga*FT/100)*100+' قدم • '+(Math.abs(dv)<250?'على المسار ✓':(dv>0?'أنت أعلى '+Math.round(dv/100)*100:'أنت أوطأ '+Math.round(-dv/100)*100))}else if(dd>1500)ag='ارتفاع الرحلة '+Math.round(cr*FT/100)*100+' قدم ✓'}
   $('nav').innerHTML='<b>'+d.name+'</b> ('+d.id+')<br>'+(dd/1000).toFixed(0)+' كم • وصول بعد ~'+Math.max(1,Math.round(eta))+' د'+turn+'<span class="alt">'+ag+'</span><br>رياح '+Math.round(wd)+'° / '+Math.round(F.wind.length()*KT)+' عقدة';
   drawMap(st,d,rel);
+  {const fa=AIRPORTS[GM.from==null?0:GM.from];$('route').textContent=fa.name+'  ←  '+d.name+'   •   '+(dd/1000).toFixed(dd<10000?1:0)+' كم';
+   const dm=$('dm'),W=innerWidth,H=innerHeight;const v=new THREE.Vector3(d.x,d.elev+80,d.z);const cp=camera.position;const fwd=new THREE.Vector3();camera.getWorldDirection(fwd);const to=v.clone().sub(cp);const front=to.dot(fwd)>0;v.project(camera);
+   let sx=(v.x*.5+.5)*W,sy=(-v.y*.5+.5)*H;const txt=d.id+' '+(dd/1000).toFixed(dd<10000?1:0)+' كم';
+   if(front&&sx>40&&sx<W-40&&sy>90&&sy<H-90){dm.firstChild.textContent='◆'}
+   else{const a=Math.atan2(front?(sy-H/2):1,front?(sx-W/2):(rel>0?1:-1)*100);const R=Math.min(W,H)*.34;sx=W/2+Math.cos(a)*R*1.6;sy=H/2+Math.sin(a)*R*.9;sx=clamp(sx,50,W-50);sy=clamp(sy,100,H-100);dm.firstChild.textContent=rel>0?'➤':'⬅'}
+   dm.style.left=sx+'px';dm.style.top=sy+'px';dm.lastChild.textContent=txt;dm.style.display=(GM.landed||mode!=='fly')?'none':'block'}
   const led=(on,t,c)=>'<span class="led '+(on?(c||'on'):'')+'"></span>'+t;
   const sp=F.s;
   $('sys').innerHTML=led(F.gearPos>.95,'العجلات',F.gearPos>.05&&F.gearPos<.95?'amb':'on')+(sp.noGear?' (ثابتة)':'')+'<br>فلاب '+F.ctl.flaps+'/'+(sp.flaps.length-1)+'<br>'+led(IN.brake>0,'فرامل','amb')+(sp.spoiler?'<br>'+led(F.ctl.spoiler,'سبويلر','amb'):'')+'<br>'+led(F.ap.on,'طيار آلي','on')+'<br>'+led(F.ctl.assist,'مساعد','on')+'<br>'+(GM.warp>1?'<span style="color:#ffb02e">تسريع ×'+GM.warp+(GM.warpMode===0?' (تلقائي)':'')+'</span>':'');
@@ -1227,7 +1233,7 @@ function hudUpdate(dt){
   const ai=GM.ai;const g=$('gsw'),l=$('locw');const sh=ai&&ai.ok&&!F.onGround;g.classList.toggle('hide',!sh);l.classList.toggle('hide',!sh);
   if(sh){g.firstChild.style.top=(50+clamp(-ai.gsDev/1.5,-1,1)*44)+'px';l.firstChild.style.left=(52+clamp(ai.locDev/2.5,-1,1)*46)+'px'}
   const gsF=GM.msgT-=0.1;if(GM.msgT<=0&&GM.msg){GM.msg='';$('msg').classList.add('hide')}
-  $('dbg').textContent='v1.1.4 '+(GM.fps||0)+'fps';
+  $('dbg').textContent='v1.1.5 '+(GM.fps||0)+'fps';
 }
 // ---- audio ----
 const AU={ctx:null};
