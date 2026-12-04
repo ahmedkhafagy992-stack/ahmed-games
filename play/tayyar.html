@@ -69,7 +69,7 @@ h2{margin:0 0 8px;font-size:22px}
 .help b{color:#8fc4ff}
 @media (max-height:420px){#adi{width:92px;height:92px}#pfd .pbox b{font-size:16px}h1{font-size:26px}.btn{padding:9px 16px;font-size:15px}.card{padding:6px 10px}}
 
-/* 1.1.12 simple UI */
+/* 1.1.13 simple UI */
 #adi,#nav,#sys,#lg,#pfd .pbox:nth-child(2),#pfd .pbox:nth-child(4){display:none!important}
 body.more #sys{display:block!important}
 #btns,#btns2,#apPanel,#rudL,#rudR,#brk{display:none}body.more #rudL,body.more #rudR,body.more #brk{display:block}
@@ -106,7 +106,7 @@ body.cockpit #dash::after{content:'';position:absolute;left:50%;bottom:-70px;wid
  <div id="apPanel" class="hide"><button class="tb" id="apAU">▲ ارتفاع</button><button class="tb" id="apAD">▼ ارتفاع</button><div id="apInfo"></div><button class="tb" id="apHL">◀ اتجاه</button><button class="tb" id="apHR">اتجاه ▶</button><button class="tb" id="apSU">+ سرعة</button><button class="tb" id="apSD">− سرعة</button></div>
 </div>
 <div id="sMenu" class="scr"><h1>✈ طيّار</h1><div class="sub">محاكي طيران مدني • أقلع، طِر، واهبط بين المطارات</div>
- <button class="btn" id="mPlay">▶ العب الآن</button><button class="btn sec" id="mSet">الإعدادات</button><button class="btn sec" id="mSetup">اختر الطائرة والرحلة</button><button class="btn sec" id="mHelp">طريقة اللعب</button><div class="sub" style="margin-top:12px">الإصدار 1.1.12 • الخريطة خيالية وليست جغرافيا حقيقية</div></div>
+ <button class="btn" id="mPlay">▶ العب الآن</button><button class="btn sec" id="mSet">الإعدادات</button><button class="btn sec" id="mSetup">اختر الطائرة والرحلة</button><button class="btn sec" id="mHelp">طريقة اللعب</button><div class="sub" style="margin-top:12px">الإصدار 1.1.13 • الخريطة خيالية وليست جغرافيا حقيقية</div></div>
 <div id="sSetup" class="scr hide"><h2>جهّز رحلتك</h2>
  <div class="row" style="align-items:stretch">
   <div class="card" style="min-width:260px"><h3>الطائرة</h3><div class="row"><button class="btn sm sec" id="acPrev">◀</button><div style="text-align:center;min-width:190px"><div id="acName"></div><div class="stat" id="acStat"></div></div><button class="btn sm sec" id="acNext">▶</button></div><div class="row" id="livRow"></div></div>
@@ -1124,7 +1124,7 @@ function phaseUpdate(dt){
   let m='';
   if(F.onGround&&st.V<3&&F.thr<.1)m='ادفع المانع (الشريط على اليسار) إلى 100% للإقلاع';
   else if(F.onGround&&ias<vr&&F.thr>.5&&!GM.landed)m='تسارع… حافظ على المنتصف بأزرار الدفة. سرعة الإقلاع '+Math.round(vr*KT)+' عقدة';
-  else if(F.onGround&&ias>=vr&&F.thr>.5&&!GM.landed)m='الآن! اسحب العصا لأسفل برفق لرفع الأنف';
+  else if(F.onGround&&ias>=vr&&F.thr>.5&&!GM.landed)m='الآن! ادفع العصا لأعلى برفق لرفع الأنف';
   else if(!F.onGround&&agl>8&&agl<350&&F.gearPos>.5&&!spec.noGear&&st.vs>1&&!GM.landed)m='ارفع العجلات (زر العجلات)';
   else if(!F.onGround&&agl>350&&F.ctl.flaps>0&&st.vs>0)m='اسحب الفلاب بالكامل';
   GM.dep=GM.dep;
@@ -1142,7 +1142,7 @@ function phaseUpdate(dt){
     else if(F.la&&F.la.act)m='مساعد الهبوط يقودك للمدرج: راقب فقط • حرّك العصا لتتولى القيادة بنفسك';
     else if(ai.ok)m='اتبع المعيّن الوردي (ماسة) وأضواء PAPI: أبيض أبيض = عالي، أحمر = واطي';
     else m='انحرف نحو محور المدرج للهبوط في '+d.name}
-  if(!F.onGround&&agl<22&&agl>1&&st.vs<-.5&&dd<6000&&!GM.landed)m='اسحب العصا قليلاً لتخفيف الهبوط (Flare) وخفّض المانع';
+  if(!F.onGround&&agl<22&&agl>1&&st.vs<-.5&&dd<6000&&!GM.landed)m='ارفع الأنف قليلاً بالعصا لتخفيف الهبوط (Flare) وخفّض المانع';
   if(F.onGround&&GM.landed&&F.thr>.1&&!m)m='خفف المانع وأضغط الفرامل';
   if(F.onGround&&GM.landed&&st.V>10)m=spec.spoiler?'ثبّت المنتصف • السبويلر والفرامل للتوقف':'ثبّت المنتصف • الفرامل للتوقف';
   if(tips&&m)setMsg(m,6);else if(!tips&&!GM.msg.startsWith('!'))$('msg').classList.add('hide');
@@ -1203,7 +1203,7 @@ function buildSetup(){
 function buildSettings(){
   opts('qRow',[['norm','عادية (أخف)'],['high','عالية']],S.q,v=>{S.q=v;saveS();applyQuality()});
   opts('assRow',[[true,'مساعد الطيران: يعمل'],[false,'مساعد الطيران: متوقف']],S.assist,v=>{S.assist=v;saveS();if(F)F.ctl.assist=v});
-  opts('invRow',[[false,'العصا: اسحب لأسفل = أنف لأعلى'],[true,'العصا: اسحب لأعلى = أنف لأعلى']],S.invY,v=>{S.invY=v;saveS()});
+  opts('invRow',[[false,'العصا: لأسفل = نزول • لأعلى = صعود'],[true,'العصا: لأسفل = صعود • لأعلى = نزول']],S.invY,v=>{S.invY=v;saveS()});
   opts('senRow',[[.7,'حساسية منخفضة'],[1,'عادية'],[1.4,'عالية']],S.sens,v=>{S.sens=v;saveS()});
   opts('volRow',[[1,'الصوت يعمل'],[.5,'نصف'],[0,'كتم']],S.vol,v=>{S.vol=v;saveS();audioVol()});
   opts('tipRow',[[true,'إرشادات الطيران'],[false,'بدون إرشادات']],S.tips,v=>{S.tips=v;saveS()});
@@ -1217,10 +1217,10 @@ function adaptRes(dt){const q=QUAL[S.q]||QUAL.norm;if(window.__noadapt||q.low!==
   const base=Math.min(devicePixelRatio||1,q.pr);let np=curPR;if(fps<28)np=Math.max(q.pmin,curPR-.12);else if(fps>56)np=Math.min(base,curPR+.06);
   if(Math.abs(np-curPR)>.01){curPR=np;renderer.setPixelRatio(curPR);renderer.setSize(innerWidth,innerHeight,false)}}
 const HELP=`<b>الهدف:</b> أقلع من مطار، حلّق، واهبط في مطار الوجهة.<br>
-<b>على الموبايل:</b> المانع (الشريط الأيسر) للقوة • العصا الدائرية يمين الشاشة: اسحب لأسفل لرفع الأنف ولأعلى لخفضه، يميناً/يساراً للميلان • أزرار الدفة بجانب المانع • الفرامل • العجلات والفلاب والسبويلر • اسحب في وسط الشاشة لتدوير الكاميرا.<br>
-<b>الإقلاع:</b> المانع 100%، حافظ على المنتصف بالدفة، عند سرعة الإقلاع اسحب العصا برفق، ارفع العجلات ثم الفلاب.<br>
+<b>على الموبايل:</b> المانع (الشريط الأيسر) للقوة • العصا الدائرية يمين الشاشة: ادفع لأعلى للصعود ولأسفل للنزول، يميناً/يساراً للميلان • أزرار الدفة بجانب المانع • الفرامل • العجلات والفلاب والسبويلر • اسحب في وسط الشاشة لتدوير الكاميرا.<br>
+<b>الإقلاع:</b> المانع 100%، حافظ على المنتصف بالدفة، عند سرعة الإقلاع ادفع العصا لأعلى برفق، ارفع العجلات ثم الفلاب.<br>
 <b>الطيار الآلي:</b> يثبّت الارتفاع والاتجاه والسرعة. اضبطها من الأزرار.<br>
-<b>الهبوط:</b> أنزل العجلات والفلاب، اتبع الماسة الوردية، أضواء PAPI (4 أضواء: ابقَ على أبيضين وأحمرين)، اسحب قليلاً قبل الملامسة، ثم الفرامل.<br>
+<b>الهبوط:</b> أنزل العجلات والفلاب، اتبع الماسة الوردية، أضواء PAPI (4 أضواء: ابقَ على أبيضين وأحمرين)، ارفع الأنف قليلاً قبل الملامسة، ثم الفرامل.<br>
 <b>كيبورد (كمبيوتر):</b> الأسهم للعصا (↑ ينزل الأنف) • W/S المانع • A/D الدفة • Space فرامل • G عجلات • F/V فلاب • X سبويلر • P طيار آلي • R/F ارتفاع • J/L اتجاه • I/K سرعة • C كاميرا • T تسريع الوقت • Esc إيقاف.<br>
 <b>ملاحظة:</b> الخريطة خيالية بأسماء مطارات حقيقية، والطيران مبسّط ليكون ممتعاً وليس محاكاة احترافية.`;
 // ---- touch controls ----
@@ -1233,14 +1233,14 @@ function bindControls(){
   const up=e=>{if(IN.thrId===e.pointerId)IN.thrId=null};thr.addEventListener('pointerup',up);thr.addEventListener('pointercancel',up);
   const st=$('stick'),k=st.querySelector('.k');
   const stSet=e=>{const r=st.getBoundingClientRect();const cx=r.left+r.width/2,cy=r.top+r.height/2;let dx=(e.clientX-cx)/(r.width/2),dy=(e.clientY-cy)/(r.height/2);const m=Math.hypot(dx,dy);if(m>1){dx/=m;dy/=m}
-    k.style.transform='translate('+(dx*44)+'px,'+(dy*44)+'px)';const dz=v=>Math.abs(v)<.12?0:v;IN.roll=clamp(dz(dx)*1.15*S.sens,-1,1);IN.pitch=clamp(dz(dy)*(S.invY?-1:1)*1.15*S.sens,-1,1)};
+    k.style.transform='translate('+(dx*44)+'px,'+(dy*44)+'px)';const dz=v=>Math.abs(v)<.12?0:v;IN.roll=clamp(dz(dx)*1.15*S.sens,-1,1);IN.pitch=clamp(dz(dy)*(S.invY?1:-1)*1.15*S.sens,-1,1)};
   st.addEventListener('pointerdown',e=>{st.setPointerCapture(e.pointerId);IN.stickId=e.pointerId;stSet(e)});
   st.addEventListener('pointermove',e=>{if(IN.stickId===e.pointerId)stSet(e)});
   const su=e=>{if(IN.stickId===e.pointerId){IN.stickId=null;IN.roll=0;IN.pitch=0;k.style.transform='translate(0,0)'}};st.addEventListener('pointerup',su);st.addEventListener('pointercancel',su);
   const hold=(id,on,off)=>{const b=$(id);b.addEventListener('pointerdown',e=>{b.setPointerCapture(e.pointerId);on();b.classList.add('on')});const o=e=>{off();b.classList.remove('on')};b.addEventListener('pointerup',o);b.addEventListener('pointercancel',o)};
   hold('rudL',()=>IN.yaw=-1,()=>IN.yaw=0);hold('rudR',()=>IN.yaw=1,()=>IN.yaw=0);hold('brk',()=>IN.brake=1,()=>IN.brake=0);
   const tap=(id,fn)=>$(id).addEventListener('pointerdown',e=>{e.preventDefault();fn()});
-  tap('bGear',toggleGear);tap('bFlU',()=>flaps(1));tap('bFlD',()=>flaps(-1));tap('bSpoil',toggleSpoil);tap('bAP',toggleAP);tap('bCam',camNext);tap('bWarp',warpNext);tap('bNav',toggleNav);tap('warpI',()=>{GM.warpMode=GM.warpMode===0?1:0;const bw=$('bWarp');if(bw)bw.textContent=GM.warpMode===0?'سرعة: تلقائي':'سرعة: عادية'});tap('bLandBig',toggleNav);tap('bGearS',toggleGear);tap('bMore',()=>document.body.classList.toggle('more'));tap('bTO',()=>{if(GM.landed){GM.landed=false;GM.taxi=false;GM.ended=false;GM.airborne=false;GM.touch=null;F.touch=null;GM.arrived=false;GM.cruiseSet=false;F.ctl.spoiler=0;if(F.la){F.la.on=false;F.la.roll=false;F.la.act=false}F.ap.nav=false;F.ap.on=false}IN.thr=1;F.ctl.thr=1;if(F.onGround)setMsg('إقلاع! الطائرة هترفع لوحدها',4)});tap('bNew',()=>endFlight(false));tap('bLand',toggleLand);tap('pause',()=>setMode('pause'));
+  tap('bGear',toggleGear);tap('bFlU',()=>flaps(1));tap('bFlD',()=>flaps(-1));tap('bSpoil',toggleSpoil);tap('bAP',toggleAP);tap('bCam',camNext);tap('bWarp',warpNext);tap('bNav',toggleNav);tap('warpI',()=>{GM.warpMode=GM.warpMode===0?1:0;const bw=$('bWarp');if(bw)bw.textContent=GM.warpMode===0?'سرعة: تلقائي':'سرعة: عادية'});tap('bLandBig',toggleNav);tap('bGearS',toggleGear);tap('bMore',()=>document.body.classList.toggle('more'));tap('bTO',()=>{if(GM.landed){GM.landed=false;GM.taxi=false;GM.ended=false;GM.airborne=false;GM.touch=null;F.touch=null;GM.arrived=false;GM.cruiseSet=false;F.ctl.spoiler=0;if(F.la){F.la.on=false;F.la.roll=false;F.la.act=false}F.ap.nav=false;F.ap.on=false}IN.thr=1;F.ctl.thr=1;setThrKnob(1);if(F.onGround)setMsg('إقلاع! ادفع العصا لأعلى عند السرعة لترفع',4)});tap('bNew',()=>endFlight(false));tap('bLand',toggleLand);tap('pause',()=>setMode('pause'));
   tap('apAU',()=>apAdj('alt',150));tap('apAD',()=>apAdj('alt',-150));tap('apHL',()=>apAdj('hdg',-5));tap('apHR',()=>apAdj('hdg',5));tap('apSU',()=>apAdj('spd',5));tap('apSD',()=>apAdj('spd',-5));
   // camera look drag on canvas area
   const cv=$('cv');
@@ -1256,7 +1256,7 @@ function bindControls(){
   addEventListener('keyup',e=>{keys[e.code]=false});
 }
 function kbUpdate(dt){
-  if(IN.stickId==null){const inv=S.invY?-1:1;let p=0,r=0;if(keys.ArrowUp)p-=1;if(keys.ArrowDown)p+=1;if(keys.ArrowLeft)r-=1;if(keys.ArrowRight)r+=1;p*=inv;
+  if(IN.stickId==null){const inv=S.invY?1:-1;let p=0,r=0;if(keys.ArrowUp)p-=1;if(keys.ArrowDown)p+=1;if(keys.ArrowLeft)r-=1;if(keys.ArrowRight)r+=1;p*=inv;
     IN.kp=(IN.kp||0)+(p-(IN.kp||0))*Math.min(1,dt*6);IN.kr=(IN.kr||0)+(r-(IN.kr||0))*Math.min(1,dt*6);if(p||r||Math.abs(IN.kp)>.02||Math.abs(IN.kr)>.02){IN.pitch=IN.kp*S.sens;IN.roll=IN.kr*S.sens}else if(IN.stickId==null&&!(IN.pitch&&false)){if(keys._k){IN.pitch=0;IN.roll=0}}
     keys._k=!!(p||r)}
   if(keys.KeyA)IN.yaw=-1;else if(keys.KeyD)IN.yaw=1;else if(IN.rudId==null&&!(IN._yawTouch)&&keys._y){IN.yaw=0}
@@ -1333,7 +1333,7 @@ function hudUpdate(dt){
    if(show&&ai.back){const rb=wrap180(Math.atan2(ai.tx-F.pos.x,-(ai.tz-F.pos.z))*R2D-st.hdg);cu.innerHTML='<div class="y">'+(ai.passed?'↩ فات المدرج':'اتجه للمدرج')+'</div><div class="y">'+(Math.abs(rb)<12?'ثابت ✓':(rb>0?'➡ لفّ يميناً':'⬅ لفّ يساراً'))+'</div><div style="font-size:12px;opacity:.8">'+(Math.hypot(ai.tx-F.pos.x,ai.tz-F.pos.z)/1000).toFixed(1)+' كم للمدرج</div>'}
    else if(show){const g=ai.gsDev,l=ai.lat,v=st.ias,vt=F.la&&F.la.vapp?F.la.vapp:F.s.vs*1.3,agl=st.agl;
     const row=(c,tx)=>'<div class="'+c+'">'+tx+'</div>';let s='';
-    if(agl<28)s=row('g','اسحب العصا برفق ✋')+row(Math.abs(l)<25?'g':'y',Math.abs(l)<25?'على المدرج ✓':(l>0?'⬅ يسار':'➡ يمين'));
+    if(agl<28)s=row('g','ارفع الأنف برفق ✋')+row(Math.abs(l)<25?'g':'y',Math.abs(l)<25?'على المدرج ✓':(l>0?'⬅ يسار':'➡ يمين'));
     else{s+=row(Math.abs(g)<.6?'g':'y',Math.abs(g)<.6?'النزول ✓':(g>0?'⬇ أنزل':'⬆ ارفع'));
      s+=row(Math.abs(ai.locDev)<.8?'g':'y',Math.abs(ai.locDev)<.8?'المحور ✓':(l>0?'⬅ يسار':'➡ يمين'));
      s+=row(Math.abs(v-vt)<6?'g':'y',Math.abs(v-vt)<6?'السرعة ✓':(v>vt?'خفّف المانع':'زِد المانع'))}
@@ -1353,7 +1353,7 @@ function hudUpdate(dt){
   const ai=GM.ai;const g=$('gsw'),l=$('locw');const sh=ai&&ai.ok&&!F.onGround;g.classList.toggle('hide',!sh);l.classList.toggle('hide',!sh);
   if(sh){g.firstChild.style.top=(50+clamp(-ai.gsDev/1.5,-1,1)*44)+'px';l.firstChild.style.left=(52+clamp(ai.locDev/2.5,-1,1)*46)+'px'}
   const gsF=GM.msgT-=0.1;if(GM.msgT<=0&&GM.msg){GM.msg='';$('msg').classList.add('hide')}
-  $('dbg').textContent='v1.1.12 '+(GM.fps||0)+'fps';
+  $('dbg').textContent='v1.1.13 '+(GM.fps||0)+'fps';
 }
 // ---- audio ----
 const AU={ctx:null};
