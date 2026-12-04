@@ -16,6 +16,20 @@ button.go{background:#fcd34d;color:#2a1c00;border-color:#fff}
 .box{background:#0b1450;border:1px solid #7c93ff;border-radius:12px;padding:10px 14px;margin:8px 0;font-size:16px;line-height:1.7}
 .bars{display:flex;gap:8px;align-items:flex-end;height:100px;margin-top:6px}.bars div{min-height:36px;flex:1;background:#fcd34d;color:#2a1c00;text-align:center;font-weight:700;border-radius:6px 6px 0 0;font-size:14px;position:relative}
 .big{font-size:44px;text-align:center;font-weight:800;color:#fcd34d;margin:10px 0}.c{text-align:center}.hide{display:none}
+/* mobile-landscape menu fix */
+@media (max-height:420px){
+body{font-size:15px}
+.wrap{padding:max(4px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) 24px max(10px,env(safe-area-inset-left))}
+.logo{width:56px;height:56px;font-size:28px;margin:4px auto}
+h1{font-size:20px;margin:4px 0}.sub{margin-bottom:6px;font-size:14px}
+button{padding:7px;font-size:16px;margin:4px 0}
+.hd{padding:3px 0 0}.top{font-size:14px}
+.ll{margin:4px 0}.ll button{padding:5px 4px;font-size:14px}
+.q,.q{min-height:0;padding:7px 10px;margin:5px 0;font-size:16px!important;line-height:1.4}
+#opts{display:grid;grid-template-columns:1fr 1fr;gap:0 8px}
+.opt{padding-right:14px;font-size:15px}
+.lad div{padding:3px 12px;font-size:14px}
+}
 </style></head><body><div class="wrap">
 <div id="home"><div class="logo">💰</div><h1>مين هيكسب المليون؟</h1><div class="sub">15 سؤال ثقافة عامة وتاريخ وجغرافيا. 3 وسائل مساعدة. نقط الأمان عند السؤال 5 و10 (فلوس لعبة بس 😄)</div>
 <div class="c sub" id="best"></div><button class="go" onclick="start()">▶ ابدأ اللعب</button>
