@@ -68,6 +68,21 @@ h2{margin:0 0 8px;font-size:22px}
 .help{max-width:560px;text-align:right;font-size:14px;line-height:1.8}
 .help b{color:#8fc4ff}
 @media (max-height:420px){#adi{width:92px;height:92px}#pfd .pbox b{font-size:16px}h1{font-size:26px}.btn{padding:9px 16px;font-size:15px}.card{padding:6px 10px}}
+
+/* 1.1.4 simple UI */
+#adi,#nav,#mm,#sys,#lg,#pfd .pbox:nth-child(2),#pfd .pbox:nth-child(4){display:none!important}
+body.more #sys{display:block!important}
+#btns,#btns2,#apPanel,#rudL,#rudR,#brk{display:none}body.more #rudL,body.more #rudR,body.more #brk{display:block}
+body.more #btns{display:grid}body.more #bGearS{display:none!important}body.more #btns2{display:flex}
+#btns2{top:56px}
+#btns .tb,#btns2 .tb{pointer-events:auto}
+#bGearS{position:absolute;right:178px;bottom:16px;min-width:78px;height:54px;font-size:15px}
+#bMore{position:absolute;left:50%;margin-left:228px;top:6px;min-width:44px;width:44px;height:36px}
+#bTO,#bLandBig{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);min-width:150px;height:64px;font-size:22px;border-radius:18px;background:#1f7a3add;border-color:#9fffb8}
+#bLandBig.on{background:#c0392bdd;border-color:#ffb0a0}
+#pfd .pbox b{font-size:24px}
+#msg{top:50px;font-size:16px}
+#sMenu #mPlay{font-size:24px;padding:16px 46px}
 </style></head><body>
 <canvas id="cv"></canvas>
 <div id="hud" class="hide">
@@ -82,12 +97,12 @@ h2{margin:0 0 8px;font-size:22px}
  <button class="tb" id="brk">فرامل</button>
  <div id="stick"><div class="k"></div></div>
  <div id="btns"><button class="tb" id="bGear">العجلات</button><button class="tb" id="bFlU">فلاب +</button><button class="tb" id="bFlD">فلاب −</button><button class="tb" id="bSpoil">سبويلر</button></div>
- <div id="btns2"><button class="tb" id="bAP">طيار آلي</button><button class="tb" id="bCam">الكاميرا</button><button class="tb" id="bWarp">سرعة: تلقائي</button><button class="tb" id="bNav">ملاحة</button><button class="tb" id="bLand">هبوط</button></div>
- <button class="tb" id="pause">❚❚</button>
+ <div id="btns2"><button class="tb" id="bAP">طيار آلي</button><button class="tb" id="bCam">الكاميرا</button><button class="tb" id="bWarp">سرعة: تلقائي</button><button class="tb" id="bNav">هبّطني</button><button class="tb" id="bLand">مساعد الهبوط</button></div>
+ <button class="tb" id="pause">❚❚</button><button class="tb" id="bMore">⋯</button><button class="tb" id="bTO">إقلاع ✈</button><button class="tb" id="bLandBig">هبّطني ⬇</button><button class="tb" id="bGearS">العجلات</button>
  <div id="apPanel" class="hide"><button class="tb" id="apAU">▲ ارتفاع</button><button class="tb" id="apAD">▼ ارتفاع</button><div id="apInfo"></div><button class="tb" id="apHL">◀ اتجاه</button><button class="tb" id="apHR">اتجاه ▶</button><button class="tb" id="apSU">+ سرعة</button><button class="tb" id="apSD">− سرعة</button></div>
 </div>
 <div id="sMenu" class="scr"><h1>✈ طيّار</h1><div class="sub">محاكي طيران مدني • أقلع، طِر، واهبط بين المطارات</div>
- <button class="btn" id="mPlay">ابدأ رحلة جديدة</button><button class="btn sec" id="mSet">الإعدادات</button><button class="btn sec" id="mHelp">طريقة اللعب</button><div class="sub" style="margin-top:12px">الإصدار 1.1.3 • الخريطة خيالية وليست جغرافيا حقيقية</div></div>
+ <button class="btn" id="mPlay">▶ العب الآن</button><button class="btn sec" id="mSet">الإعدادات</button><button class="btn sec" id="mSetup">اختر الطائرة والرحلة</button><button class="btn sec" id="mHelp">طريقة اللعب</button><div class="sub" style="margin-top:12px">الإصدار 1.1.4 • الخريطة خيالية وليست جغرافيا حقيقية</div></div>
 <div id="sSetup" class="scr hide"><h2>جهّز رحلتك</h2>
  <div class="row" style="align-items:stretch">
   <div class="card" style="min-width:260px"><h3>الطائرة</h3><div class="row"><button class="btn sm sec" id="acPrev">◀</button><div style="text-align:center;min-width:190px"><div id="acName"></div><div class="stat" id="acStat"></div></div><button class="btn sm sec" id="acNext">▶</button></div><div class="row" id="livRow"></div></div>
@@ -701,7 +716,7 @@ class Flight{
       c.thr=LA.thr}
     if(LA&&LA.on&&this.onGround&&LA.roll){if(Math.abs(c.yaw)<.1)yawIn=LA.yaw;c.thr=0}}
     if(c.assist&&!this.onGround){const pd=st.pitchR*R2D;const lim=(s.jet?18:s.kind==='light'?12:18);if(pd>lim)pitchIn=Math.min(pitchIn*clamp(1-(pd-lim)/5,0,1),-clamp((pd-lim-2)/6,0,1)*.9);else if(pd<-18)pitchIn=Math.max(pitchIn*clamp(1-(-18-pd)/5,0,1),clamp((-18-pd-2)/6,0,1)*.9)}
-    this.yawEff=yawIn;
+    if(this.levelT>0){this.levelT-=dt;if(!this.onGround||this.wowAny)rollIn=clamp(-st.bank*.08,-1,1)}this.yawEff=yawIn;
     // moment-like rate targets
     const trimA=s.CL0*.3/s.CLa+.03;
     const stab=-(alpha-trimA-(flCL*.05))*(1.6)*eff2;
@@ -797,7 +812,7 @@ class Flight{
     const e=target-gam;return clamp(e*5,-1,1)*.9}
   angWorld(){return this.w.clone().applyQuaternion(this.q)}
   hardPoints(){const s=this.s;const R=s.R;const wg=s.wing;return[[0,-R*.95,-s.len*.3,'اصطدام بالجسم'],[0,-R*(1-.4*(1-s.tailR))+R*s.upsweep*.16,(1-s.tailF*.6-.5)*s.len,'ضرب الذيل'],[-(s.R*.7+wg.half),wg.y+wg.rise-.2,wg.z+wg.sweep+wg.tipC*.5,'ملامسة جناح'],[(s.R*.7+wg.half),wg.y+wg.rise-.2,wg.z+wg.sweep+wg.tipC*.5,'ملامسة جناح'],[0,0,-s.len/2,'اصطدام بالأنف']]}
-  crash(why){if(this.crashed)return;if(this.time<6)return;this.crashed=true;this.crashWhy=why;this.thr=0;this.ctl.thr=0}
+  crash(why){if(this.time<6)return;this.roughMsg='هبوط خشن • كمّل الطيران';this.levelT=2.5;if(this.pos.y<-3){this.pos.y=150;this.vel.y=0;this.w.set(0,0,0);this.roughMsg='وقعنا على الماء؟ رجّعناك للجو';return}if(this.vel.y<0)this.vel.y=Math.abs(this.vel.y)*.25;this.vel.x*=.9;this.vel.z*=.9}
   onRunway(x,z){return !!this.rwyInfo(x,z)}
   rwyInfo(x,z){for(const a of AIRPORTS){const dx=x-a.x,dz=z-a.z;if(dx*dx+dz*dz>16e6)continue;const f=rwyFrame(a);const u=dx*f.fx+dz*f.fz;const v=dx*Math.cos(a.hdg*D2R)+dz*Math.sin(a.hdg*D2R);
       const onTaxi=Math.abs(v-(a.wid/2+170))<12&&Math.abs(u)<a.len/2+120;const apron=Math.abs(v-(a.wid/2+370))<185&&Math.abs(u)<640;const conn=(Math.abs(v-(a.wid/2+85))<100&&(Math.abs(u+a.len/2-300)<12||Math.abs(u)<12||Math.abs(u-a.len/2+300)<12));
@@ -854,7 +869,7 @@ function effWarp(){if(!F||F.crashed||F.stall>.3)return 1;
   if(agl<500||dd<14000)return 1;return GM.warpMode}
 function etaMin(){const st=F.state();const dd=GM.dd||dist2(F.pos,AIRPORTS[GM.dest]);const hs=Math.max(st.hs,F.s.cruise*.6);let t=0;const Z=GM.warpMode===0?[[45000,1e9,12],[28000,45000,6],[16000,28000,3],[9800,16000,2],[0,9800,1]]:[[0,1e9,GM.warpMode]];for(const z of Z){const part=clamp(dd,z[0],z[1])-z[0];t+=part/hs/z[2]}return t/60}
 function startFlight(opts){
-  Object.assign(S,opts||{});saveS();GM.navAuto=false;GM.arrived=false;
+  Object.assign(S,opts||{});saveS();GM.navAuto=false;GM.arrived=false;GM.airborne=(S.start==='air');GM.cruiseSet=false;
   const spec=AC[S.ac],liv=LIVERIES[S.liv%LIVERIES.length];
   if(acObj){scene.remove(acObj)}
   acObj=buildAircraft(spec,liv);scene.add(acObj);
@@ -963,7 +978,7 @@ function landUpdate(dt){
   const st=F.state(),sp=F.s;
   let ai=approachInfo();let near=!GM.landed&&!F.crashed&&ai.along<15000&&ai.along>0&&Math.abs(ai.lat)<ai.along*.5+400;
   if(LA.lat&&!F.onGround&&!GM.landed&&LA.r){const r=LA.r,dx=F.pos.x-r.tdx,dz=F.pos.z-r.tdz;const along=-(dx*r.fx+dz*r.fz),lat=dx*Math.cos(r.hdg*D2R)+dz*Math.sin(r.hdg*D2R);
-    if(along<400&&along>-1800&&Math.abs(lat)<80){ai=Object.assign({},ai,{ok:true,along,lat,r,hdg:r.hdg,sg:ai.sg,gsDev:0,locDev:0,late:true});near=true}else if(along<=-1800)LA.lat=false}
+    if(along<400&&along>-3500&&Math.abs(lat)<260){ai=Object.assign({},ai,{ok:true,along,lat,r,hdg:r.hdg,sg:ai.sg,gsDev:0,locDev:0,late:true});near=true}else if(along<=-3500)LA.lat=false}
   if(guideGrp){guideGrp.visible=!!(LA.on&&near&&!F.onGround)}
   if(near&&LA.on){ensureGuide(Object.assign({a:AIRPORTS[GM.dest]},ai.r),GM.dest+':'+ai.sg);if(guideGrp)guideGrp.visible=!F.onGround}
   if(!LA.on)return;
@@ -974,21 +989,24 @@ function landUpdate(dt){
   if(!ai.late&&!LA.lat&&(ai.along>15000||agl>2200||ai.gsDev>6))return; // too high/far: assist waits
   LA.r=ai.r;LA.act=true;LA.lat=true;
   // lateral
-  LA.latI=clamp((LA.latI||0)+(ai.late?0:ai.lat)*dt*.004,-8,8);const lr=LA.pLat==null||ai.late?0:(ai.lat-LA.pLat)/Math.max(dt,1e-3);LA.pLat=ai.lat;LA.lrs=(LA.lrs||0)*.9+lr*.1;const trk=Math.atan2(LA.lrs,Math.max(st.V,30))*R2D;const th=ai.hdg-clamp(ai.locDev*5+trk*1.6,-14,14)-LA.latI-(ai.late?clamp(ai.lat*.05,-3,3):0);const mb=agl<25?2:(agl<120?9:22);LA.bank=clamp(wrap180(th-st.hdg)*.8,-mb,mb);
+  LA.latI=clamp((LA.latI||0)+(ai.late?0:ai.lat)*dt*.004,-8,8);const lr=LA.pLat==null||ai.late?0:(ai.lat-LA.pLat)/Math.max(dt,1e-3);LA.pLat=ai.lat;LA.lrs=(LA.lrs||0)*.9+lr*.1;const trk=Math.atan2(LA.lrs,Math.max(st.V,30))*R2D;const th=ai.hdg-clamp(ai.locDev*5+trk*1.6,-14,14)-LA.latI-(ai.late?clamp(ai.lat*.09,-7,7):0);const mb=agl<25?(Math.abs(ai.lat)>6?6:3):(agl<120?9:22);LA.bank=clamp(wrap180(th-st.hdg)*.8,-mb,mb);
   // vertical: 3 deg glide, correct by deviation, flare near ground
   const flareH=sp.kind==='light'?14:(sp.id==='b777'?36:30);
   let gam=-.0524-clamp(ai.gsDev*.02,-.035,.04);
   const vapp=sp.vs*1.3;
-  if(agl<flareH){const k=clamp(agl/flareH,0,1);const sinkT=-(.3+k*Math.max(0,V*.0524-.3));gam=sinkT/Math.max(V,20)}
-  LA.gam=gam;LA.flare=agl<flareH;
+  if(agl<flareH){const k=clamp(agl/flareH,0,1);LA.fT=(LA.fT||0)+dt;const force=Math.min(1.6,Math.max(0,LA.fT-1.5)*.25+(ai.along<0?Math.min(.8,-ai.along/1500):0));const sinkT=-(.3+k*Math.max(0,V*.0524-.3)+force);gam=sinkT/Math.max(V,20)}
+  LA.gam=gam;LA.flare=agl<flareH;if(!LA.flare)LA.fT=0;
   // speed
   const e=vapp-V;LA.thrI=clamp((LA.thrI==null?F.thr:LA.thrI)+clamp(e*.03,-.15,.15)*dt,0,1);
-  LA.thr=agl<(sp.kind==='light'?3:5)?0:LA.thrI;LA.vapp=vapp;
+  LA.thr=(agl<(sp.kind==='light'?3:5)||(LA.flare&&LA.fT>1.5))?0:LA.thrI;LA.vapp=vapp;
   // auto gear/flaps on final
   if(ai.along<9000&&F.gearPos<.5&&!sp.noGear&&F.ctl.gear===0)toggleGear();
   const fm=Math.min(3,sp.flaps.length-1);if(ai.along<7500&&F.ctl.flaps<Math.ceil(fm/2))F.ctl.flaps=Math.ceil(fm/2);if(ai.along<5000&&F.ctl.flaps<fm)F.ctl.flaps=fm}
 const LAY1=-.008,LAY2=-.04;
 function phaseUpdate(dt){
+  if(!F.onGround&&!GM.cruiseSet&&F.state().agl>450&&!GM.landed&&!F.ap.on){GM.cruiseSet=true;IN.thr=.8;F.ctl.thr=.8;setThrKnob(.8)}
+  if(F.onGround&&GM.cruiseSet&&!GM.landed)GM.cruiseSet=false;
+  if(F.roughMsg){setMsg(F.roughMsg,4);F.roughMsg=''}
   navUpdate();landUpdate(dt);
   const st=F.state();const spec=F.s;const d=AIRPORTS[GM.dest];const dd=dist2(F.pos,d);GM.dd=dd;
   GM.stat.maxAlt=Math.max(GM.stat.maxAlt,st.alt);GM.stat.t+=dt;
@@ -1001,7 +1019,7 @@ function phaseUpdate(dt){
   else if(!F.onGround&&agl>350&&F.ctl.flaps>0&&st.vs>0)m='اسحب الفلاب بالكامل';
   GM.dep=GM.dep;
   if(!F.onGround&&F.ctl.assist&&!GM.landed&&dd>12000){GM.cfgT=(GM.cfgT||0)+dt;if(agl>110&&st.vs>1&&F.ctl.gear===1&&!spec.noGear&&F.gearPos>.9)toggleGear();if(agl>350&&F.ctl.flaps>0&&GM.cfgT>3){GM.cfgT=0;F.ctl.flaps--}}
-  if(!F.onGround&&!GM.navAuto&&S.autonav!==false&&!F.ap.on&&agl>300&&dd>20000&&st.vs>-3){GM.navAuto=true;toggleNav();setMsg('الملاحة التلقائية شغّالة: الطيار الآلي هيوصّلك ويهبّط • اضغط «ملاحة» للإيقاف',7)}
+  if(!F.onGround&&!GM.navAuto&&S.autonav===true&&!F.ap.on&&agl>300&&dd>20000&&st.vs>-3){GM.navAuto=true;toggleNav();setMsg('الملاحة التلقائية شغّالة: الطيار الآلي هيوصّلك ويهبّط • اضغط «ملاحة» للإيقاف',7)}
   if(!F.onGround&&dd>35000&&agl>400&&!F.ap.on&&!m)m='اضغط «ملاحة» ليطير الطيار الآلي للوجهة تلقائياً • '+d.name+' '+(dd/1000).toFixed(0)+' كم';
   if(!F.onGround&&dd<30000&&dd>9000&&!m&&!GM.landed)m='اقتربت من '+d.name+'. ابدأ النزول وخفف المانع وأخفض السرعة';
   if(!F.onGround&&!GM.landed&&!m){const cr=cruiseTarget(),tod=todDist();
@@ -1026,6 +1044,7 @@ function phaseUpdate(dt){
   else if(st.ias>spec.vne*.98)w='سرعة زائدة';
   GM.warn=w;const we=$('warn');if(w){we.textContent=w;we.classList.remove('hide')}else we.classList.add('hide');
   // landing evaluation
+  if(!F.onGround&&F.state().agl>60)GM.airborne=true;if(F.touch&&!GM.airborne&&!GM.landed)F.touch=null;
   if(F.touch&&!GM.landed&&!F.crashed){GM.landed=true;GM.landedT=GM.stat.t;GM.touch=F.touch}
   if(GM.landed&&F.onGround&&st.V<2.5&&GM.stat.t-GM.landedT>2&&!GM.ended)endFlight(false);
   if(F.crashed&&!GM.ended){GM.crashT=(GM.crashT||0)+dt;if(GM.crashT>2.2){GM.crashT=0;endFlight(true)}}
@@ -1111,7 +1130,7 @@ function bindControls(){
   const hold=(id,on,off)=>{const b=$(id);b.addEventListener('pointerdown',e=>{b.setPointerCapture(e.pointerId);on();b.classList.add('on')});const o=e=>{off();b.classList.remove('on')};b.addEventListener('pointerup',o);b.addEventListener('pointercancel',o)};
   hold('rudL',()=>IN.yaw=-1,()=>IN.yaw=0);hold('rudR',()=>IN.yaw=1,()=>IN.yaw=0);hold('brk',()=>IN.brake=1,()=>IN.brake=0);
   const tap=(id,fn)=>$(id).addEventListener('pointerdown',e=>{e.preventDefault();fn()});
-  tap('bGear',toggleGear);tap('bFlU',()=>flaps(1));tap('bFlD',()=>flaps(-1));tap('bSpoil',toggleSpoil);tap('bAP',toggleAP);tap('bCam',camNext);tap('bWarp',warpNext);tap('bNav',toggleNav);tap('bLand',toggleLand);tap('pause',()=>setMode('pause'));
+  tap('bGear',toggleGear);tap('bFlU',()=>flaps(1));tap('bFlD',()=>flaps(-1));tap('bSpoil',toggleSpoil);tap('bAP',toggleAP);tap('bCam',camNext);tap('bWarp',warpNext);tap('bNav',toggleNav);tap('bLandBig',toggleNav);tap('bGearS',toggleGear);tap('bMore',()=>document.body.classList.toggle('more'));tap('bTO',()=>{IN.thr=1;F.ctl.thr=1;if(F.onGround)setMsg('إقلاع! الطائرة هترفع لوحدها',4)});tap('bLand',toggleLand);tap('pause',()=>setMode('pause'));
   tap('apAU',()=>apAdj('alt',150));tap('apAD',()=>apAdj('alt',-150));tap('apHL',()=>apAdj('hdg',-5));tap('apHR',()=>apAdj('hdg',5));tap('apSU',()=>apAdj('spd',5));tap('apSD',()=>apAdj('spd',-5));
   // camera look drag on canvas area
   const cv=$('cv');
@@ -1159,7 +1178,7 @@ function drawLand(st){const cv=$('lg');if(!cv)return;const ai=GM.ai;const show=F
   const skf=sk*196.85;x.fillStyle=skf<(F.s.kind==='light'?650:1000)?'#6dff8a':'#ff7a5a';x.fillText('هبوط '+Math.round(skf/10)*10+' قدم/د',292,120);
   x.fillStyle='#fff';x.font='bold 18px sans-serif';x.fillText((F.la&&F.la.on?'مساعد مفعّل':'يدوي')+' • '+(ai.along/1000).toFixed(1)+' كم',292,152)}
 function toggleLand(){if(!F)return;F.la.on=!F.la.on;S.land=F.la.on;saveS();setMsg(F.la.on?'مساعد الهبوط شغّال: يتولى النزول والتسوية عند الاقتراب':'مساعد الهبوط متوقف: الهبوط يدوي',4)}
-function toggleNav(){if(!F)return;if(F.onGround){setMsg('!الملاحة تعمل بعد الإقلاع',3);return}if(!F.ap.on)toggleAP();F.ap.nav=!F.ap.nav;setMsg(F.ap.nav?'الطيار الآلي يطير للوجهة تلقائياً. اضغط ملاحة للإيقاف':'تم إيقاف الملاحة التلقائية',4)}
+function toggleNav(){if(!F)return;if(F.onGround){setMsg('!الملاحة تعمل بعد الإقلاع',3);return}if(!F.ap.on)toggleAP();F.ap.nav=!F.ap.nav;if(F.ap.nav){F.la.on=true;S.land=true}setMsg(F.ap.nav?'تمام! الطيار يوصّلك ويهبّط. اضغط «هبّطني» للإلغاء في أي وقت':'تم إيقاف الملاحة التلقائية',4)}
 // ---- HUD ----
 let hudT=0;
 function drawADI(st){
@@ -1203,12 +1222,12 @@ function hudUpdate(dt){
   const led=(on,t,c)=>'<span class="led '+(on?(c||'on'):'')+'"></span>'+t;
   const sp=F.s;
   $('sys').innerHTML=led(F.gearPos>.95,'العجلات',F.gearPos>.05&&F.gearPos<.95?'amb':'on')+(sp.noGear?' (ثابتة)':'')+'<br>فلاب '+F.ctl.flaps+'/'+(sp.flaps.length-1)+'<br>'+led(IN.brake>0,'فرامل','amb')+(sp.spoiler?'<br>'+led(F.ctl.spoiler,'سبويلر','amb'):'')+'<br>'+led(F.ap.on,'طيار آلي','on')+'<br>'+led(F.ctl.assist,'مساعد','on')+'<br>'+(GM.warp>1?'<span style="color:#ffb02e">تسريع ×'+GM.warp+(GM.warpMode===0?' (تلقائي)':'')+'</span>':'');
-  $('bGear').classList.toggle('on',F.ctl.gear===1&&!sp.noGear);$('bSpoil').classList.toggle('on',!!F.ctl.spoiler);$('bAP').classList.toggle('on',F.ap.on);$('bNav').classList.toggle('on',!!F.ap.nav);$('bLand').classList.toggle('on',!!F.la.on);drawLand(st);
+  $('bGear').classList.toggle('on',F.ctl.gear===1&&!sp.noGear);$('bSpoil').classList.toggle('on',!!F.ctl.spoiler);$('bAP').classList.toggle('on',F.ap.on);$('bNav').classList.toggle('on',!!F.ap.nav);$('bLandBig').classList.toggle('on',!!F.ap.nav);$('bLandBig').textContent=F.ap.nav?'إلغاء الهبوط':'هبّطني ⬇';$('bTO').style.display=(F.onGround&&!GM.landed&&F.vel.length()<40)?'flex':'none';$('bLandBig').style.display=(!F.onGround&&!GM.landed)?'flex':'none';$('bGearS').style.display=sp.noGear?'none':'flex';$('bLand').classList.toggle('on',!!F.la.on);drawLand(st);
   show('apPanel',F.ap.on);if(F.ap.on)$('apInfo').textContent=(F.ap.nav?'ملاحة • ':'')+Math.round(F.ap.alt*FT)+' قدم • '+String(Math.round(F.ap.hdg)).padStart(3,'0')+'° • '+Math.round(F.ap.spd*KT)+' عقدة';
   const ai=GM.ai;const g=$('gsw'),l=$('locw');const sh=ai&&ai.ok&&!F.onGround;g.classList.toggle('hide',!sh);l.classList.toggle('hide',!sh);
   if(sh){g.firstChild.style.top=(50+clamp(-ai.gsDev/1.5,-1,1)*44)+'px';l.firstChild.style.left=(52+clamp(ai.locDev/2.5,-1,1)*46)+'px'}
   const gsF=GM.msgT-=0.1;if(GM.msgT<=0&&GM.msg){GM.msg='';$('msg').classList.add('hide')}
-  $('dbg').textContent='v1.1.3 '+(GM.fps||0)+'fps';
+  $('dbg').textContent='v1.1.4 '+(GM.fps||0)+'fps';
 }
 // ---- audio ----
 const AU={ctx:null};
@@ -1260,7 +1279,7 @@ function boot(){
   // dashboard overlay for cockpit camera
   const dash=document.createElement('div');dash.id='dash';dash.className='hide';dash.style.cssText='position:fixed;left:0;right:0;bottom:0;height:20%;z-index:4;pointer-events:none;background:linear-gradient(0deg,#050607,#0d1014 70%,#0d101400);border-top:2px solid #2a2f36';document.body.appendChild(dash);
   bindControls();
-  $('mPlay').onclick=()=>{audioInit();buildSetup();setMode('setup')};$('mSet').onclick=()=>{buildSettings();setMode('set')};$('mHelp').onclick=()=>{$('helpTxt').innerHTML=HELP;setMode('help')};
+  $('mPlay').onclick=()=>{audioInit();startFlight({})};$('mSetup').onclick=()=>{audioInit();buildSetup();setMode('setup')};$('mSet').onclick=()=>{buildSettings();setMode('set')};$('mHelp').onclick=()=>{$('helpTxt').innerHTML=HELP;setMode('help')};
   $('acPrev').onclick=()=>{S.ac=(S.ac+AC.length-1)%AC.length;saveS();buildSetup()};$('acNext').onclick=()=>{S.ac=(S.ac+1)%AC.length;saveS();buildSetup()};
   $('sBack').onclick=()=>setMode('menu');$('sGo').onclick=()=>{audioInit();startFlight({})};$('setBack').onclick=()=>setMode(mode==='setP'?'pause':'menu');$('helpBack').onclick=()=>setMode('menu');
   $('pRes').onclick=()=>setMode('fly');$('pSet').onclick=()=>{buildSettings();setMode('setP')};$('pRst').onclick=()=>startFlight({});$('pMenu').onclick=()=>setMode('menu');
