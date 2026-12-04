@@ -1,0 +1,295 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>مباريات ناطقة</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+html,body{margin:0;height:100%;background:#000;color:#fff;font-family:system-ui,"Segoe UI",Tahoma,sans-serif;overflow:hidden}
+#app{position:fixed;inset:0;display:flex;flex-direction:column;padding:1.2vmin;gap:1.2vmin}
+.scr{display:none;flex:1;min-height:0;flex-direction:column;gap:1.2vmin}
+.scr.on{display:flex}
+.top{display:flex;gap:1.2vmin;align-items:stretch}
+.bar{flex:1;background:#111;border:.6vmin solid #fff;border-radius:2vmin;padding:1vmin 2vmin;font-size:5vmin;font-weight:900;color:#ffe600;display:flex;align-items:center;justify-content:center;text-align:center}
+.sm{width:16vmin;flex:none;font-size:4vmin;background:#111;color:#fff;border:.6vmin solid #fff;border-radius:2vmin;font-weight:900}
+.sm.off{background:#600;color:#fff}
+.big{flex:1;border:.8vmin solid #fff;border-radius:3vmin;font-size:8vmin;font-weight:900;color:#000;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.15;padding:1vmin 2vmin;cursor:pointer;overflow:hidden}
+.c0{background:#ffe600}.c1{background:#00e5ff}.c2{background:#7dff4f}.c3{background:#ff9100}
+.big:active{filter:brightness(.6)}
+.grid{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:1.2vmin}
+#q{flex:none;max-height:34%;overflow:hidden;background:#111;border:.6vmin solid #ffe600;border-radius:2.5vmin;padding:1.5vmin 2.5vmin;font-size:5.6vmin;font-weight:900;line-height:1.3;display:flex;align-items:center;justify-content:center;text-align:center}
+#opts{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:1.2vmin}
+#opts .big{font-size:6vmin;flex-direction:row;gap:2vmin}
+#opts .n{font-size:8vmin;background:#000;color:#fff;border-radius:50%;width:11vmin;height:11vmin;flex:none;display:flex;align-items:center;justify-content:center}
+#mic{flex:none;height:11vmin;border-radius:2vmin;font-size:5vmin;font-weight:900;display:flex;align-items:center;justify-content:center;background:#222;color:#fff;border:.6vmin solid #fff}
+#mic.listen{background:#c00;animation:p 1s infinite}
+#mic.talk{background:#06c}
+@keyframes p{50%{background:#f55}}
+#fb{position:fixed;inset:0;display:none;align-items:center;justify-content:center;font-size:14vmin;font-weight:900;text-align:center;z-index:5;padding:3vmin;flex-direction:column;gap:2vmin}
+#fb.ok{display:flex;background:#00a21f;color:#fff}
+#fb.no{display:flex;background:#c40000;color:#fff}
+#fb small{font-size:6vmin;font-weight:700}
+#start{position:fixed;inset:0;z-index:9;background:#000;display:flex;align-items:center;justify-content:center;text-align:center;font-size:9vmin;font-weight:900;color:#ffe600;padding:4vmin;flex-direction:column;gap:3vmin}
+#start span{font-size:5vmin;color:#fff}
+
+.tab{flex:1;border:.6vmin solid #fff;border-radius:2vmin;background:#222;color:#fff;font-size:6vmin;font-weight:900;display:flex;align-items:center;justify-content:center;padding:1vmin}
+.tab.on{background:#ffe600;color:#000}
+#rows{flex:1;min-height:0;display:grid;grid-auto-rows:1fr;gap:1.2vmin}
+.row{background:#111;border:.6vmin solid #00e5ff;border-radius:2.5vmin;padding:.8vmin 2.5vmin;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;overflow:hidden}
+.row .m{font-size:7vmin;font-weight:900;color:#fff;line-height:1.15}
+.row .d{font-size:4.8vmin;font-weight:700;color:#ffe600;line-height:1.2}
+.row.live{border-color:#ff3030}.row.live .d{color:#ff7070}
+#nav{flex:none;display:flex;gap:1.2vmin;height:12vmin}
+#nav .big{font-size:5vmin;border-radius:2vmin}
+</style></head><body>
+<div id="start"><div>⚽ مباريات ناطقة</div><span>المس الشاشة في أي مكان للبدء</span></div>
+<div id="app">
+ <div id="s-menu" class="scr">
+  <div class="top"><div class="bar" id="mt">قول اسم الدوري أو الفريق</div><button class="sm" id="mute1">صوت</button></div>
+  <div class="grid" id="tiles" style="grid-template-rows:repeat(3,1fr)"></div>
+  <div id="nav"><div class="big c1" id="mprev">السابق</div><div class="big c0" id="mnext">المزيد</div></div>
+  <div id="mic">—</div>
+ </div>
+ <div id="s-list" class="scr">
+  <div class="top"><div class="bar" id="ltitle">—</div><button class="sm" id="rep">كرر</button><button class="sm" id="back">القائمة</button></div>
+  <div class="top" id="tabs" style="height:11vmin"><div class="tab on" id="t-res">النتائج</div><div class="tab" id="t-fix">المواعيد</div></div>
+  <div id="rows"></div>
+  <div id="nav2" style="flex:none;height:11vmin;display:flex;gap:1.2vmin"><div class="big c2" id="more" style="font-size:5vmin;border-radius:2vmin">كمّل</div></div>
+  <div id="mic">—</div>
+ </div>
+</div>
+<script>
+'use strict';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+let S={muted:false,tok:0,view:null,page:0,tab:'res',items:[],tile:null,mpage:0};
+try{S.muted=localStorage.getItem('vq_mute')==='1'}catch(e){}
+function show(id){$$('.scr').forEach(e=>e.classList.toggle('on',e.id===id))}
+function micSet(cls,t){$$('#mic').forEach(m=>{m.className=cls;m.textContent=t})}
+// ---------- normalize / match ----------
+function norm(s){return String(s||'').toLowerCase().replace(/[\u064B-\u0652\u0640]/g,'').replace(/[إأآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[^\u0621-\u064Aa-z0-9 ]/g,' ').replace(/\s+/g,' ').trim()}
+function toks(s){return norm(s).split(' ').filter(Boolean).map(t=>t.length>3&&t.startsWith('ال')?t.slice(2):t)}
+function lev(a,b){const m=a.length,n=b.length;if(!m)return n;if(!n)return m;let p=[...Array(n+1).keys()];for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
+function tokEq(a,b){if(a===b)return true;if(a.length<4||b.length<4)return false;return lev(a,b)<=(a.length>6?2:1)}
+const ORD=[['1','واحد','اول','اولي','الاول','a','ا','الف','رقم 1'],['2','اتنين','اثنين','ثاني','تاني','الثاني','التاني','b','ب','باء'],['3','تلاته','ثلاثه','ثالث','تالت','الثالث','التالت','c','ج','جيم'],['4','اربعه','رابع','الرابع','d','د','دال']];
+function ordOf(t){const ts=toks(t);for(const w of ts){for(let k=0;k<4;k++)if(ORD[k].includes(w))return k}return -1}
+function matchOpt(tr,opts){let best=-1,bs=0,tie=false;const tt=toks(tr);if(!tt.length)return -1;
+ opts.forEach((o,i)=>{const ot=toks(o);if(!ot.length)return;let hit=0;for(const w of ot)if(tt.some(x=>tokEq(w,x)))hit++;let sc=hit/ot.length;if(hit&&ot.length>1)sc+=0.01*hit;
+  if(sc>bs+1e-9){bs=sc;best=i;tie=false}else if(Math.abs(sc-bs)<1e-9&&sc>0)tie=true});
+ if(bs>=0.6&&!tie)return best;return -2}
+function interpret(alts,opts){
+ for(const tr of alts){const n=norm(tr);
+  if(/(^| )(كرر|اعد|اعاده|عيد|تاني مره)( |$)/.test(n))return{cmd:'repeat'};
+  if(/(^| )(تخطي|اتخطي|عدي|سؤال تاني|التالي|بعده)( |$)/.test(n))return{cmd:'skip'};
+  if(/(^| )(قايمه|القايمه|قائمه|القائمه|رجوع|خروج|الرئيسيه)( |$)/.test(n))return{cmd:'menu'}}
+ for(const tr of alts){const m=matchOpt(tr,opts);if(m>=0)return{pick:m}}
+ for(const tr of alts){const k=ordOf(tr);if(k>=0&&k<opts.length)return{pick:k}}
+ return null}
+// ---------- speech out ----------
+const A=window.AndroidVQ;
+let ttsRes=null,ttsId=0;
+window.__ttsDone=id=>{if(ttsRes&&id===ttsId){const r=ttsRes;ttsRes=null;r()}};
+let voice=null;
+function pickVoice(){const v=speechSynthesis.getVoices();voice=v.find(x=>/ar[-_]EG/i.test(x.lang))||v.find(x=>/^ar/i.test(x.lang))||null}
+if(!A&&window.speechSynthesis){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+function say(text,rate){
+ if(S.muted||!text)return Promise.resolve();
+ const myTok=S.tok;micSet('talk','🔊 بتكلم...');
+ return new Promise(res=>{
+  let done=false;const fin=()=>{if(!done){done=true;ttsRes=null;res()}};
+  const guard=setTimeout(fin,Math.min(45000,4000+text.length*180));
+  const f2=()=>{clearTimeout(guard);fin()};
+  if(A){ttsId++;ttsRes=f2;try{A.speak(text,ttsId,rate||0.9)}catch(e){f2()}}
+  else if(window.speechSynthesis){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='ar-EG';if(voice)u.voice=voice;u.rate=rate||0.92;u.pitch=0.9;u.onend=f2;u.onerror=f2;speechSynthesis.speak(u)}
+  else f2()})}
+function stopSpeak(){S.tok++;try{if(A)A.stopSpeak();else if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}if(ttsRes){const r=ttsRes;ttsRes=null;r()}}
+// ---------- speech in ----------
+let sttRes=null;
+window.__stt=(ok,payload)=>{if(sttRes){const r=sttRes;sttRes=null;r({ok:!!ok,alts:ok?String(payload).split('|'):[],err:ok?'':String(payload)})}};
+let webRec=null;
+function listen(ms){
+ return new Promise(res=>{
+  micSet('listen','🎤 اتكلم دلوقتي...');
+  let fin=false;const done=r=>{if(!fin){fin=true;clearTimeout(to);sttRes=null;try{webRec&&webRec.abort()}catch(e){}webRec=null;res(r)}};
+  const to=setTimeout(()=>{try{A&&A.stopListen()}catch(e){}done({ok:false,alts:[],err:'timeout'})},ms||9000);
+  if(A){sttRes=done;try{A.listen()}catch(e){done({ok:false,alts:[],err:'bridge'})}}
+  else{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return done({ok:false,alts:[],err:'nosupport'});
+   try{const r=new SR();webRec=r;r.lang='ar-EG';r.maxAlternatives=5;r.interimResults=false;
+    r.onresult=e=>{const alts=[];for(const x of e.results[0])alts.push(x.transcript);done({ok:true,alts,err:''})};
+    r.onerror=e=>done({ok:false,alts:[],err:e.error});r.onend=()=>done({ok:false,alts:[],err:'end'});r.start()}catch(e){done({ok:false,alts:[],err:'start'})}}})}
+// ---------- sounds ----------
+let ac=null;function beep(ok){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.connect(g);g.connect(ac.destination);o.type='sine';o.frequency.value=ok?880:180;g.gain.value=.15;o.start();o.stop(ac.currentTime+(ok?.18:.35))}catch(e){}}
+
+// ---------- data ----------
+const ESPN='https://site.api.espn.com/apis/site/v2/sports/soccer/';
+const TEAMS_AR={"Arsenal":"أرسنال","Aston Villa":"أستون فيلا","AFC Bournemouth":"بورنموث","Brentford":"برينتفورد","Brighton & Hove Albion":"برايتون","Burnley":"بيرنلي","Chelsea":"تشيلسي","Crystal Palace":"كريستال بالاس","Everton":"إيفرتون","Fulham":"فولهام","Leeds United":"ليدز يونايتد","Liverpool":"ليفربول","Manchester City":"مانشستر سيتي","Manchester United":"مانشستر يونايتد","Newcastle United":"نيوكاسل","Nottingham Forest":"نوتنغهام فورست","Sunderland":"سندرلاند","Tottenham Hotspur":"توتنهام","West Ham United":"وست هام","Wolverhampton Wanderers":"وولفرهامبتون","Coventry City":"كوفنتري","Ipswich Town":"إيبسويتش","Hull City":"هال سيتي",
+"Barcelona":"برشلونة","Real Madrid":"ريال مدريد","Atlético Madrid":"أتلتيكو مدريد","Athletic Club":"أتلتيك بلباو","Real Sociedad":"ريال سوسيداد","Real Betis":"ريال بيتيس","Villarreal":"فياريال","Sevilla":"إشبيلية","Valencia":"فالنسيا","Celta Vigo":"سيلتا فيغو","Getafe":"خيتافي","Osasuna":"أوساسونا","Rayo Vallecano":"رايو فاليكانو","Espanyol":"إسبانيول","Elche":"إلتشي","Levante":"ليفانتي","Alavés":"ألافيس","Deportivo":"ديبورتيفو","Racing Santander":"راسينغ سانتاندير","Málaga":"ملقا",
+"Juventus":"يوفنتوس","AC Milan":"ميلان","Internazionale":"إنتر ميلان","Napoli":"نابولي","AS Roma":"روما","Lazio":"لاتسيو","Atalanta":"أتالانتا","Fiorentina":"فيورنتينا","Bologna":"بولونيا","Torino":"تورينو","Genoa":"جنوى","Udinese":"أودينيزي","Cagliari":"كالياري","Lecce":"ليتشي","Parma":"بارما","Como":"كومو","Sassuolo":"ساسولو","Monza":"مونزا","Venezia":"فينيسيا","Frosinone":"فروزينوني",
+"Bayern Munich":"بايرن ميونخ","Borussia Dortmund":"بوروسيا دورتموند","RB Leipzig":"لايبزيج","Bayer Leverkusen":"باير ليفركوزن","Eintracht Frankfurt":"آينتراخت فرانكفورت","VfB Stuttgart":"شتوتغارت","Borussia Mönchengladbach":"موناشنغلادباخ","Werder Bremen":"فيردر بريمن","SC Freiburg":"فرايبورغ","TSG Hoffenheim":"هوفنهايم","Mainz":"ماينز","FC Augsburg":"أوغسبورغ","1. FC Union Berlin":"يونيون برلين","FC Cologne":"كولن","Hamburg SV":"هامبورغ","Schalke 04":"شالكه",
+"Paris Saint-Germain":"باريس سان جيرمان","Marseille":"مارسيليا","Lyon":"ليون","AS Monaco":"موناكو","Lille":"ليل","Nice":"نيس","Lens":"لانس","Stade Rennais":"رين","Strasbourg":"ستراسبورغ","Brest":"بريست","Toulouse":"تولوز","Nantes":"نانت","Angers":"أنجيه","Lorient":"لوريان","Le Havre AC":"لوهافر","Paris FC":"باريس إف سي","AJ Auxerre":"أوكسير",
+"Al Hilal":"الهلال","Al Nassr":"النصر","Al Ittihad":"الاتحاد","Al Ahli":"الأهلي السعودي","Al Shabab":"الشباب","Al Ettifaq":"الاتفاق","Al Fateh":"الفتح","Al Taawoun":"التعاون","Al Fayha":"الفيحاء","Al Khaleej":"الخليج","Al Qadsiah":"القادسية","Al Riyadh":"الرياض","Al Hazem":"الحزم","Al Kholood":"الخلود","Al Faisaly":"الفيصلي","Abha":"أبها","Neom SC":"نيوم","Al Diriyah":"الدرعية",
+"Al Ahly":"الأهلي","Zamalek":"الزمالك","Pyramids":"بيراميدز","Pyramids FC":"بيراميدز","Al Masry":"المصري","Smouha":"سموحة","Petrojet":"بتروجت","Modern Sport":"مودرن سبورت","Ghazl El Mahalla":"غزل المحلة","El Gouna":"الجونة","Wadi Degla":"وادي دجلة","Tala'ea El Gaish":"طلائع الجيش","National Bank of Egypt":"البنك الأهلي","Ceramica Cleopatra":"سيراميكا كليوباترا","Asyut Petroleum":"بترول أسيوط","Abou Qir Fertilizers":"أبو قير للأسمدة","El Qanah":"القناة","Enppi":"إنبي","Ismaily":"الإسماعيلي","Future FC":"فيوتشر","ZED FC":"زد",
+"Mamelodi Sundowns":"صنداونز","Orlando Pirates":"أورلاندو بايرتس","TP Mazembe":"مازيمبي","ES Tunis":"الترجي","Esperance Sportive de Tunis":"الترجي التونسي","Club Africain":"الإفريقي","Club Sportif Sfaxien":"الصفاقسي","Raja Casablanca":"الرجاء","Wydad AC":"الوداد","RSB Berkane":"بركان","AS FAR":"الجيش الملكي","MC Alger":"مولودية الجزائر","USM Alger":"اتحاد الجزائر","CR Belouizdad":"بلوزداد","JS Saoura":"الساورة","Al Hilal Omdurman":"هلال أم درمان","Al-Merrikh":"المريخ","Simba SC":"سيمبا","Young Africans":"يانغ أفريكانز","Horoya":"حوريا","Kaizer Chiefs":"كايزر تشيفز","ASEC Mimosas":"أسيك ميموزا","Gor Mahia":"غور ماهيا","Al Ahli Tripoli":"الأهلي طرابلس",
+"Real Madrid ":"ريال مدريد","Benfica":"بنفيكا","FC Porto":"بورتو","Sporting CP":"سبورتينغ لشبونة","Celtic":"سلتيك","Galatasaray":"غلطة سراي","Fenerbahce":"فنربخشة","Besiktas":"بشكتاش","Olympiacos":"أولمبياكوس","PSV Eindhoven":"آيندهوفن","Feyenoord Rotterdam":"فاينورد","Club Brugge":"كلوب بروج","Shakhtar Donetsk":"شاختار","Dinamo Zagreb":"دينامو زغرب","Slavia Prague":"سلافيا براغ","Anderlecht":"أندرلخت","AZ Alkmaar":"ألكمار","Rangers International":"رينجرز",
+"Egypt":"مصر","Morocco":"المغرب","Algeria":"الجزائر","Tunisia":"تونس","Senegal":"السنغال","Nigeria":"نيجيريا","Cameroon":"الكاميرون","Ghana":"غانا","Ivory Coast":"كوت ديفوار","Mali":"مالي","South Africa":"جنوب أفريقيا","Congo DR":"الكونغو الديمقراطية","Sudan":"السودان","Libya":"ليبيا","Burkina Faso":"بوركينا فاسو","Cape Verde":"الرأس الأخضر","Guinea":"غينيا","Zambia":"زامبيا","Uganda":"أوغندا","Kenya":"كينيا","Tanzania":"تنزانيا","Angola":"أنغولا","Gabon":"الغابون","Benin":"بنين","Mauritania":"موريتانيا","Ethiopia":"إثيوبيا","Zimbabwe":"زيمبابوي","Mozambique":"موزمبيق","Namibia":"ناميبيا","Botswana":"بوتسوانا","Sierra Leone":"سيراليون","Togo":"توغو","Rwanda":"رواندا","Comoros":"جزر القمر","Madagascar":"مدغشقر",
+"SC Paderborn 07":"بادربورن","Malawi":"مالاوي","Burundi":"بوروندي","Kitara FC":"كيتارا","CD Primeiro de Agosto":"بريميرو دي أغوستو","Petro de Luanda":"بيترو لواندا","FC Nouadhibou":"نواذيبو","ASKO Kara":"أسكو كارا","ASC Kara":"كارا","Djoliba":"جوليبا","Stade Malien":"ستاد مالي","Maghreb As De Fès":"المغرب الفاسي","Tusker FC":"تاسكر","Medeama":"ميديما","Vipers SC":"فايبرز","Al Ahli Wad Medani":"الأهلي ود مدني","Al Hilal Port Sudan":"هلال بورتسودان","Diarra":"ديارا","Aigle Noir Makamba":"إيجل نوار","Power Dynamos":"باور دينامو","Rayon Sport":"رايون سبورت","APR FC":"إيه بي آر","Mogadishu City Club":"مقديشو سيتي","Eswatini":"إسواتيني","Chad":"تشاد","Niger":"النيجر","Liberia":"ليبيريا","Gambia":"غامبيا","Lesotho":"ليسوتو","Seychelles":"سيشل","Mauritius":"موريشيوس","Somalia":"الصومال","Djibouti":"جيبوتي","South Sudan":"جنوب السودان","Eritrea":"إريتريا","Congo":"الكونغو","Guinea-Bissau":"غينيا بيساو","Equatorial Guinea":"غينيا الاستوائية","Central African Republic":"أفريقيا الوسطى","Sao Tome and Principe":"ساو تومي","Saudi Arabia":"السعودية","Argentina":"الأرجنتين","Brazil":"البرازيل","France":"فرنسا","Spain":"إسبانيا","Germany":"ألمانيا","England":"إنجلترا","Italy":"إيطاليا","Portugal":"البرتغال","Netherlands":"هولندا","Belgium":"بلجيكا","Croatia":"كرواتيا","United States":"أمريكا","Japan":"اليابان","South Korea":"كوريا الجنوبية","Turkey":"تركيا","Jordan":"الأردن","Qatar":"قطر","United Arab Emirates":"الإمارات","Iraq":"العراق","Kuwait":"الكويت","Oman":"عمان","Bahrain":"البحرين","Syria":"سوريا","Palestine":"فلسطين","Lebanon":"لبنان"};
+const ar=n=>TEAMS_AR[n]||TEAMS_AR[(n||'').trim()]||n||'';
+const LEAGUES={
+ eng:{slug:'eng.1',n:'الدوري الإنجليزي',v:/انجلتر|انجليز|بريميرليج|بريمير/},
+ esp:{slug:'esp.1',n:'الدوري الإسباني',v:/اسبان|ليجا|اسبانيا/},
+ ucl:{slug:'uefa.champions',n:'دوري أبطال أوروبا',v:/ابطال اوروبا|اوروبا للابطال|تشامبيونز/},
+ caf:{slug:'caf.champions',n:'دوري أبطال أفريقيا',v:/ابطال افريقيا|ابطال افريقيه/},
+ ksa:{slug:'ksa.1',n:'الدوري السعودي',v:/سعود|روشن/},
+ ita:{slug:'ita.1',n:'الدوري الإيطالي',v:/ايطال|سيري/},
+ ger:{slug:'ger.1',n:'الدوري الألماني',v:/المان|بوندسليجا/},
+ fra:{slug:'fra.1',n:'الدوري الفرنسي',v:/فرنس/},
+ uel:{slug:'uefa.europa',n:'الدوري الأوروبي',v:/دوري اوروبي|الدوري الاوروبي|يوروبا/},
+ conf:{slug:'caf.confed',n:'الكونفدرالية الأفريقية',v:/كونفدرالي|كونفيدرالي/},
+ wcq:{slug:'fifa.worldq.caf',n:'تصفيات أفريقيا للمونديال',v:/تصفيات|مونديال/},
+ afcon:{slug:'caf.nations',n:'كأس الأمم الأفريقية',v:/امم افريقيا|كاس الامم/}};
+// tiles: id, label, kind
+const TILES=[
+ {id:'today',n:'مباريات النهاردة',v:/النهارده|اليوم|انهارده/,c:'c0'},
+ {id:'ahly',n:'الأهلي',v:/اهلي/,c:'c1',team:'Al Ahly',slugs:['caf.confed','caf.champions','fifa.cwc','fifa.intercontinental.cup'],span:40},
+ {id:'egypt',n:'منتخب مصر',v:/منتخب|مصر(?!ي)/,c:'c2',team:'Egypt',slugs:['fifa.friendly','caf.nations','caf.nations_qual','fifa.worldq.caf'],span:40},
+ {id:'egy',n:'الدوري المصري',v:/مصري|زمالك/,c:'c3'},
+ {id:'eng',...LEAGUES.eng,c:'c0'},{id:'esp',...LEAGUES.esp,c:'c1'},
+ {id:'ucl',...LEAGUES.ucl,c:'c2'},{id:'caf',...LEAGUES.caf,c:'c3'},
+ {id:'ksa',...LEAGUES.ksa,c:'c0'},{id:'ita',...LEAGUES.ita,c:'c1'},
+ {id:'ger',...LEAGUES.ger,c:'c2'},{id:'fra',...LEAGUES.fra,c:'c3'},
+ {id:'uel',...LEAGUES.uel,c:'c0'},{id:'conf',...LEAGUES.conf,c:'c1'},
+ {id:'wcq',...LEAGUES.wcq,c:'c2'},{id:'afcon',...LEAGUES.afcon,c:'c3'}];
+const TODAY_SLUGS=['eng.1','esp.1','ita.1','ger.1','fra.1','ksa.1','uefa.champions','uefa.europa','caf.champions','caf.confed','fifa.friendly','fifa.worldq.caf','caf.nations'];
+const MEM={};
+function dstr(d){const z=n=>String(n).padStart(2,'0');return d.getUTCFullYear()+z(d.getUTCMonth()+1)+z(d.getUTCDate())}
+async function jget(url){const r=await fetch(url,{cache:'no-store'});if(!r.ok)throw new Error('http'+r.status);return r.json()}
+function normEv(e,slug){try{const c=e.competitions[0],h=c.competitors.find(x=>x.homeAway==='home'),a=c.competitors.find(x=>x.homeAway==='away'),st=e.status.type;
+ return{id:slug+e.id,t:new Date(e.date),state:st.state,sn:st.name,detail:st.shortDetail||st.detail||'',clock:(e.status.displayClock||''),hs:h.score,as:a.score,h:h.team.displayName,a:a.team.displayName,lg:slug}}catch(x){return null}}
+async function dayEvents(slug,ds){const k=slug+'|'+ds;if(MEM[k]&&Date.now()-MEM[k].at<(MEM[k].live?60e3:600e3))return MEM[k].ev;
+ const d=await jget(ESPN+slug+'/scoreboard?dates='+ds);const ev=(d.events||[]).map(e=>normEv(e,slug)).filter(Boolean);MEM[k]={at:Date.now(),ev,live:ev.some(x=>x.state==='in')};return ev}
+async function pool(fns,n){const out=[];let i=0;await Promise.all(Array.from({length:n},async()=>{while(i<fns.length){const f=fns[i++];try{out.push(await f())}catch(e){out.push(null)}}}));return out}
+async function leagueEvents(slug){ // domestic: use calendar dates around today
+ const base=await jget(ESPN+slug+'/scoreboard');const L=(base.leagues&&base.leagues[0])||{};const cal=L.calendar||[];
+ let evs=(base.events||[]).map(e=>normEv(e,slug)).filter(Boolean);const baseDay=base.day&&base.day.date?base.day.date.replace(/-/g,''):null;
+ const tds=dstr(new Date());let days=[];
+ if(cal.length&&typeof cal[0]==='string'){const all=[...new Set(cal.map(x=>x.slice(0,10).replace(/-/g,'')))].sort();
+  const past=all.filter(d=>d<tds).slice(-3),fut=all.filter(d=>d>=tds).slice(0,3);days=past.concat(fut)}
+ else{for(let o=-21;o<=21;o++)days.push(dstr(new Date(Date.now()+o*864e5)))}
+ days=days.filter(d=>d!==baseDay);
+ const res=await pool(days.map(d=>()=>dayEvents(slug,d)),10);res.forEach(r=>{if(r)evs=evs.concat(r)});return uniq(evs)}
+function uniq(a){const m={};a.forEach(e=>m[e.id]=e);return Object.values(m)}
+async function teamEvents(T){let evs=[];const days=[];for(let o=-T.span;o<=T.span;o++)days.push(dstr(new Date(Date.now()+o*864e5)));
+ const fns=[];T.slugs.forEach(s=>days.forEach(d=>fns.push(()=>dayEvents(s,d))));const res=await pool(fns,14);res.forEach(r=>{if(r)evs=evs.concat(r)});
+ return uniq(evs).filter(e=>e.h===T.team||e.a===T.team)}
+async function egyEvents(){const K='https://www.thesportsdb.com/api/v1/json/123/';const o=[];
+ for(const k of ['eventspastleague','eventsnextleague']){const d=await jget(K+k+'.php?id=4829');(d.events||[]).forEach(x=>{const done=x.strStatus==='FT'||x.intHomeScore!=null&&x.intHomeScore!=='';o.push({id:'egy'+x.idEvent,t:new Date(x.strTimestamp+'Z'),state:done?'post':'pre',sn:'',detail:done?'FT':'',clock:'',hs:x.intHomeScore,as:x.intAwayScore,h:x.strHomeTeam,a:x.strAwayTeam,lg:'egy.1'})})}
+ return uniq(o)}
+async function todayEvents(){const ds=dstr(new Date());const d2=dstr(new Date(Date.now()-864e5));
+ // also yesterday-UTC evening games that are still live; keep only events within [today-3h .. today+30h] local-day window
+ const res=await pool(TODAY_SLUGS.map(s=>()=>dayEvents(s,ds)),8);let evs=[];res.forEach(r=>{if(r)evs=evs.concat(r)});
+ const now=new Date(),a=new Date(now);a.setHours(0,0,0,0);const b=new Date(a.getTime()+864e5);
+ return uniq(evs).filter(e=>e.state==='in'||(e.t>=a&&e.t<b))}
+async function load(tile){
+ const key='vq_ms_'+tile.id;
+ try{let ev;
+  if(tile.id==='today')ev=await todayEvents();else if(tile.id==='egy')ev=await egyEvents();else if(tile.team)ev=await teamEvents(tile);else ev=await leagueEvents(tile.slug);
+  try{localStorage.setItem(key,JSON.stringify({at:Date.now(),ev:ev.map(e=>Object.assign({},e,{t:e.t.getTime()}))}))}catch(e){}
+  return{ev,stale:false}}
+ catch(err){try{const c=JSON.parse(localStorage.getItem(key)||'null');if(c)return{ev:c.ev.map(e=>Object.assign(e,{t:new Date(e.t)})),stale:true,at:c.at}}catch(e){}return{ev:null,err}}}
+// ---------- speech helpers ----------
+const WD=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],MO=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+function sameDay(a,b){return a.getFullYear()===b.getFullYear()&&a.getMonth()===b.getMonth()&&a.getDate()===b.getDate()}
+function dayWord(d){const n=new Date();if(sameDay(d,n))return'النهارده';if(sameDay(d,new Date(n.getTime()+864e5)))return'بكرة';if(sameDay(d,new Date(n.getTime()-864e5)))return'امبارح';return'يوم '+WD[d.getDay()]+' '+d.getDate()+' '+MO[d.getMonth()]}
+function timeWord(d){let h=d.getHours(),m=d.getMinutes();const ap=h>=12?(h>=18?'مساءً':'ظهراً'):'صباحاً';let h12=h%12||12;return'الساعة '+h12+(m?':'+String(m).padStart(2,'0'):'')+' '+ap}
+function timeShort(d){return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
+function isLive(e){return e.state==='in'}
+function resultSpeak(e){const sc=ar(e.h)+' '+e.hs+'، '+ar(e.a)+' '+e.as;
+ if(e.state==='in')return'مباشر الآن. '+sc+'. '+(e.clock?'الدقيقة '+e.clock.replace(/[^0-9+]/g,''):'');
+ if(e.sn==='STATUS_POSTPONED')return ar(e.h)+' ضد '+ar(e.a)+'. المباراة اتأجلت.';
+ return sc+'. '+dayWord(e.t)+'.'}
+function fixSpeak(e){if(e.sn==='STATUS_POSTPONED')return ar(e.h)+' ضد '+ar(e.a)+'. المباراة اتأجلت.';return ar(e.h)+' ضد '+ar(e.a)+'. '+dayWord(e.t)+'، '+timeWord(e.t)+'.'}
+function todaySpeak(e){if(e.state==='pre')return ar(e.h)+' ضد '+ar(e.a)+'، '+timeWord(e.t)+'.';if(e.state==='in')return'مباشر الآن. '+ar(e.h)+' '+e.hs+'، '+ar(e.a)+' '+e.as+'.';return ar(e.h)+' '+e.hs+'، '+ar(e.a)+' '+e.as+'. خلصت.'}
+function lgName(slug){const f=Object.values(LEAGUES).find(l=>l.slug===slug);return f?f.n:({'fifa.friendly':'ودية','caf.nations_qual':'تصفيات الأمم','fifa.cwc':'كأس العالم للأندية','fifa.intercontinental.cup':'كأس إنتركونتيننتال','egy.1':'الدوري المصري'}[slug]||'')}
+// ---------- list model ----------
+const PAGE=3;
+function buildLists(){const ev=S.data.ev.slice();const now=Date.now();
+ if(S.tile.id==='today'){S.res=[];S.fix=ev.sort((a,b)=>(isLive(b)-isLive(a))||(a.t-b.t));return}
+ const done=ev.filter(e=>e.state==='post'||e.state==='in'),fut=ev.filter(e=>e.state==='pre');
+ S.res=done.sort((a,b)=>(isLive(b)-isLive(a))||(b.t-a.t));S.fix=fut.sort((a,b)=>a.t-b.t)}
+function curList(){return S.tile&&S.tile.id==='today'?S.fix:(S.tab==='res'?S.res:S.fix)}
+function render(){const L=curList(),p=S.page,slice=L.slice(p*PAGE,p*PAGE+PAGE),rows=$('#rows');rows.innerHTML='';
+ const today=S.tile.id==='today';
+ slice.forEach(e=>{const d=document.createElement('div');d.className='row'+(isLive(e)?' live':'');
+  const m=document.createElement('div');m.className='m';const dd=document.createElement('div');dd.className='d';
+  if(e.state==='pre'){m.textContent=ar(e.h)+'  ×  '+ar(e.a);dd.textContent=dayWord(e.t)+'  •  '+timeShort(e.t)+(today||S.tile.team?'  •  '+lgName(e.lg):'')}
+  else{m.textContent=ar(e.h)+'  '+e.hs+' - '+e.as+'  '+ar(e.a);dd.textContent=(isLive(e)?'🔴 مباشر '+(e.clock||''):dayWord(e.t))+(today||S.tile.team?'  •  '+lgName(e.lg):'')}
+  rows.appendChild(d);d.appendChild(m);d.appendChild(dd)});
+ if(!slice.length){const d=document.createElement('div');d.className='row';d.innerHTML='<div class="m">'+(today?'مفيش مباريات النهاردة':S.tab==='res'?'مفيش نتايج في الفترة دي':'مفيش مواعيد قريبة')+'</div>';rows.appendChild(d)}
+ $('#t-res').classList.toggle('on',S.tab==='res');$('#t-fix').classList.toggle('on',S.tab==='fix');$('#tabs').style.display=today?'none':'flex';
+ const more=L.length>(p+1)*PAGE;$('#nav2').style.display=more?'flex':'none'}
+async function speakPage(my,intro){const L=curList(),p=S.page,slice=L.slice(p*PAGE,p*PAGE+PAGE),today=S.tile.id==='today';
+ if(intro)await say(intro);
+ for(const e of slice){if(my!==S.tok)return false;await say(today?todaySpeak(e):S.tab==='res'?resultSpeak(e):fixSpeak(e),.95);await sleep(200)}
+ if(!slice.length)await say(today?'مفيش مباريات النهاردة في الدوريات اللي بتابعها.':S.tab==='res'?'مفيش نتايج في الفترة دي.':'مفيش مواعيد قريبة.');
+ return my===S.tok}
+// ---------- flow ----------
+function pageTiles(){return TILES.slice(S.mpage*6,S.mpage*6+6)}
+function renderMenu(){const box=$('#tiles');box.innerHTML='';pageTiles().forEach(t=>{const d=document.createElement('div');d.className='big '+t.c;d.style.fontSize='6.4vmin';d.textContent=t.n;d.onclick=()=>openTile(t);box.appendChild(d)});
+ $('#mprev').style.visibility=S.mpage>0?'visible':'hidden';$('#mnext').style.visibility=(S.mpage+1)*6<TILES.length?'visible':'hidden'}
+function tileFromVoice(n){
+ if(/دوري اوروبي|الدوري الاوروبي|يوروبا/.test(n))return TILES.find(t=>t.id==='uel');
+ if(/ابطال افريقيا/.test(n))return TILES.find(t=>t.id==='caf');if(/ابطال اوروبا|اوروبا للابطال/.test(n))return TILES.find(t=>t.id==='ucl');
+ if(/كونفدرالي|كونفيدرالي/.test(n))return TILES.find(t=>t.id==='conf');if(/تصفيات|مونديال/.test(n))return TILES.find(t=>t.id==='wcq');
+ if(/امم افريقيا|كاس الامم/.test(n))return TILES.find(t=>t.id==='afcon');
+ if(/دوري مصري|الدوري المصري/.test(n))return TILES.find(t=>t.id==='egy');
+ if(/منتخب/.test(n))return TILES.find(t=>t.id==='egypt');
+ for(const t of TILES){if(t.v&&t.v.test(n))return t}return null}
+async function menuFlow(){
+ stopSpeak();const my=++S.tok;S.tile=null;show('s-menu');renderMenu();let first=true;
+ while(my===S.tok){
+  await say(first?'أهلاً بيك في مباريات ناطقة. قول مباريات النهاردة. أو الأهلي. أو منتخب مصر. أو اسم أي دوري، زي الدوري الإنجليزي، أو الإسباني، أو أبطال أوروبا.':'قول مباريات النهاردة، أو الأهلي، أو اسم الدوري.');first=false;if(my!==S.tok)return;
+  const r=await listen(9000);if(my!==S.tok)return;
+  if(r.ok){for(const alt of r.alts){const t=tileFromVoice(norm(alt));if(t){openTile(t);return}}await say('ما فهمتش.')}else await sleep(600)}}
+async function openTile(t){
+ stopSpeak();const my=++S.tok;S.tile=t;S.tab='res';S.page=0;S.data=null;show('s-list');$('#ltitle').textContent=t.n;$('#rows').innerHTML='<div class="row"><div class="m">⏳ بجيب البيانات...</div></div>';$('#nav2').style.display='none';
+ const sp=say('ثواني، بجيب '+(t.id==='today'?'مباريات النهاردة':'بيانات '+t.n)+'.');
+ const data=await load(t);await sp;if(my!==S.tok)return;
+ if(!data.ev){$('#rows').innerHTML='<div class="row"><div class="m">مفيش إنترنت أو المصدر مش شغال</div></div>';await say('مش قادر أجيب البيانات دلوقتي. اتأكد من الإنترنت وجرب تاني. قول كرر، أو القائمة.');listFlow(my,true);return}
+ S.data=data;buildLists();
+ if(S.tile.id!=='today'&&S.res.length===0&&S.fix.length>0)S.tab='fix';
+ render();
+ let intro='';
+ if(data.stale)intro='الإنترنت مش شغال، دي آخر بيانات محفوظة. ';
+ if(t.id==='egy')intro+='تنبيه: بيانات الدوري المصري المجانية محدودة، بس آخر مباراة وأقرب مباراة. ';
+ if(t.id==='ahly')intro+='الأهلي في كأس الكونفدرالية الأفريقية. مباريات الدوري المصري مش متوفرة من مصدر مجاني. ';
+ if(t.id==='today')intro+=S.fix.length?'مباريات النهاردة. ':'';
+ else intro+=S.tab==='res'?'آخر النتايج. ':'المواعيد الجاية. ';
+ const ok=await speakPage(my,intro);if(!ok)return;
+ if(t.id!=='today')await say(S.tab==='res'?'قول المواعيد، لو عايز المباريات الجاية.':'قول النتايج، لو عايز آخر النتايج.');
+ listFlow(my,false)}
+async function listFlow(my,errMode){
+ let silent=0;
+ while(my===S.tok){
+  const r=await listen(12000);if(my!==S.tok)return;
+  if(!r.ok){silent++;if(['nosupport','not-allowed','permission','service-not-allowed'].includes(r.err)){micSet('','الميكروفون مش شغال، استخدم الأزرار');await say('الميكروفون مش شغال. استخدم الأزرار على الشاشة.');return}if(silent>=3){micSet('','👆 استخدم الأزرار');return}continue}
+  silent=0;const n=r.alts.map(norm).join(' ');
+  if(/قايم|قائم|رجوع|خروج|الرئيس/.test(n)){menuFlow();return}
+  if(/تحديث|حدث|جديد/.test(n)){openTile(S.tile);return}
+  if(errMode){if(/كرر|اعد|تاني/.test(n)){openTile(S.tile);return}continue}
+  if(/نتايج|نتيج|النتايج/.test(n)&&S.tile.id!=='today'){S.tab='res';S.page=0;render();await speakPage(my,'آخر النتايج. ');continue}
+  if(/مواعيد|جاي|قادم|جدول|القادم/.test(n)&&S.tile.id!=='today'){S.tab='fix';S.page=0;render();await speakPage(my,'المواعيد الجاية. ');continue}
+  if(/كمل|التالي|المزيد|بعده|كمّل/.test(n)){if(curList().length>(S.page+1)*PAGE){S.page++;render();await speakPage(my,'');}else await say('مفيش أكتر من كده.');continue}
+  if(/كرر|اعد|عيد/.test(n)){await speakPage(my,'');continue}
+  await say('ما فهمتش. تقدر تقول: النتايج، المواعيد، كمّل، كرر، أو القائمة.')}}
+// ---------- wiring ----------
+function setMute(m){S.muted=m;try{localStorage.setItem('vq_mute',m?'1':'0')}catch(e){}$('#mute1').textContent=m?'صامت':'صوت';$('#mute1').classList.toggle('off',m);if(m)stopSpeak()}
+$('#mute1').onclick=()=>setMute(!S.muted);
+$('#mprev').onclick=()=>{S.mpage=Math.max(0,S.mpage-1);renderMenu()};$('#mnext').onclick=()=>{if((S.mpage+1)*6<TILES.length){S.mpage++;renderMenu()}};
+$('#back').onclick=()=>menuFlow();
+$('#t-res').onclick=()=>{if(!S.data||S.tile.id==='today')return;stopSpeak();const my=++S.tok;S.tab='res';S.page=0;render();speakPage(my,'آخر النتايج. ').then(ok=>ok&&listFlow(my,false))};
+$('#t-fix').onclick=()=>{if(!S.data||S.tile.id==='today')return;stopSpeak();const my=++S.tok;S.tab='fix';S.page=0;render();speakPage(my,'المواعيد الجاية. ').then(ok=>ok&&listFlow(my,false))};
+$('#more').onclick=()=>{if(!S.data)return;stopSpeak();const my=++S.tok;if(curList().length>(S.page+1)*PAGE){S.page++;render();speakPage(my,'').then(ok=>ok&&listFlow(my,false))}};
+$('#rep').onclick=()=>{if(!S.data){return}stopSpeak();const my=++S.tok;speakPage(my,'').then(ok=>ok&&listFlow(my,false))};
+$('#start').onclick=()=>{$('#start').remove();setMute(S.muted);try{ac=ac||new(window.AudioContext||window.webkitAudioContext)()}catch(e){}menuFlow()};
+window.__back=()=>{if($('#s-menu').classList.contains('on'))return false;stopSpeak();menuFlow();return true};
+window.MS={S,openTile,TILES,load,ar,resultSpeak,fixSpeak,dayWord,timeWord,tileFromVoice,norm};
+show('s-menu');renderMenu();setMute(S.muted);
+</script></body></html>
