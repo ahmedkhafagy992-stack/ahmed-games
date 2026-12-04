@@ -43,6 +43,16 @@ html,body{margin:0;height:100%;background:#0b0f0d;overflow:hidden;font-family:"S
 #ball8{width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#555,#111 55%,#000);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px #000}
 #ball8 b{width:22px;height:22px;border-radius:50%;background:#fff;color:#000;font-size:15px;display:flex;align-items:center;justify-content:center}
 #call{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);background:rgba(10,14,12,.8);border:1px solid #e8c25a;border-radius:14px;padding:4px 14px;font-size:13px}
+/* mobile-landscape menu fix */
+@media (max-height:420px){
+.ov{justify-content:flex-start;gap:3px;padding:4px max(8px,env(safe-area-inset-right)) 4px max(8px,env(safe-area-inset-left));-webkit-overflow-scrolling:touch;touch-action:pan-y}
+.ov>:first-child{margin-top:auto}.ov>:last-child{margin-bottom:auto}
+.ov h1{font-size:22px}
+.row label{font-size:12px;min-width:84px}
+.chip{padding:3px 11px;font-size:12px}
+.btn{padding:6px 24px;font-size:16px}
+.btn.sec{padding:6px 18px;font-size:13px}
+}
 </style></head><body>
 <canvas id="cv"></canvas>
 <div id="hud" class="hide"><div class="card" id="c1"><div class="nm"><span id="n1">أنت</span><span class="gp" id="g1">—</span></div><div class="dots" id="d1"></div></div>
