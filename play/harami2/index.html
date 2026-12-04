@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>حرامي عربيات</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:Tahoma,"Noto Naskh Arabic","Segoe UI",Arial,sans-serif;color:#fff;touch-action:none}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+.ov{position:fixed;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;z-index:10}
+.ov.show{display:flex}
+#menu{background:linear-gradient(90deg,rgba(8,12,20,.82),rgba(8,12,20,.25) 70%)}
+#menu .box{position:absolute;right:5vw;top:50%;transform:translateY(-50%);width:min(52vw,540px);display:flex;flex-direction:column;gap:5px}
+h1{font-size:min(7vh,46px);margin:0 0 4px;font-weight:900;letter-spacing:0;text-shadow:0 3px 14px #000}
+h1 small{display:block;font-size:.34em;font-weight:600;color:#f6c453;margin-top:4px}
+.btn{border:0;border-radius:14px;padding:min(2.2vh,10px) 14px;font:inherit;font-size:min(4.4vh,19px);font-weight:800;color:#fff;background:rgba(255,255,255,.14);backdrop-filter:blur(6px);cursor:pointer;text-align:center;border:1px solid rgba(255,255,255,.22)}
+.btn.main{background:linear-gradient(180deg,#f6a823,#e0701a);border-color:#ffd37a;color:#1d1204;font-size:min(5.4vh,23px)}
+.btn:active{transform:scale(.97)}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.chip{flex:1;padding:min(1.8vh,8px) 8px;border-radius:12px;background:rgba(255,255,255,.12);text-align:center;font-weight:700;border:2px solid transparent;cursor:pointer;font-size:min(3.4vh,15px);white-space:nowrap}
+.chip.on{border-color:#f6c453;background:rgba(246,196,83,.25)}
+.sw{width:min(7vh,36px);height:min(7vh,36px);border-radius:50%;border:3px solid transparent;cursor:pointer;flex:0 0 auto}
+.sw.on{border-color:#fff;box-shadow:0 0 0 3px #f6c453}
+#ver{position:absolute;left:14px;bottom:10px;font-size:13px;opacity:.7}
+#hud{position:fixed;inset:0;z-index:5;display:none;pointer-events:none}
+#hud.show{display:block}
+.pill{position:absolute;background:rgba(10,14,22,.55);border-radius:14px;padding:6px 14px;backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,.18)}
+#spdBox{right:max(14px,env(safe-area-inset-right));top:10px;text-align:center}
+#spdBox b{font-size:min(8vh,44px);font-variant-numeric:tabular-nums;display:block;line-height:1.05}
+#spdBox span,#dmgBox span{font-size:12px;opacity:.75}
+#dmgBox{left:max(14px,env(safe-area-inset-left));top:10px;width:min(30vw,260px)}
+.bar{height:12px;border-radius:7px;background:rgba(255,255,255,.18);overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#e53b2f,#f6c453 50%,#4cd36a);transition:width .15s;transform-origin:right}
+#mm{position:absolute;left:max(14px,env(safe-area-inset-left));top:calc(10px + min(8vh,52px));width:min(26vw,190px);height:min(26vw,190px);border-radius:14px;border:1px solid rgba(255,255,255,.25)}
+#banner{position:fixed;left:50%;top:26%;transform:translate(-50%,-50%);z-index:6;font-size:min(8vh,46px);font-weight:900;text-shadow:0 3px 14px #000;opacity:0;transition:opacity .35s;pointer-events:none;text-align:center;white-space:nowrap}
+#banner.show{opacity:1}
+#ctl{position:fixed;inset:0;z-index:7;display:none;pointer-events:none}
+#ctl.show{display:block}
+.pad{position:absolute;bottom:max(16px,env(safe-area-inset-bottom));width:min(19vh,120px);height:min(19vh,120px);border-radius:50%;background:rgba(255,255,255,.16);border:2px solid rgba(255,255,255,.38);display:flex;align-items:center;justify-content:center;font-size:min(8vh,44px);pointer-events:auto;touch-action:none;color:#fff}
+.pad.on{background:rgba(255,255,255,.42)}
+#wheel{position:absolute;left:max(18px,env(safe-area-inset-left));bottom:max(12px,env(safe-area-inset-bottom));width:min(36vh,210px);height:min(36vh,210px);pointer-events:auto;touch-action:none;opacity:.92;filter:drop-shadow(0 4px 10px rgba(0,0,0,.6))}
+#wsvg{width:100%;height:100%;display:block}
+#bG{right:max(18px,env(safe-area-inset-right));background:rgba(70,200,100,.3);border-color:rgba(120,255,150,.7);width:min(24vh,150px);height:min(24vh,150px);font-size:min(4.4vh,22px);font-weight:800}
+#bB{right:calc(max(18px,env(safe-area-inset-right)) + min(24vh,150px) + 20px);background:rgba(230,70,60,.3);border-color:rgba(255,130,120,.7);font-size:min(4vh,20px);font-weight:800}
+#bH{right:max(18px,env(safe-area-inset-right));bottom:calc(max(16px,env(safe-area-inset-bottom)) + min(24vh,150px) + 12px);width:min(11vh,64px);height:min(11vh,64px);font-size:min(3.2vh,15px);font-weight:800}
+#bF{display:none;right:max(18px,env(safe-area-inset-right));bottom:calc(max(16px,env(safe-area-inset-bottom)) + min(24vh,150px) + 12px);width:min(16vh,96px);height:min(16vh,96px);background:rgba(240,170,40,.3);border-color:rgba(255,200,90,.8);font-size:min(3.6vh,18px);font-weight:800}
+#bE{left:calc(max(18px,env(safe-area-inset-left)) + min(36vh,210px) + 16px);bottom:max(16px,env(safe-area-inset-bottom));width:min(15vh,90px);height:min(15vh,90px);background:rgba(80,140,230,.32);border-color:rgba(140,180,255,.7);font-size:min(4vh,20px);font-weight:800;display:none}
+#pauseBtn{position:absolute;left:50%;top:10px;transform:translateX(-50%);width:min(8vh,44px);height:min(8vh,44px);border-radius:12px;background:rgba(10,14,22,.55);border:1px solid rgba(255,255,255,.25);pointer-events:auto;font-size:min(4vh,20px);display:flex;align-items:center;justify-content:center;touch-action:none}
+.panel{background:rgba(10,14,22,.86);border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:22px 28px;min-width:min(70vw,460px);max-width:90vw;display:flex;flex-direction:column;gap:12px;text-align:center}
+.panel h2{margin:0;font-size:min(7vh,36px)}
+.panel p{margin:0;font-size:min(3.8vh,17px);opacity:.88;line-height:1.6}
+#dmgVig{position:fixed;inset:0;z-index:4;pointer-events:none;background:radial-gradient(ellipse at center,rgba(255,0,0,0) 55%,rgba(255,30,20,.55));opacity:0;transition:opacity .25s}
+#load{background:#0b1018;z-index:30}
+#rot{position:fixed;inset:0;background:#0b1018;z-index:40;display:none;align-items:center;justify-content:center;font-size:24px;text-align:center;padding:20px}
+@media (orientation:portrait){#rot{display:flex}}
+#stars{position:fixed;top:14px;left:50%;transform:translateX(-50%);margin-top:44px;color:#ffd34d;font-size:26px;letter-spacing:6px;text-shadow:0 2px 6px rgba(0,0,0,.6);z-index:30;pointer-events:none}
+#stick{position:fixed;left:max(18px,env(safe-area-inset-left));bottom:18px;width:150px;height:150px;pointer-events:auto;border-radius:50%;background:rgba(12,16,22,.35);border:2px solid rgba(255,255,255,.25);z-index:20;touch-action:none;display:none}
+#stickKnob{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:rgba(255,255,255,.35);border:2px solid rgba(255,255,255,.5);pointer-events:none}
+</style></head><body>
+<canvas id="c"></canvas>
+<div id="dmgVig"></div>
+<div id="hud">
+  <div class="pill" id="spdBox"><b id="sv">0</b> <span>كم/س</span></div>
+  <div class="pill" id="dmgBox"><span>حالة العربية</span><div class="bar"><i id="dv"></i></div></div>
+  <canvas id="mm" width="220" height="220"></canvas>
+</div>
+<div id="stars"></div>
+<div id="banner"></div>
+<div id="ctl">
+  <div id="stick"><div id="stickKnob"></div></div>
+  <div id="wheel"><svg viewBox="-100 -100 200 200" id="wsvg"><circle r="86" fill="none" stroke="#15171a" stroke-width="20"/><circle r="86" fill="none" stroke="#3a3f46" stroke-width="14"/><circle r="86" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="3" transform="translate(0,-2)"/><path d="M-80,6 L-22,10 L-14,28 L14,28 L22,10 L80,6 L80,18 L28,24 L18,44 L8,86 L-8,86 L-18,44 L-28,24 L-80,18 Z" fill="#23272c" stroke="#555" stroke-width="2"/><circle r="22" fill="#1b1e22" stroke="#666" stroke-width="3"/><circle r="9" fill="#d33"/><rect x="-6" y="-92" width="12" height="20" rx="3" fill="#e8c14a"/></svg></div>
+  <div class="pad" id="bB">فرامل</div><div class="pad" id="bG">بنزين</div><div class="pad" id="bH">كلاكس</div><div class="pad" id="bF">اضرب</div><div class="pad" id="bE">اركب</div>
+  <div id="pauseBtn">❚❚</div>
+</div>
+<div class="ov show" id="menu"><div class="box">
+  <h1>حرامي عربيات<small>مدينة حرة · عربيات كبيرة · بحر تعوم فيه</small></h1>
+  <button class="btn main" id="play">العب</button>
+  <div class="row" id="cars"></div><div id="carDesc" style="font-size:13px;opacity:.8;text-align:center;margin-top:-4px"></div>
+  <div class="row" id="colors"></div>
+  <div class="row" id="qual"><div class="chip" data-q="low">جودة: خفيفة</div><div class="chip" data-q="med">متوسطة</div><div class="chip" data-q="high">عالية</div></div>
+  <div class="row"><div class="chip" id="muteBtn">الصوت: شغال</div><div class="chip" id="helpBtn">إزاي ألعب</div></div>
+</div><div id="ver">v0.4.0</div></div>
+<div class="ov" id="pause"><div class="panel"><h2>الإيقاف المؤقت</h2><button class="btn main" id="resume">كمّل</button><button class="btn" id="menuP">القائمة الرئيسية</button></div></div>
+<div class="ov" id="help"><div class="panel"><h2>إزاي ألعب</h2><p>امشي في المدينة، اركب أي عربية واقفة أو واقفة قدامك، وقود بحرية في الشوارع أو انزل اعوم في البحر.<br>الموبايل: الطارة للتوجيه، «بنزين» للسرعة والجري، «فرامل» وللرجوع للخلف، «اركب/انزل» لما تكون جنب عربية، 📯 للكلاكس.<br>الكمبيوتر: الأسهم أو WASD، E أو Enter للركوب والنزول، H للكلاكس، Esc للإيقاف.<br>خد بالك من الحيطان والعربيات، العربية بتبوظ لو خبطت كتير.. ولو نزلت البحر بالعربية هتغرق!</p><button class="btn main" id="helpOk">تمام</button></div></div>
+<div class="ov show" id="load"><div style="font-size:30px;font-weight:800">جاري تحميل المدينة…</div></div>
+<div id="rot">لف الموبايل بالعرض 📱↔️</div>
+<script src="game.js"></script>
+</body></html>
