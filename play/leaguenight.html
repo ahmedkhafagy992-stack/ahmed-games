@@ -49,6 +49,14 @@ table{border-collapse:collapse;width:100%}th,td{padding:.25em .5em;text-align:ce
 .goal{animation:gl .9s}@keyframes gl{0%{background:#ffd84d;color:#000}100%{}}
 .ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
 .rules li{margin:.25em 0;text-align:right}
+/* mobile-landscape menu fix */
+@media (max-height:420px){
+#app{padding:max(1vh,env(safe-area-inset-top)) max(2.2vw,env(safe-area-inset-right)) max(1vh,env(safe-area-inset-bottom)) max(2.2vw,env(safe-area-inset-left))}
+h1{font-size:30px}
+.center{justify-content:safe center;overflow:auto;min-height:0;gap:.6vh}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:.8vh 1.2vw;min-width:min(80vw,30em)}
+.btn{padding:.35em 1em}
+}
 </style></head><body>
 <div id="bg"><i style="left:6%"></i><i style="left:30%"></i><i style="left:62%"></i><i style="left:86%"></i></div>
 <div id="app"></div>
