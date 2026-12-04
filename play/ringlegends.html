@@ -485,33 +485,47 @@ function updateLabels(){const W=innerWidth,H=innerHeight;
 // ---------- pose engine ----------
 function lerpRot(o,axis,v,k){o.rotation[axis]=lerp(o.rotation[axis],v,k)}
 function poseW(w,dt){
- const P=w.P, k=Math.min(1,dt*14), t=w.t;
+ const P=w.P, st=w.state;
+ const KS={idle:8,walk:10,enter:10,strike:22,groggy:9,lift:12,carried:12,slamfall:26,down:9,getup:6.5,sig:15,sigv:15,climb:12,unhook:12,celebrate:10,tossed:14,pin:12,pinned:12,out:10};
+ const k=Math.min(1,dt*(KS[st]||12)), t=w.t;
  const D={shoLx:.15,shoRx:.15,shoLz:.12,shoRz:-.12,elbLx:-.35,elbRx:-.35,hipLx:0,hipRx:0,kneeLx:0,kneeRx:0,bodyX:0,bodyZ:0,bodyY:0,headX:0,headZ:0,lean:0};
- const st=w.state;
  if(st==='idle'||st==='walk'||st==='enter'){
   const sp=w.speed, ph=w.walkPh, amp=clamp(sp*.3,0,.7);
-  D.hipLx=Math.sin(ph)*amp; D.hipRx=-Math.sin(ph)*amp; D.kneeLx=Math.max(0,-Math.sin(ph))*amp*1.2; D.kneeRx=Math.max(0,Math.sin(ph))*amp*1.2;
+  D.hipLx=Math.sin(ph)*amp; D.hipRx=-Math.sin(ph)*amp; D.kneeLx=Math.max(0,-Math.sin(ph))*.95*amp*1.2+amp*.08; D.kneeRx=Math.max(0,Math.sin(ph))*amp*1.2+amp*.08;
   D.shoLx=.15-Math.sin(ph)*amp*.7; D.shoRx=.15+Math.sin(ph)*amp*.7;
-  if(st==='idle'||sp<.1){D.shoLx=-.5+Math.sin(t*2)*.05; D.shoRx=-.5-Math.sin(t*2)*.05; D.elbLx=-.95; D.elbRx=-.95; D.shoLz=.25; D.shoRz=-.25}
+  D.elbLx=-.35-Math.max(0,Math.sin(ph))*amp*.45; D.elbRx=-.35-Math.max(0,-Math.sin(ph))*amp*.45;
+  if(amp>.05){D.bodyZ=Math.sin(ph)*.13*Math.min(1,amp*2); D.bodyX=.05+amp*.15; D.headX=-.05+Math.abs(Math.sin(ph))*.05; D.headZ=-Math.sin(ph)*.06}
+  if(st==='idle'||sp<.1){D.shoLx=-.5+Math.sin(t*1.7)*.06; D.shoRx=-.5-Math.sin(t*1.7+.4)*.06; D.elbLx=-.95; D.elbRx=-.95; D.shoLz=.25; D.shoRz=-.25; D.bodyY=Math.sin(t*1.7)*.012; D.bodyZ=Math.sin(t*.9)*.02}
   if(st==='enter'){D.shoRx=-2.9; D.elbRx=-.2}
-  D.bodyY=Math.abs(Math.sin(ph))*.035*(sp>.1?1:0);
+  D.bodyY+=Math.abs(Math.sin(ph))*.035*(sp>.1?1:0);
  }else if(st==='strike'){
   const p=t/.42;
-  if(w.kick){D.hipRx=p<.45?-1.55*ease(p/.45):-1.55*(1-(p-.45)/.55); D.kneeRx=p<.45?-.4:0; D.shoLx=-.9; D.shoRx=-.4; D.bodyX=-.1}
-  else{const sx=w.strikeArm>0?'shoR':'shoL';
-   D[sx+'x']=p<.3?lerp(-.5,-1.7,ease(p/.3)):lerp(-1.7,-.5,(p-.3)/.7); D[sx==='shoR'?'elbRx':'elbLx']=-.08;
-   const ox=w.strikeArm>0?'shoL':'shoR'; D[ox+'x']=-.75; D[ox==='shoL'?'elbLx':'elbRx']=-1.05; D.bodyZ=w.strikeArm>0?.2:-.2; D.bodyX=.08}
+  if(w.kick){
+   if(p<.2){const q=ease(p/.2); D.hipRx=.35*q; D.kneeRx=-.3*q; D.bodyX=.12*q; D.shoLx=-.6; D.shoRx=-.6}
+   else if(p<.45){const q=ease((p-.2)/.25); D.hipRx=lerp(.35,-1.7,q); D.kneeRx=lerp(-.3,-.15,q); D.bodyX=lerp(.12,-.18,q); D.shoLx=-.9; D.shoRx=-.3}
+   else{const q=ease((p-.45)/.55); D.hipRx=lerp(-1.7,0,q); D.kneeRx=lerp(-.15,0,q); D.bodyX=lerp(-.18,0,q); D.shoLx=-.5; D.shoRx=-.5}
+  }else{const sx=w.strikeArm>0?'shoR':'shoL', dir=w.strikeArm>0?1:-1;
+   const ex=sx+'x', eb=sx==='shoR'?'elbRx':'elbLx', ox=sx==='shoR'?'shoL':'shoR', ob=sx==='shoR'?'elbLx':'elbRx';
+   if(p<.2){const q=ease(p/.2); D[ex]=lerp(-.5,-.05,q); D.bodyZ=-.14*dir*q; D.bodyX=.02; D[eb]=-1.1}
+   else if(p<.45){const q=ease((p-.2)/.25); D[ex]=lerp(-.05,-1.8,q); D[eb]=lerp(-1.1,-.06,q); D.bodyZ=lerp(-.14,.3,q)*dir; D.bodyX=lerp(.02,.24,q)}
+   else{const q=ease((p-.45)/.55); D[ex]=lerp(-1.8,-.5,q); D[eb]=lerp(-.06,-.35,q); D.bodyZ=lerp(.3,0,q)*dir; D.bodyX=lerp(.24,.06,q)}
+   D[ox+'x']=-.75; D[ob]=-1.05}
  }else if(st==='groggy'){
-  D.bodyZ=Math.sin(t*3.2)*.22; D.bodyX=Math.sin(t*2.1)*.1+.12; D.shoLx=.3; D.shoRx=.3; D.elbLx=-.15; D.elbRx=-.15; D.headZ=Math.sin(t*3.2+.5)*.3; D.headX=.15;
+  D.bodyZ=Math.sin(t*3.2)*.22; D.bodyX=Math.sin(t*2.1)*.1+.14; D.shoLx=.3; D.shoRx=.3; D.elbLx=-.15; D.elbRx=-.15; D.headZ=Math.sin(t*3.2+.5)*.3; D.headX=.15; D.bodyY=-.04+Math.sin(t*6.3)*.02;
  }else if(st==='lift'){
   D.shoLx=-2.9; D.shoRx=-2.9; D.elbLx=-.2; D.elbRx=-.2; D.hipLx=.25; D.hipRx=-.25; D.kneeLx=-.35; D.kneeRx=-.35; D.bodyY=-.12; D.bodyX=-.12;
  }else if(st==='carried'){
   D.bodyX=-Math.PI/2; D.shoLx=-.4+Math.sin(t*7)*.25; D.shoRx=-.4-Math.sin(t*7)*.25; D.hipLx=.3*Math.sin(t*6); D.hipRx=-.3*Math.sin(t*6);
  }else if(st==='slamfall'){
-  const p=Math.min(1,t/.2); D.bodyX=-Math.PI/2*ease(p);
+  const p=Math.min(1,t/.24); D.bodyX=-Math.PI/2*(p*p);
+  if(p>.65){D.shoLx=-.9; D.shoRx=-.9; D.shoLz=.55; D.shoRz=-.55; D.elbLx=-.2; D.elbRx=-.2; D.hipLx=.32; D.hipRx=-.32; D.headX=.25}
  }else if(st==='down'){
-  D.bodyX=-Math.PI/2; D.shoLx=-.3; D.shoRx=-.3; D.hipLx=.12; D.hipRx=-.12;
+  D.bodyX=-Math.PI/2; D.shoLx=-.3; D.shoRx=-.3; D.shoLz=.3; D.shoRz=-.3; D.hipLx=.12; D.hipRx=-.12;
   if(w.downT<.6)D.bodyY=Math.sin(w.downT/.6*Math.PI)*.15;
+ }else if(st==='getup'){
+  const p=Math.min(1,t/.85);
+  if(p<.45){const q=ease(p/.45); D.bodyX=lerp(-Math.PI/2,-.8,q); D.hipLx=.55; D.hipRx=.55; D.kneeLx=-1.9; D.kneeRx=-1.9; D.shoLx=-.95; D.shoRx=-.95; D.elbLx=-.55; D.elbRx=-.55; D.bodyY=-.16; D.headX=.3}
+  else{const q=ease((p-.45)/.55); D.bodyX=lerp(-.8,0,q); D.hipLx=lerp(.55,0,q); D.hipRx=lerp(.55,0,q); D.kneeLx=lerp(-1.9,-.12,q); D.kneeRx=lerp(-1.9,-.12,q); D.shoLx=lerp(-.95,-.5,q); D.shoRx=lerp(-.95,-.5,q); D.elbLx=lerp(-.55,-.95,q); D.elbRx=lerp(-.55,-.95,q); D.bodyY=Math.sin(q*Math.PI)*-.09; D.headX=lerp(.3,0,q)}
  }else if(st==='sig'){
   const s=w.def.sigT, p=t;
   if(s==='stunner'||s==='superkick'||s==='chop'){
@@ -579,7 +593,7 @@ function hurt(w,dmg,src,kb=1.2){
 }
 // ---------- strike ----------
 function doStrike(w){if(!canAct(w)||w.atkCd>0)return;
- w.state='strike'; w.t=0; w.atkCd=w.isPlayer?.32:rnd(.8,1.5); w.kick=Math.random()<.3; w.strikeArm*=-1; w.hitDone=false;
+ w.state='strike'; w.t=0; w.atkCd=w.isPlayer?.32:rnd(.8,1.5); w.kick=Math.random()<.3; w.strikeArm*=-1; w.hitDone=false; w.lunge=.3;
  const o=nearestOpp(w,3.5); if(o)faceTo(w,o.root.position.x,o.root.position.z,1)}
 // ---------- grapple ----------
 function nearRopes(p){return Math.abs(p.x)>RING-.85||Math.abs(p.z)>RING-.85}
@@ -664,11 +678,13 @@ function updateW(w,dt){
    if(w.isPlayer&&G.state==='fight'&&!G.paused){const [wx,wz]=worldMove(); mx=wx; mz=wz;
     const l=Math.hypot(mx,mz); if(l>.12){spd=l>.85?4.6:3.2; mx/=l; mz/=l; w.state='walk'; faceTo(w,p.x+mx,p.z+mz,dt*1.4)} else w.state='idle'}
    else if(w.aiMove){mx=w.aiMove.x; mz=w.aiMove.z; spd=w.aiMove.sp; if(mx||mz)faceTo(w,p.x+mx,p.z+mz,dt*1.4)}
-   if(spd>0){p.x+=mx*spd*dt; p.z+=mz*spd*dt; w.speed=spd; w.walkPh+=dt*spd*2.6}
-   else{w.speed=0;
+   if(spd>0){w.speed=Math.min(spd,(w.speed||0)+dt*13); w.lmx=mx; w.lmz=mz; p.x+=mx*w.speed*dt; p.z+=mz*w.speed*dt; w.walkPh+=dt*w.speed*2.6}
+   else{w.speed=Math.max(0,(w.speed||0)-dt*16);
+    if(w.speed>.05&&w.lmx!==undefined){p.x+=w.lmx*w.speed*dt; p.z+=w.lmz*w.speed*dt; w.walkPh+=dt*w.speed*2.6}
     if(w.isPlayer){const o=nearestOpp(w,3.2); if(o)faceTo(w,o.root.position.x,o.root.position.z,dt)}}
    break}
-  case 'strike':{if(!w.hitDone&&w.t>.15){w.hitDone=true;
+  case 'strike':{if(w.lunge>0&&w.t<.34){w.lunge-=dt; p.x+=Math.sin(w.face)*1.9*dt; p.z+=Math.cos(w.face)*1.9*dt}
+   if(!w.hitDone&&w.t>.15){w.hitDone=true;
     const o=nearestOpp(w,1.75);
     if(o){const dx=o.root.position.x-p.x, dz=o.root.position.z-p.z, d=Math.hypot(dx,dz);
      const dot=(Math.sin(w.face)*dx+Math.cos(w.face)*dz)/(d||1);
@@ -676,7 +692,8 @@ function updateW(w,dt){
       if(o.hp<32&&o.state!=='down'&&Math.random()<.3&&['idle','walk','strike'].includes(o.state)){o.state='groggy'; o.t=0; o.groggy=1.7}}}
    }
    if(w.t>.42){w.state='idle'; w.t=0} break}
-  case 'groggy':{w.speed=0; if(w.groggy<=0||w.t>3){w.state='idle'; w.groggy=0; w.t=0} break}
+  case 'groggy':{w.speed=0; if(Math.random()<dt*1.1){p.x+=rnd(-.05,.05); p.z+=rnd(-.05,.05)}
+   if(w.groggy<=0||w.t>3){w.state='idle'; w.groggy=0; w.t=0} break}
   case 'lift':{resolveCarry(w,dt);
    const dur=w.liftKind==='toss'?.8:w.liftKind==='table'?1.15:1.0;
    if(w.t>=dur)finishLift(w); break}
@@ -684,7 +701,10 @@ function updateW(w,dt){
   case 'slamfall':{p.y=lerp(p.y,groundY(p.x,p.z)+.12,dt*16); if(w.t>.24){w.state='down'; w.downT=1.7+(1-w.hp/100)*1.8; w.bounce=.3} break}
   case 'down':{p.y=lerp(p.y,groundY(p.x,p.z)+.1,dt*10); w.downT-=dt;
    if(w.bounce>0){w.bounce-=dt*2.2; p.y+=Math.max(0,w.bounce)*.3*Math.abs(Math.sin(w.bounce*18))}
-   if(w.downT<=0){w.state='idle'; w.t=0; w.hp=Math.max(w.hp,12);
+   if(w.downT<=0){w.state='getup'; w.t=0; w.hp=Math.max(w.hp,12)}
+   break}
+  case 'getup':{w.speed=0;
+   if(w.t>=.85){w.state='idle'; w.t=0;
     if(w.groggyAfter>0){w.state='groggy'; w.groggy=w.groggyAfter; w.groggyAfter=0}}
    break}
   case 'sig':{const o=w.sigTarget, slam=SIG_SLAM.includes(w.def.sigT), imp=slam?1.35:.8, dur=slam?2.1:1.5;
