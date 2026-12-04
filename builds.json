@@ -909,6 +909,32 @@
    "web": "play/voicemillionaire.html",
    "webver": "1.0.0",
    "land": true
+  },
+  {
+   "slug": "matchvoice",
+   "name": "مباريات ناطقة",
+   "cat": "football",
+   "emoji": "📺",
+   "hue": 205,
+   "tag": "اسأل بصوتك عن مباريات النهاردة ونتائج الأهلي وأي دوري، والتطبيق يرد عليك بصوته.",
+   "note": "ملحوظة: المواعيد والنتائج من مصدر مجاني غير رسمي، وتغطية الدوري المصري فيه محدودة. الصوت بيشتغل أفضل في التطبيق المثبّت.",
+   "ver": "1.0.0",
+   "apk": {
+    "id": "1eVBX2ZLUF9PwW_nk6MvyYheg59WbJH03",
+    "file": "MatchVoice-1.0.0.apk",
+    "mb": 0.1,
+    "at": "2026-12-04"
+   },
+   "pc": {
+    "id": "12NmwtrRMoqqVKRHtSzTGPTbGkOcElYUS",
+    "file": "MatchVoice-PC-1.0.0.zip",
+    "mb": 0.1,
+    "at": "2026-12-04"
+   },
+   "pcver": "1.0.0",
+   "web": "play/matchvoice.html",
+   "webver": "1.0.0",
+   "land": true
   }
  ]
 }
