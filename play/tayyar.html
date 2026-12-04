@@ -69,7 +69,7 @@ h2{margin:0 0 8px;font-size:22px}
 .help b{color:#8fc4ff}
 @media (max-height:420px){#adi{width:92px;height:92px}#pfd .pbox b{font-size:16px}h1{font-size:26px}.btn{padding:9px 16px;font-size:15px}.card{padding:6px 10px}}
 
-/* 1.1.8 simple UI */
+/* 1.1.12 simple UI */
 #adi,#nav,#sys,#lg,#pfd .pbox:nth-child(2),#pfd .pbox:nth-child(4){display:none!important}
 body.more #sys{display:block!important}
 #btns,#btns2,#apPanel,#rudL,#rudR,#brk{display:none}body.more #rudL,body.more #rudR,body.more #brk{display:block}
@@ -106,7 +106,7 @@ body.cockpit #dash::after{content:'';position:absolute;left:50%;bottom:-70px;wid
  <div id="apPanel" class="hide"><button class="tb" id="apAU">▲ ارتفاع</button><button class="tb" id="apAD">▼ ارتفاع</button><div id="apInfo"></div><button class="tb" id="apHL">◀ اتجاه</button><button class="tb" id="apHR">اتجاه ▶</button><button class="tb" id="apSU">+ سرعة</button><button class="tb" id="apSD">− سرعة</button></div>
 </div>
 <div id="sMenu" class="scr"><h1>✈ طيّار</h1><div class="sub">محاكي طيران مدني • أقلع، طِر، واهبط بين المطارات</div>
- <button class="btn" id="mPlay">▶ العب الآن</button><button class="btn sec" id="mSet">الإعدادات</button><button class="btn sec" id="mSetup">اختر الطائرة والرحلة</button><button class="btn sec" id="mHelp">طريقة اللعب</button><div class="sub" style="margin-top:12px">الإصدار 1.1.8 • الخريطة خيالية وليست جغرافيا حقيقية</div></div>
+ <button class="btn" id="mPlay">▶ العب الآن</button><button class="btn sec" id="mSet">الإعدادات</button><button class="btn sec" id="mSetup">اختر الطائرة والرحلة</button><button class="btn sec" id="mHelp">طريقة اللعب</button><div class="sub" style="margin-top:12px">الإصدار 1.1.12 • الخريطة خيالية وليست جغرافيا حقيقية</div></div>
 <div id="sSetup" class="scr hide"><h2>جهّز رحلتك</h2>
  <div class="row" style="align-items:stretch">
   <div class="card" style="min-width:260px"><h3>الطائرة</h3><div class="row"><button class="btn sm sec" id="acPrev">◀</button><div style="text-align:center;min-width:190px"><div id="acName"></div><div class="stat" id="acStat"></div></div><button class="btn sm sec" id="acNext">▶</button></div><div class="row" id="livRow"></div></div>
@@ -336,7 +336,7 @@ function initGfx(q){
     #include <tonemapping_fragment>
     #include <colorspace_fragment>
    }`});
-  const sg=new THREE.PlaneGeometry(1,1,1,1);sg.rotateX(-Math.PI/2);W.sea=new THREE.Mesh(sg,smat);W.sea.scale.set(400000,1,400000);W.sea.frustumCulled=false;W.sea.renderOrder=-6;scene.add(W.sea);
+  smat.polygonOffset=true;smat.polygonOffsetFactor=6;smat.polygonOffsetUnits=24;const sg=new THREE.PlaneGeometry(1,1,160,160);sg.rotateX(-Math.PI/2);W.sea=new THREE.Mesh(sg,smat);W.sea.scale.set(400000,1,400000);W.sea.frustumCulled=false;W.sea.renderOrder=-6;scene.add(W.sea);
   setTime('day');W.common=common;
   addEventListener('resize',()=>{renderer.setSize(innerWidth,innerHeight,false);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix()});
 }
@@ -768,14 +768,16 @@ class Flight{
     } else if(!this.ap.on){this.holdG=null}
     if(!this.onGround&&this.flightTime>12)this.climbHold=false;
     {const LA=this.la;if(LA&&LA.on&&LA.act&&!this.onGround&&!this.ap.on){
-      if(Math.abs(c.pitch)<.15){const q=this.laPP==null?0:(st.pitchR-this.laPP)/Math.max(dt,1e-3);this.laQ=(this.laQ||0)*.8+q*.2;const kp=LA.flare?10:(s.kind==='light'?9:8);this.laI=clamp((this.laI||0)+(LA.gam-st.gammaR)*dt*(LA.flare?1.5:.9),-.5,.5);pitchIn=clamp((LA.gam-st.gammaR)*kp+this.laI-this.laQ/Math.max(s.pitchRate,.05)*LAD,-1,1)*.9}
+      if(Math.abs(c.pitch)<.06){const q=this.laPP==null?0:(st.pitchR-this.laPP)/Math.max(dt,1e-3);this.laQ=(this.laQ||0)*.8+q*.2;const kp=LA.flare?10:(s.kind==='light'?9:8);this.laI=clamp((this.laI||0)+(LA.gam-st.gammaR)*dt*(LA.flare?1.5:.9),-.5,.5);pitchIn=clamp((LA.gam-st.gammaR)*kp+this.laI-this.laQ/Math.max(s.pitchRate,.05)*LAD,-1,1)*.9}
       this.laPP=st.pitchR;
-      if(Math.abs(c.roll)<.15)rollIn=clamp((LA.bank-st.bank)*.03,-1,1);
+      if(LA.hi&&Math.abs(c.pitch)>.06)pitchIn=-Math.abs(c.pitch);
+      if(Math.abs(c.roll)<.1)rollIn=clamp((LA.bank-st.bank)*.03,-1,1);
       {const pdl=st.pitchR*R2D,cap=s.kind==='light'?7:(s.id==='b777'?6:7.5);if(false&&LA.flare&&pdl>cap&&Math.abs(c.pitch)<.15)pitchIn=Math.min(pitchIn,-.15-(pdl-cap)*.1)}
       c.thr=LA.thr}
     if(LA&&this.onGround&&LA.roll){if(Math.abs(c.yaw)<.1)yawIn=LA.yaw;c.thr=0}}
     if(c.assist&&!this.onGround){const pd=st.pitchR*R2D;const lim=(s.jet?18:s.kind==='light'?12:18);if(pd>lim)pitchIn=Math.min(pitchIn*clamp(1-(pd-lim)/5,0,1),-clamp((pd-lim-2)/6,0,1)*.9);else if(pd<-18)pitchIn=Math.max(pitchIn*clamp(1-(-18-pd)/5,0,1),clamp((-18-pd-2)/6,0,1)*.9)}
     if(this.onGround&&!(this.la&&this.la.roll&&this.la.on)&&Math.abs(c.yaw)<.1&&Math.abs(c.roll)>.12)yawIn=clamp(c.roll,-.6,.6)*(.4+.6*Math.min(1,V/8));
+    if(this.la&&this.la.cap&&!this.onGround&&!this.ap.on&&Math.abs(c.roll)<.1)rollIn=clamp((this.la.capBank-st.bank)*.03,-1,1);
     if(this.levelT>0){this.levelT-=dt;if(!this.onGround||this.wowAny)rollIn=clamp(-st.bank*.08,-1,1)}this.yawEff=yawIn;
     // moment-like rate targets
     const trimA=s.CL0*.3/s.CLa+.03;
@@ -908,38 +910,53 @@ function cruiseTarget(){const leg=dist2(AIRPORTS[GM.from],AIRPORTS[GM.dest]);ret
 function descGrad(){return F.s.kind==='light'?.06:.0787}
 function guideAlt(dd){const el=AIRPORTS[GM.dest].elev,A=9500,g2=descGrad();const h=dd<=A?dd*.0524:(A*.0524+(dd-A)*g2);return el+12+Math.min(h,Math.max(cruiseTarget()-el,0))}
 function todDist(){const el=AIRPORTS[GM.dest].elev,A=9500;return A+Math.max(cruiseTarget()-el-A*.0524,0)/descGrad()}
-function navTarget(){const ai=approachInfo(),r=ai.r;
-  if(ai.ok&&ai.along<22000&&Math.abs(ai.lat)<ai.along*.22+250)return{hdg:ai.hdg-clamp(ai.locDev*8,-18,18),mode:'loc',ai};
-  const fd=ai.along>16000||ai.along<0?14000:Math.max(14000,ai.along+1500);
-  const fx=r.tdx-r.fx*fd,fz=r.tdz-r.fz*fd;const toFix=Math.hypot(F.pos.x-fx,F.pos.z-fz);
-  return{hdg:bearingTo(F.pos.x,F.pos.z,{x:fx,z:fz}),mode:'fix',ai,gdd:toFix+fd+330}}
-function navUpdate(){if(!F||!F.ap.on||!F.ap.nav||F.onGround||GM.landed)return;const st=F.state();const d=AIRPORTS[GM.dest],dd=dist2(F.pos,d);const t=navTarget();
+function navLockSet(){const sv=F.ap.nav;F.ap.nav=false;F.ap.lock=null;const dd=dist2(F.pos,AIRPORTS[GM.dest]);
+  const ai=approachInfo();F.ap.nav=sv;let T=ai.T,sg=ai.sg;
+  if(dd<=60000&&T!==GM.dest){T=GM.dest;let b=null;for(const g of [1,-1]){const r=apRunwayFrame(T,g);const dx=F.pos.x-r.tdx,dz=F.pos.z-r.tdz;const al=-(dx*r.fx+dz*r.fz),la=dx*Math.cos(r.hdg*D2R)+dz*Math.sin(r.hdg*D2R);const sc=(al>0?Math.hypot(al,la*2):1e9+Math.abs(al));if(!b||sc<b.sc)b={g,sc}}sg=b.g}
+  F.ap.lock={T,sg};F.ap.pat=null}
+function navTarget(){const ai=approachInfo(),r=ai.r;const A=F.ap;const Fd=F.s.kind==='light'?5000:7500;
+  const wp=(al,la)=>{const hx=Math.cos(r.hdg*D2R),hz=Math.sin(r.hdg*D2R);return{x:r.tdx-r.fx*al+hx*la,z:r.tdz-r.fz*al+hz*la}};
+  const locOK=ai.ok&&ai.along<22000&&Math.abs(ai.lat)<ai.along*.22+250&&(ai.along>3500||(Math.abs(ai.lat)<ai.along*.05+80&&Math.abs(ai.he)<15));
+  if(locOK&&(A.pat==null||A.pat>=1))A.pat=2;
+  if(A.pat===2&&(ai.along<-300||Math.abs(ai.lat)>Math.max(ai.along,0)*.6+700||Math.abs(ai.he)>100)){A.pat=null}
+  if(A.pat===2)return{hdg:ai.hdg-clamp(ai.locDev*8,-18,18),mode:'loc',ai};
+  if(A.pat==null){A.side=ai.lat>=-100?1:-1;A.pat=0}
+  let tg;if(A.pat===0){tg=wp(Fd+2500,A.side*2500);if(Math.hypot(F.pos.x-tg.x,F.pos.z-tg.z)<900){A.pat=1}}
+  if(A.pat===1){tg=wp(Fd,0);if(Math.hypot(F.pos.x-tg.x,F.pos.z-tg.z)<700){A.pat=2}}
+  if(A.pat===2){tg=wp(Fd,0)}
+  const to=Math.hypot(F.pos.x-tg.x,F.pos.z-tg.z);const wa=A.pat===0?Fd+2500:Fd;
+  return{hdg:bearingTo(F.pos.x,F.pos.z,tg),mode:'fix',ai,gdd:to+wa+330}}
+function navUpdate(){if(!F||!F.ap.on||!F.ap.nav||F.onGround||GM.landed)return;if(!F.ap.lock)navLockSet();const st=F.state();const d=AIRPORTS[F.ap.lock.T],dd=dist2(F.pos,d);const t=navTarget();
   F.ap.hdg=((t.hdg%360)+360)%360;const el=d.elev;const gdd=t.mode==='loc'?t.ai.along+330:(t.gdd||dd);F.ap.alt=Math.max(guideAlt(gdd),el+120);
   const sp=F.s,vapp=sp.vs*1.3,vcr=sp.cruise*.95;const agl=st.agl;let v=vapp*1.25+sstep(12000,42000,dd)*(vcr-vapp*1.25);if(dd<14000)v=vapp*1.2;F.ap.spd=clamp(v,sp.vs*1.15,sp.vne*.95);if(agl<1800&&dd>16000)F.ap.spd=Math.min(F.ap.spd,Math.max(st.V,sp.vs*1.3)+18);
   if(sp.spoiler&&!F.onGround){const ov=st.ias>F.ap.spd+18&&dd<48000&&agl>350;F.ctl.spoiler=ov?1:0}
   if(dd<16000&&F.ctl.gear===0&&!sp.noGear)toggleGear();if(dd<13000&&F.ctl.flaps<1)F.ctl.flaps=1;
-  if(t.mode==='loc'&&F.la&&F.la.on&&agl<900&&((t.ai.along<9500&&st.ias<vapp*1.5)||t.ai.along<6500)){F.ctl.spoiler=0;F.ap.on=false;F.ap.nav=false;F.apThr=null;GM.arrived=true;setMsg('وصلنا! بدأ الهبوط التلقائي على '+d.name+' • راقب فقط',8);return}
-  if(t.mode==='loc'&&t.ai.along<4200&&agl<400){F.ap.on=false;F.ap.nav=false;F.apThr=null;setMsg('!الطيار الآلي توقف • هبّط يدوياً الآن (خفّض المانع، العجلات والفلاب)',7)}}
+  const alg=t.mode==='loc'&&Math.abs(t.ai.lat)<t.ai.along*.08+80&&Math.abs(t.ai.he)<18;
+  if(alg&&F.la&&F.la.on&&agl<900&&((t.ai.along<9500&&st.ias<vapp*1.5)||t.ai.along<6500)){F.ctl.spoiler=0;F.ap.on=false;F.ap.nav=false;F.apThr=null;GM.arrived=true;setMsg('وصلنا! بدأ الهبوط التلقائي على '+d.name+' • راقب فقط',8);return}
+  if(alg&&t.ai.along<4200&&agl<400){F.ap.on=false;F.ap.nav=false;F.apThr=null;setMsg('!الطيار الآلي توقف • هبّط يدوياً الآن (خفّض المانع، العجلات والفلاب)',7)}}
 function effWarp(){if(!F||F.crashed||F.stall>.3)return 1;
   if(F.onGround){return(GM.warpMode===0&&GM.landed&&F.la&&F.la.roll&&F.la.on)?(F.vel.length()>14?3:2):1}
   const agl=F.pos.y-Math.max(terrH(F.pos.x,F.pos.z),0);const dd=GM.dd==null?0:GM.dd;
-  if(GM.warpMode===0){const la=F.la&&F.la.act;if(!F.ap.on&&!la){const calm=performance.now()-(GM.stickAt||0)>1500&&Math.abs(F.state().bank)<14&&!GM.landed&&F.s.kind!==undefined;if(!calm||agl<120||dd<14000||F.crashed)return 1;return(dd>26000&&agl>400)?4:2}if(agl<200)return 1;const kk=clamp(210/F.s.cruise,1,3);
-    if(F.ap.on){if(dd>24000)return Math.round(12*kk);if(dd>15000)return Math.round(6*kk);if(dd>11000)return Math.round(3*kk);if(dd>9800&&F.ap.nav)return 2}
+  if(GM.warpMode===0){const la=F.la&&F.la.act;if(!F.ap.on&&!la){const calm=performance.now()-(GM.stickAt||0)>1500&&Math.abs(F.state().bank)<14&&!GM.landed&&F.s.kind!==undefined;if(!calm||agl<120||dd<14000||F.crashed||(GM.ai&&GM.ai.dist<14000))return 1;return(dd>26000&&agl>400)?4:2}if(agl<200)return 1;const kk=clamp(210/F.s.cruise,1,3);
+    if(F.ap.on){if(F.ap.nav&&F.ap.pat===2&&GM.ai&&GM.ai.ok&&GM.ai.along>4300&&agl>150&&Math.abs(GM.ai.he)<30)return 3;if(dd>24000)return Math.round(12*kk);if(dd>15000)return Math.round(6*kk);if(dd>11000)return Math.round(3*kk);if(dd>9800&&F.ap.nav)return 2}
     if(la&&agl>220&&GM.ai){if(GM.ai.along>5200)return 4;if(GM.ai.along>3200)return 2}return 1}
   if(agl<500||dd<14000)return 1;return GM.warpMode}
 function govern(dt,w){
   if(!F||F.onGround||GM.landed||F.crashed||F.stall>.3||GM.warpMode!==0||GM.dd==null)return;
+  if(GM.ai&&GM.ai.dist<9000)return;
   const st=F.state();if(st.agl<150)return;
   const dEnd=F.s.jet?6500:3500,vApp=Math.max(F.s.vs*1.5,35),Tend=200-dEnd/vApp;
   const dd=GM.dd;if(dd<=dEnd)return;
   const hs=Math.max(st.hs,30),rem=Math.max(12,Tend-(GM.tw||0)),req=(dd-dEnd)/rem;
-  const k=clamp(req/(hs*Math.max(1,w)),1,15);if(k<1.03)return;
   const d=AIRPORTS[GM.dest],bx=d.x-F.pos.x,bz=d.z-F.pos.z,bl=Math.hypot(bx,bz)||1;
   if((F.vel.x*bx+F.vel.z*bz)/bl<.3*hs)return;
-  let ex=(k-1)*Math.max(1,w)*dt;const mv=hs*ex;if(mv>dd-dEnd)ex*=(dd-dEnd)/mv;
-  const nx=F.pos.x+F.vel.x*ex,ny=F.pos.y+F.vel.y*ex,nz=F.pos.z+F.vel.z*ex;
-  if(ny-Math.max(terrH(nx,nz),0)<70)return;
-  F.pos.set(nx,ny,nz);GM.warp=Math.round(k*Math.max(1,w));GM.govK=k;
+  const k=clamp(req/(hs*Math.max(1,w)),1,15);let ex=0;
+  if(k>=1.03){ex=(k-1)*Math.max(1,w)*dt;const mv=hs*ex;if(mv>dd-dEnd)ex*=(dd-dEnd)/mv;
+    const nx=F.pos.x+F.vel.x*ex,ny=F.pos.y+F.vel.y*ex,nz=F.pos.z+F.vel.z*ex;
+    if(ny-Math.max(terrH(nx,nz),0)>=70){F.pos.set(nx,ny,nz);GM.warp=Math.round(k*Math.max(1,w));GM.govK=k}}
+  // descent profile: never arrive high. Gentle forced descent toward a 3 degree path while the trip is compressed
+  const ddn=Math.max(0,dd-hs*ex),prof=260+Math.max(0,ddn-dEnd)*.055,agl2=F.pos.y-Math.max(terrH(F.pos.x,F.pos.z),0);
+  if(agl2>prof+80){const drop=Math.min(agl2-prof,120*dt*Math.max(1,k*.5));if(agl2-drop>70)F.pos.y-=drop}
 }
 function etaMin(){const st=F.state();const dd=GM.dd||dist2(F.pos,AIRPORTS[GM.dest]);const hs=Math.max(st.hs,F.s.cruise*.6);let t=0;const Z=GM.warpMode===0?[[45000,1e9,12],[28000,45000,6],[16000,28000,3],[9800,16000,2],[0,9800,1]]:[[0,1e9,GM.warpMode]];for(const z of Z){const part=clamp(dd,z[0],z[1])-z[0];t+=part/hs/z[2]}return t/60}
 function startFlight(opts){
@@ -970,7 +987,7 @@ function startFlight(opts){
     fl.place(dep.x+f.fx*u,dep.elev-minC,dep.z+f.fz*u,hdg);
     fl.ctl.flaps=spec.flaps.length>3?2:1;fl.flapPos=spec.flaps[fl.ctl.flaps];fl.ctl.gear=1;fl.gearPos=1;fl.ctl.thr=0;fl.thr=0;fl.flightTime=0;
     GM.dep=S.from}
-  GM.dest=S.to;GM.from=S.from;GM.warp=1;GM.warpMode=0;if(fl.ap)fl.ap.nav=false;{const bw=document.getElementById('bWarp');if(bw)bw.textContent='سرعة: تلقائي'}GM.cam=0;GM.camYaw=0;GM.camPitch=0;GM.landed=false;GM.ended=false;GM.tw=0;GM.stopMsg=0;GM.taxi=false;GM.stat={maxAlt:0,dist:0,t:0,start:fl.pos.clone()};GM.msg='';GM.tipK='';GM.camQ.copy(fl.q);
+  GM.dest=S.to;GM.from=S.from;GM.farO=0;GM.warp=1;GM.warpMode=0;if(fl.ap)fl.ap.nav=false;{const bw=document.getElementById('bWarp');if(bw)bw.textContent='سرعة: تلقائي'}GM.cam=0;GM.camYaw=0;GM.camPitch=0;GM.landed=false;GM.ended=false;GM.tw=0;GM.stopMsg=0;GM.taxi=false;GM.stat={maxAlt:0,dist:0,t:0,start:fl.pos.clone()};GM.msg='';GM.tipK='';GM.camQ.copy(fl.q);
   const dd=AIRPORTS[S.to];GM.dist0=dist2(fl.pos,dd);
   fl.ap.on=false;fl.ap.alt=Math.round(Math.min(spec.ceiling*.3,spec.kind==='light'?1200:(spec.kind==='prop'?2400:3600)));fl.ap.hdg=Math.round(bearingTo(fl.pos.x,fl.pos.z,dd));fl.ap.spd=Math.round(spec.cruise*.8);
   fl.apCfg=true;
@@ -1025,13 +1042,28 @@ function updateCamera(dt,snap){
   }
   camera.updateProjectionMatrix();
 }
-function approachInfo(){ // guidance for destination
-  const d=AIRPORTS[GM.dest];const f=rwyFrame(d);const L=d.len/2;let best=null;
-  for(const sg of [1,-1]){const r=apRunwayFrame(GM.dest,sg);const dx=F.pos.x-r.tdx,dz=F.pos.z-r.tdz;const along=-(dx*r.fx+dz*r.fz);const lat=dx*Math.cos(r.hdg*D2R)+dz*Math.sin(r.hdg*D2R);
-    const score=along>0?Math.hypot(along,lat*2):1e9+Math.abs(along);if(!best||score<best.score)best={sg,r,along,lat,score}}
-  const{r,along,lat,sg}=best;const ok=along>600&&along<28000&&Math.abs(lat)<along*.45;
+function approachInfo(){ // guidance for the nearest airport in range (else the destination)
+  const st=F.state();let T=GM.dest,bd=1e12;const LK=(F.ap&&F.ap.nav&&F.ap.lock)||null;
+  if(dist2(F.pos,AIRPORTS[GM.from])>25000)GM.farO=1;
+  for(let i=0;i<AIRPORTS.length;i++){if(i===GM.from&&i!==GM.dest&&!GM.farO)continue;const q=dist2(F.pos,AIRPORTS[i]);if(q<bd){bd=q;T=i}}
+  if(bd>20000)T=GM.dest;
+  if(LK)T=LK.T;
+  const d=AIRPORTS[T];
+  const ev=sg=>{const r=apRunwayFrame(T,sg);const dx=F.pos.x-r.tdx,dz=F.pos.z-r.tdz;const along=-(dx*r.fx+dz*r.fz);const lat=dx*Math.cos(r.hdg*D2R)+dz*Math.sin(r.hdg*D2R);const he=wrap180(r.hdg-st.hdg);
+    return{sg,r,along,lat,he,score:(along>0?Math.hypot(along,lat*2):1e9+Math.abs(along))+Math.abs(he)*40}};
+  let best=null;for(const sg of [1,-1]){const e=ev(sg);if(!best||e.score<best.score)best=e}
+  const dist=dist2(F.pos,d);let passed=false;
+  if(LK){best=ev(LK.sg);passed=best.along<=600}
+  else if(best.along<=600&&!(Math.abs(best.he)<35&&Math.abs(best.lat)<150&&best.along>-400&&F.pos.y-d.elev<(best.along+400)*.12+30)){passed=true;best=ev(-best.sg)}
+  const{r,along,lat,sg,he}=best;
+  const ok=!passed&&along>-400&&along<28000&&Math.abs(lat)<Math.max(along,0)*.45+120&&Math.abs(he)<60;
+  const back=!ok&&dist<12000;
+  let tx=r.tdx,tz=r.tdz;
+  if(back){const lead=Math.max(1200,Math.abs(lat)*2.5);
+    if(!passed&&along>Math.abs(lat)*1.5+1500&&Math.abs(he)<100){const rem=Math.max(800,along-lead);tx=r.tdx-r.fx*rem;tz=r.tdz-r.fz*rem}
+    else{tx=r.tdx-r.fx*3500;tz=r.tdz-r.fz*3500}}
   const elev=Math.atan2(F.pos.y-d.elev-3,Math.max(along,1))*R2D;const locDev=Math.atan2(lat,Math.max(along,1))*R2D;
-  return{ok,along,lat,gsDev:elev-3,locDev,sg,r,hdg:r.hdg,elev}}
+  return{ok,along,lat,gsDev:elev-3,locDev,sg,r,hdg:r.hdg,elev,T,he,back,passed,tx,tz,dist}}
 // ===== landing assist =====
 let guideGrp=null,guideKey='';
 function ensureGuide(r,key){
@@ -1048,28 +1080,29 @@ function ensureGuide(r,key){
   const gp=[];for(let al=0;al<=14000;al+=400)gp.push(new THREE.Vector3(r.tdx-r.fx*al,el+3+al*tg,r.tdz-r.fz*al));
   guideGrp.add(mk(gp,0x40ff80,.5))}
 function landUpdate(dt){
-  if(!F.la)F.la={on:S.land!==false,act:false,roll:false};const LA=F.la;LA.act=false;LA.roll=false;if(GM.taxi)return;
+  if(!F.la)F.la={on:S.land!==false,act:false,roll:false};const LA=F.la;LA.act=false;LA.roll=false;LA.cap=false;if(GM.taxi)return;
   const st=F.state(),sp=F.s;
-  let ai=approachInfo();let near=!GM.landed&&!F.crashed&&ai.along<15000&&ai.along>0&&Math.abs(ai.lat)<ai.along*.5+400;
+  let ai=approachInfo();let near=!GM.landed&&!F.crashed&&!ai.back&&ai.along<15000&&ai.along>-400&&Math.abs(ai.lat)<Math.max(ai.along,0)*.5+400&&(Math.abs(ai.he)<55||LA.lat);
   if(LA.lat&&!F.onGround&&!GM.landed&&LA.r){const r=LA.r,dx=F.pos.x-r.tdx,dz=F.pos.z-r.tdz;const along=-(dx*r.fx+dz*r.fz),lat=dx*Math.cos(r.hdg*D2R)+dz*Math.sin(r.hdg*D2R);
     if(along<400&&along>-3500&&Math.abs(lat)<260){ai=Object.assign({},ai,{ok:true,along,lat,r,hdg:r.hdg,sg:ai.sg,gsDev:0,locDev:0,late:true});near=true}else if(along<=-3500)LA.lat=false}
   if(guideGrp){guideGrp.visible=!!(LA.on&&near&&!F.onGround)}
-  if(near&&LA.on){ensureGuide(Object.assign({a:AIRPORTS[GM.dest]},ai.r),GM.dest+':'+ai.sg);if(guideGrp)guideGrp.visible=!F.onGround}
+  if(near&&LA.on){ensureGuide(Object.assign({a:AIRPORTS[ai.T]},ai.r),ai.T+':'+ai.sg);if(guideGrp)guideGrp.visible=!F.onGround}
   if(!LA.on&&!(F.onGround&&GM.landed))return;
   if(F.onGround&&GM.landed&&LA.r){const r=LA.r;const dx=F.pos.x-r.tdx,dz=F.pos.z-r.tdz;const lat=dx*Math.cos(r.hdg*D2R)+dz*Math.sin(r.hdg*D2R);const he=wrap180(st.hdg-r.hdg);
     LA.roll=true;if(sp.spoiler&&st.V>25)F.ctl.spoiler=1;const hr=LA.pH==null?0:wrap180(he-LA.pH)/Math.max(dt,1e-3);LA.pH=he;LA.hr=(LA.hr||0)*.85+hr*.15;{const fg=.12+.75*(1-sstep(8,45,st.V));LA.yaw=clamp(-(he+clamp(lat*.15,-4,4))*.02-LA.hr*.03,-.4,.4)*.12/fg*(sp.kind==='light'?.5:1)}LA.brk=st.V>40?.25:(st.V>12?.45:.6);return}
+  if(false&&!near&&ai.back&&!F.onGround&&!GM.landed&&!F.ap.on&&st.agl>90&&performance.now()-(GM.stickAt||0)>3500){const bt=wrap180(bearingTo(F.pos.x,F.pos.z,{x:ai.tx,z:ai.tz})-st.hdg);LA.cap=true;LA.capBank=clamp(bt*.6,-28,28);if(!GM.capMsg||GM.capMsg<GM.stat.t-20){GM.capMsg=GM.stat.t;setMsg('المساعد يوجّهك نحو المدرج • المس العصا لتأخذ التحكم',5)}}
   if(F.onGround||GM.landed||F.ap.on||!near)return;
   const agl=st.agl,V=st.ias;
-  if(!ai.late&&!LA.lat&&(ai.along>15000||agl>2200||ai.gsDev>6))return; // too high/far: assist waits
+  if(!ai.late&&!LA.lat&&(ai.along>15000||agl>2600))return; // too high/far: assist waits
   LA.r=ai.r;LA.act=true;LA.lat=true;
   // lateral
   LA.latI=clamp((LA.latI||0)+(ai.late?0:ai.lat)*dt*.004,-8,8);const lr=LA.pLat==null||ai.late?0:(ai.lat-LA.pLat)/Math.max(dt,1e-3);LA.pLat=ai.lat;LA.lrs=(LA.lrs||0)*.9+lr*.1;const trk=Math.atan2(LA.lrs,Math.max(st.V,30))*R2D;const th=ai.hdg-clamp(ai.locDev*5+trk*1.6,-14,14)-LA.latI-(ai.late?clamp(ai.lat*.09,-7,7):0);const mb=agl<25?(Math.abs(ai.lat)>6?6:3):(agl<120?9:22);LA.bank=clamp(wrap180(th-st.hdg)*.8,-mb,mb);
   // vertical: 3 deg glide, correct by deviation, flare near ground
   const flareH=sp.kind==='light'?14:(sp.id==='b777'?36:30);
-  let gam=-.0524-clamp(ai.gsDev*.02,-.035,.04);
+  let gam=-.0524-clamp(ai.gsDev*.02,-.035,.075);if(ai.gsDev>5&&sp.spoiler&&F.ias>sp.vs*1.35)F.ctl.spoiler=1;else if(!LA.flare&&!F.onGround&&F.ctl.spoiler&&ai.gsDev<2)F.ctl.spoiler=0;
   const vapp=sp.vs*1.3;
   if(agl<flareH){const k=clamp(agl/flareH,0,1);LA.fT=(LA.fT||0)+dt;const force=Math.min(1.6,Math.max(0,LA.fT-1.5)*.25+(ai.along<0?Math.min(.8,-ai.along/1500):0));const sinkT=-(.3+k*Math.max(0,V*.0524-.3)+force);gam=sinkT/Math.max(V,20)}
-  LA.gam=gam;LA.flare=agl<flareH;if(!LA.flare)LA.fT=0;
+  LA.hi=ai.gsDev>1.5&&agl>40&&!ai.late;  LA.gam=gam;LA.flare=agl<flareH;if(!LA.flare)LA.fT=0;
   // speed
   const e=vapp-V;LA.thrI=clamp((LA.thrI==null?F.thr:LA.thrI)+clamp(e*.03,-.15,.15)*dt,0,1);
   LA.thr=(agl<(sp.kind==='light'?3:5)||(LA.flare&&LA.fT>1.5))?0:LA.thrI;LA.vapp=vapp;
@@ -1081,8 +1114,8 @@ function phaseUpdate(dt){
   const st0=F.state();
   if(!F.onGround&&!GM.cruiseSet&&F.state().agl>450&&!GM.landed&&!F.ap.on){GM.cruiseSet=true;IN.thr=.8;F.ctl.thr=.8;setThrKnob(.8)}
   if(F.onGround&&GM.cruiseSet&&!GM.landed)GM.cruiseSet=false;
-  {const dd2=GM.dd||1e9,agl2=st0.agl;if(!F.onGround&&!GM.landed&&!F.s.noGear){if(dd2<9000&&agl2<900&&F.ctl.gear===0&&F.gearPos<.5)toggleGear();else if(agl2>110&&st0.vs>1&&F.ctl.gear===1&&F.gearPos>.9&&F.time>8&&dd2>9000)toggleGear()}}
-  if(!F.onGround&&!GM.landed&&st0.agl<1000&&!F.ap.on){const fm=Math.min(3,F.s.flaps.length-1),dq=GM.dd||1e9;const w2=dq<4500?fm:(dq<6200?Math.ceil(fm*.66):(dq<8000?Math.ceil(fm/3):0));if(F.ctl.flaps<w2)F.ctl.flaps=w2}
+  {const dd2=(GM.ai&&GM.ai.ok&&GM.ai.along<GM.dd)?GM.ai.along:(GM.dd||1e9),agl2=st0.agl;if(!F.onGround&&!GM.landed&&!F.s.noGear){if(dd2<9000&&agl2<900&&F.ctl.gear===0&&F.gearPos<.5)toggleGear();else if(agl2>110&&st0.vs>1&&F.ctl.gear===1&&F.gearPos>.9&&F.time>8&&dd2>9000)toggleGear()}}
+  if(!F.onGround&&!GM.landed&&st0.agl<1000&&!F.ap.on){const fm=Math.min(3,F.s.flaps.length-1),dq=(GM.ai&&GM.ai.ok&&GM.ai.along<GM.dd)?GM.ai.along:(GM.dd||1e9);const w2=dq<4500?fm:(dq<6200?Math.ceil(fm*.66):(dq<8000?Math.ceil(fm/3):0));if(F.ctl.flaps<w2)F.ctl.flaps=w2}
   if(F.roughMsg){setMsg(F.roughMsg,4);F.roughMsg=''}
   navUpdate();landUpdate(dt);
   const st=F.state();const spec=F.s;const d=AIRPORTS[GM.dest];const dd=dist2(F.pos,d);GM.dd=dd;
@@ -1255,7 +1288,7 @@ function drawLand(st){const cv=$('lg');if(!cv)return;const ai=GM.ai;const show=F
   const skf=sk*196.85;x.fillStyle=skf<(F.s.kind==='light'?650:1000)?'#6dff8a':'#ff7a5a';x.fillText('هبوط '+Math.round(skf/10)*10+' قدم/د',292,120);
   x.fillStyle='#fff';x.font='bold 18px sans-serif';x.fillText((F.la&&F.la.on?'مساعد مفعّل':'يدوي')+' • '+(ai.along/1000).toFixed(1)+' كم',292,152)}
 function toggleLand(){if(!F)return;F.la.on=!F.la.on;S.land=F.la.on;saveS();setMsg(F.la.on?'مساعد الهبوط شغّال: يتولى النزول والتسوية عند الاقتراب':'مساعد الهبوط متوقف: الهبوط يدوي',4)}
-function toggleNav(){if(!F)return;if(F.onGround){setMsg('!الملاحة تعمل بعد الإقلاع',3);return}if(!F.ap.on)toggleAP();F.ap.nav=!F.ap.nav;if(F.ap.nav){F.la.on=true;S.land=true}setMsg(F.ap.nav?'تمام! الطيار يوصّلك ويهبّط. اضغط «هبّطني» للإلغاء في أي وقت':'تم إيقاف الملاحة التلقائية',4)}
+function toggleNav(){if(!F)return;if(F.onGround){setMsg('!الملاحة تعمل بعد الإقلاع',3);return}if(!F.ap.on)toggleAP();F.ap.nav=!F.ap.nav;F.ap.lock=null;if(F.ap.nav){navLockSet();F.la.on=true;S.land=true}setMsg(F.ap.nav?'تمام! الطيار يوصّلك ويهبّط. اضغط «هبّطني» للإلغاء في أي وقت':'تم إيقاف الملاحة التلقائية',4)}
 // ---- HUD ----
 let hudT=0;
 function drawADI(st){
@@ -1296,8 +1329,9 @@ function hudUpdate(dt){
   if(!F.onGround){if(dd>todDist()+2500&&alt<cr-300)ag='اصعد إلى '+Math.round(cr*FT/100)*100+' قدم';else if(dd<todDist()+2500&&dd>1500){const dv=(alt-ga)*FT;ag='الارتفاع المطلوب '+Math.round(ga*FT/100)*100+' قدم • '+(Math.abs(dv)<250?'على المسار ✓':(dv>0?'أنت أعلى '+Math.round(dv/100)*100:'أنت أوطأ '+Math.round(-dv/100)*100))}else if(dd>1500)ag='ارتفاع الرحلة '+Math.round(cr*FT/100)*100+' قدم ✓'}
   $('nav').innerHTML='<b>'+d.name+'</b> ('+d.id+')<br>'+(dd/1000).toFixed(0)+' كم • وصول بعد ~'+Math.max(1,Math.round(eta))+' د'+turn+'<span class="alt">'+ag+'</span><br>رياح '+Math.round(wd)+'° / '+Math.round(F.wind.length()*KT)+' عقدة';
   drawMap(st,d,rel);
-  {const cu=$('cue'),ai=GM.ai;const show=F&&!F.onGround&&!GM.landed&&ai&&ai.ok&&ai.along<14000&&mode==='fly';cu.style.display=show?'block':'none';
-   if(show){const g=ai.gsDev,l=ai.lat,v=st.ias,vt=F.la&&F.la.vapp?F.la.vapp:F.s.vs*1.3,agl=st.agl;
+  {const cu=$('cue'),ai=GM.ai;const show=F&&!F.onGround&&!GM.landed&&ai&&((ai.ok&&ai.along<14000)||ai.back)&&mode==='fly';cu.style.display=show?'block':'none';
+   if(show&&ai.back){const rb=wrap180(Math.atan2(ai.tx-F.pos.x,-(ai.tz-F.pos.z))*R2D-st.hdg);cu.innerHTML='<div class="y">'+(ai.passed?'↩ فات المدرج':'اتجه للمدرج')+'</div><div class="y">'+(Math.abs(rb)<12?'ثابت ✓':(rb>0?'➡ لفّ يميناً':'⬅ لفّ يساراً'))+'</div><div style="font-size:12px;opacity:.8">'+(Math.hypot(ai.tx-F.pos.x,ai.tz-F.pos.z)/1000).toFixed(1)+' كم للمدرج</div>'}
+   else if(show){const g=ai.gsDev,l=ai.lat,v=st.ias,vt=F.la&&F.la.vapp?F.la.vapp:F.s.vs*1.3,agl=st.agl;
     const row=(c,tx)=>'<div class="'+c+'">'+tx+'</div>';let s='';
     if(agl<28)s=row('g','اسحب العصا برفق ✋')+row(Math.abs(l)<25?'g':'y',Math.abs(l)<25?'على المدرج ✓':(l>0?'⬅ يسار':'➡ يمين'));
     else{s+=row(Math.abs(g)<.6?'g':'y',Math.abs(g)<.6?'النزول ✓':(g>0?'⬇ أنزل':'⬆ ارفع'));
@@ -1306,10 +1340,10 @@ function hudUpdate(dt){
     s+='<div style="font-size:12px;opacity:.8">'+(ai.along/1000).toFixed(1)+' كم للمدرج</div>';cu.innerHTML=s}}
   {const wi=$('warpI');if(wi){wi.style.display=(GM.warp>1&&mode==='fly')?'block':'none';wi.textContent='⏩ تسريع ×'+GM.warp+' • المس للإيقاف/التشغيل'}}
   {const fa=AIRPORTS[GM.from==null?0:GM.from];$('route').textContent=fa.name+'  ←  '+d.name+'   •   '+(dd/1000).toFixed(dd<10000?1:0)+' كم';
-   const dm=$('dm'),W=innerWidth,H=innerHeight;const v=new THREE.Vector3(d.x,d.elev+80,d.z);const cp=camera.position;const fwd=new THREE.Vector3();camera.getWorldDirection(fwd);const to=v.clone().sub(cp);const front=to.dot(fwd)>0;v.project(camera);
-   let sx=(v.x*.5+.5)*W,sy=(-v.y*.5+.5)*H;const txt=d.id+' '+(dd/1000).toFixed(dd<10000?1:0)+' كم';
+   const dm=$('dm'),W=innerWidth,H=innerHeight;const ai0=GM.ai,useA=!!(ai0&&(ai0.ok||ai0.back||ai0.dist<20000));const tgx=useA?ai0.tx:d.x,tgz=useA?ai0.tz:d.z,tge=useA?AIRPORTS[ai0.T].elev:d.elev;const rel2=useA?wrap180(Math.atan2(tgx-F.pos.x,-(tgz-F.pos.z))*R2D-st.hdg):rel;const v=new THREE.Vector3(tgx,tge+80,tgz);const cp=camera.position;const fwd=new THREE.Vector3();camera.getWorldDirection(fwd);const to=v.clone().sub(cp);const front=to.dot(fwd)>0;v.project(camera);
+   let sx=(v.x*.5+.5)*W,sy=(-v.y*.5+.5)*H;const dT=useA?Math.hypot(tgx-F.pos.x,tgz-F.pos.z):dd;const txt=(useA?AIRPORTS[ai0.T].id:d.id)+' '+(dT/1000).toFixed(dT<10000?1:0)+' كم';
    if(front&&sx>40&&sx<W-40&&sy>90&&sy<H-90){dm.firstChild.textContent='◆'}
-   else{const a=Math.atan2(front?(sy-H/2):1,front?(sx-W/2):(rel>0?1:-1)*100);const R=Math.min(W,H)*.34;sx=W/2+Math.cos(a)*R*1.6;sy=H/2+Math.sin(a)*R*.9;sx=clamp(sx,50,W-50);sy=clamp(sy,100,H-100);dm.firstChild.textContent=rel>0?'➤':'⬅'}
+   else{const a=Math.atan2(front?(sy-H/2):1,front?(sx-W/2):(rel2>0?1:-1)*100);const R=Math.min(W,H)*.34;sx=W/2+Math.cos(a)*R*1.6;sy=H/2+Math.sin(a)*R*.9;sx=clamp(sx,50,W-50);sy=clamp(sy,100,H-100);dm.firstChild.textContent=rel2>0?'➤':'⬅'}
    dm.style.left=sx+'px';dm.style.top=sy+'px';dm.lastChild.textContent=txt;dm.style.display=(GM.landed||mode!=='fly')?'none':'block'}
   const led=(on,t,c)=>'<span class="led '+(on?(c||'on'):'')+'"></span>'+t;
   const sp=F.s;
@@ -1319,7 +1353,7 @@ function hudUpdate(dt){
   const ai=GM.ai;const g=$('gsw'),l=$('locw');const sh=ai&&ai.ok&&!F.onGround;g.classList.toggle('hide',!sh);l.classList.toggle('hide',!sh);
   if(sh){g.firstChild.style.top=(50+clamp(-ai.gsDev/1.5,-1,1)*44)+'px';l.firstChild.style.left=(52+clamp(ai.locDev/2.5,-1,1)*46)+'px'}
   const gsF=GM.msgT-=0.1;if(GM.msgT<=0&&GM.msg){GM.msg='';$('msg').classList.add('hide')}
-  $('dbg').textContent='v1.1.8 '+(GM.fps||0)+'fps';
+  $('dbg').textContent='v1.1.12 '+(GM.fps||0)+'fps';
 }
 // ---- audio ----
 const AU={ctx:null};
