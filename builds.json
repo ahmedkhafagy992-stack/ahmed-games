@@ -940,22 +940,22 @@
    "emoji": "✈️",
    "hue": 210,
    "tag": "محاكي طيران مدني: شغّل الطيارة، ارفع العجلات، واتحكم في الفلابس والطيار الآلي.",
-   "ver": "1.1.2",
+   "ver": "1.1.3",
    "apk": {
-    "id": "1mQzL_sRHac4LbVDHdTI6A6hu1MdkpuGA",
-    "file": "Tayyar-1.1.2.apk",
+    "id": "1uYkCWMy6uMjt7q0WGed7D1sbZOC96bOV",
+    "file": "Tayyar-1.1.3.apk",
     "mb": 0.2,
     "at": "2026-12-04"
    },
    "pc": {
-    "id": "1NqqksgaK9VKUF8KxLGEtYXu_6OYTbrSg",
-    "file": "Tayyar-PC-1.1.2.zip",
+    "id": "1N3b8Ud7ZwBU_anC1eA4zT_no2_DPkQQs",
+    "file": "Tayyar-PC-1.1.3.zip",
     "mb": 0.2,
     "at": "2026-12-04"
    },
-   "pcver": "1.1.2",
+   "pcver": "1.1.3",
    "web": "play/tayyar.html",
-   "webver": "1.1.2",
+   "webver": "1.1.3",
    "land": true
   },
   {
