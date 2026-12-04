@@ -967,23 +967,24 @@
    "emoji": "✈️",
    "hue": 210,
    "tag": "محاكي طيران مدني: شغّل الطيارة، ارفع العجلات، واتحكم في الفلابس والطيار الآلي.",
-   "ver": "1.1.8",
+   "ver": "1.1.12",
    "apk": {
-    "id": "171L8ArPb12Upgdfmpj0cD8z_bDVLB-Jz",
-    "file": "Tayyar-1.1.8.apk",
+    "id": "18gr5egVtlzCSWwHxZqkpL9Qs7azaDLX5",
+    "file": "Tayyar-1.1.12.apk",
     "mb": 0.2,
     "at": "2026-12-04"
    },
    "pc": {
-    "id": "1to1ZNj1w3o6K8P5vPwgLGLmeOlw4G2x9",
-    "file": "Tayyar-PC-1.1.8.zip",
+    "id": "1SnUGmfKbP2rEnzLAY2IFPzbIkRZfEOAg",
+    "file": "Tayyar-PC-1.1.12.zip",
     "mb": 0.2,
     "at": "2026-12-04"
    },
-   "pcver": "1.1.8",
+   "pcver": "1.1.12",
    "web": "play/tayyar.html",
-   "webver": "1.1.8",
-   "land": true
+   "webver": "1.1.12",
+   "land": true,
+   "note": "الجديد في 1.1.12: اتصلّح الغسيل الأبيض على الأرض، واتجرّب الهبوط والرحلة كاملة."
   }
  ]
 }
