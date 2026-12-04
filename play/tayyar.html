@@ -87,7 +87,7 @@ h2{margin:0 0 8px;font-size:22px}
  <div id="apPanel" class="hide"><button class="tb" id="apAU">▲ ارتفاع</button><button class="tb" id="apAD">▼ ارتفاع</button><div id="apInfo"></div><button class="tb" id="apHL">◀ اتجاه</button><button class="tb" id="apHR">اتجاه ▶</button><button class="tb" id="apSU">+ سرعة</button><button class="tb" id="apSD">− سرعة</button></div>
 </div>
 <div id="sMenu" class="scr"><h1>✈ طيّار</h1><div class="sub">محاكي طيران مدني • أقلع، طِر، واهبط بين المطارات</div>
- <button class="btn" id="mPlay">ابدأ رحلة جديدة</button><button class="btn sec" id="mSet">الإعدادات</button><button class="btn sec" id="mHelp">طريقة اللعب</button><div class="sub" style="margin-top:12px">الإصدار 1.1.1 • الخريطة خيالية وليست جغرافيا حقيقية</div></div>
+ <button class="btn" id="mPlay">ابدأ رحلة جديدة</button><button class="btn sec" id="mSet">الإعدادات</button><button class="btn sec" id="mHelp">طريقة اللعب</button><div class="sub" style="margin-top:12px">الإصدار 1.1.2 • الخريطة خيالية وليست جغرافيا حقيقية</div></div>
 <div id="sSetup" class="scr hide"><h2>جهّز رحلتك</h2>
  <div class="row" style="align-items:stretch">
   <div class="card" style="min-width:260px"><h3>الطائرة</h3><div class="row"><button class="btn sm sec" id="acPrev">◀</button><div style="text-align:center;min-width:190px"><div id="acName"></div><div class="stat" id="acStat"></div></div><button class="btn sm sec" id="acNext">▶</button></div><div class="row" id="livRow"></div></div>
@@ -211,7 +211,7 @@ function initGfx(q){
   const N=W.N,data=new Uint16Array(N*N*4);
   for(let k=0;k<N*N;k++){data[k*4]=THREE.DataUtils.toHalfFloat(W.hf[k]);data[k*4+1]=THREE.DataUtils.toHalfFloat(W.gf[k]);data[k*4+2]=THREE.DataUtils.toHalfFloat(W.uf[k]);data[k*4+3]=THREE.DataUtils.toHalfFloat(1)}
   const tex=new THREE.DataTexture(data,N,N,THREE.RGBAFormat,THREE.HalfFloatType);tex.minFilter=tex.magFilter=THREE.LinearFilter;tex.wrapS=tex.wrapT=THREE.ClampToEdgeWrapping;tex.needsUpdate=true;W.tex=tex;
-  const common={hmap:{value:tex},size:{value:W.size},sunDir:{value:ENV.sunDir.clone()},sunCol:{value:ENV.sunCol.clone()},amb:{value:ENV.amb.clone()},fogCol:{value:ENV.fog.clone()},fogD:{value:1/42000},night:{value:0},time:{value:0},cam:{value:new THREE.Vector3()}};
+  const common={hmap:{value:tex},size:{value:W.size},sunDir:{value:ENV.sunDir.clone()},sunCol:{value:ENV.sunCol.clone()},amb:{value:ENV.amb.clone()},fogCol:{value:ENV.fog.clone()},fogD:{value:1/42000},night:{value:0},time:{value:0},lowq:{value:0},cam:{value:new THREE.Vector3()}};
   shaderUs.push(common);
   // airports uniform arrays
   const apPos=[],apDir=[],apDim=[];for(const a of AIRPORTS){apPos.push(new THREE.Vector2(a.x,a.z));apDir.push(new THREE.Vector2(Math.sin(a.hdg*D2R),-Math.cos(a.hdg*D2R)));apDim.push(new THREE.Vector2(a.len,a.wid))}
@@ -219,17 +219,17 @@ function initGfx(q){
    vertexShader:GLSL_NOISE+`uniform sampler2D hmap;uniform float size,cell,drop;varying vec3 wp;varying float vdist;
    float hh(vec2 p){return texture2D(hmap,p/size+.5).r;}
    void main(){vec4 w=modelMatrix*vec4(position,1.);vec2 p=w.xz;float h=hh(p);w.y=h-drop;wp=w.xyz;vec4 mv=viewMatrix*w;vdist=length(mv.xyz);gl_Position=projectionMatrix*mv;}`,
-   fragmentShader:GLSL_NOISE+`uniform sampler2D hmap;uniform float size,fogD,night;uniform vec3 sunDir,sunCol,amb,fogCol,cam;uniform vec2 apPos[${AIRPORTS.length}],apDir[${AIRPORTS.length}],apDim[${AIRPORTS.length}];varying vec3 wp;varying float vdist;
+   fragmentShader:GLSL_NOISE+`uniform sampler2D hmap;uniform float size,fogD,night,lowq;uniform vec3 sunDir,sunCol,amb,fogCol,cam;uniform vec2 apPos[${AIRPORTS.length}],apDir[${AIRPORTS.length}],apDim[${AIRPORTS.length}];varying vec3 wp;varying float vdist;
    vec4 hs(vec2 p){return texture2D(hmap,p/size+.5);}
    float box(vec2 q,vec2 c,vec2 h){vec2 d=abs(q-c)-h;return max(d.x,d.y);}
    void main(){
     vec2 p=wp.xz;float e=size/512.;vec4 c0=hs(p);
     float e2=e*2.;float hx=hs(p+vec2(e2,0.)).r-hs(p-vec2(e2,0.)).r,hz=hs(p+vec2(0.,e2)).r-hs(p-vec2(0.,e2)).r;
     float dd=min(1.,320./max(vdist,1.));
-    float n1=fb(p/9.),n2=fb(p/70.),n3=fb(p/700.);
+    float n1=.5,n2,n3;if(lowq>.5){n2=vn(p/70.);n3=vn(p/700.);}else{n1=fb(p/9.);n2=fb(p/70.);n3=fb(p/700.);}
     vec3 N=normalize(vec3(-hx/(2.*e2),1.,-hz/(2.*e2)));
     float ap0=1.;for(int i=0;i<${AIRPORTS.length};i++){ap0=min(ap0,smoothstep(2600.,6500.,length(p-apPos[i])));}
-    N=normalize(N+vec3(n1-.5,0.,fb(p/9.+7.)-.5)*.30*dd+vec3(fb(p/55.)-.5,0.,fb(p/55.+5.)-.5)*.9*ap0*(1.-c0.g*.7));
+    if(lowq<.5)N=normalize(N+vec3(n1-.5,0.,fb(p/9.+7.)-.5)*.30*dd+vec3(fb(p/55.)-.5,0.,fb(p/55.+5.)-.5)*.9*ap0*(1.-c0.g*.7));
     float slope=1.-N.y;float h=c0.r,g=c0.g,ur=c0.b;
     vec3 sand=mix(vec3(.66,.50,.31),vec3(.55,.41,.26),n2);sand=mix(sand,vec3(.72,.58,.38),n3*.6);
     vec3 rock=mix(vec3(.36,.28,.22),vec3(.48,.36,.27),n2);rock=mix(rock,vec3(.35,.30,.27),smoothstep(.45,.8,n1));
@@ -281,7 +281,7 @@ function initGfx(q){
       // grass shoulders cleaned
     }
     // lighting
-    float rip=fb(vec2(p.x*.02+p.y*.006,p.y*.09));col*=mix(1.,(.74+.5*n3)*(.92+.16*rip)*(.9+.2*n2),ap0);
+    float rip=lowq>.5?.5:fb(vec2(p.x*.02+p.y*.006,p.y*.09));col*=mix(1.,(.74+.5*n3)*(.92+.16*rip)*(.9+.2*n2),ap0);
     float nd=max(dot(N,normalize(sunDir)),0.);vec3 lc=col*(amb*(.3+.22*N.y)+sunCol*nd*.95);
     lc=mix(lc,lc*vec3(.9,.95,1.),0.);
     float fg2=1.-exp(-vdist*vdist*fogD*fogD);fg2=min(fg2,1.);lc=mix(lc,fogCol,fg2);
@@ -292,7 +292,7 @@ function initGfx(q){
   tmat.toneMapped=true;
   W.rings=[];const cells=[12.5,50,200,800,3200],seg=[128,128,128,128,128];
   for(let i=0;i<cells.length;i++){const s=seg[i]*cells[i];const g=new THREE.PlaneGeometry(s,s,seg[i],seg[i]);g.rotateX(-Math.PI/2);
-    const m=tmat.clone();m.uniforms=THREE.UniformsUtils.clone(tmat.uniforms);m.uniforms.hmap=common.hmap;for(const k of ['sunDir','sunCol','amb','fogCol','fogD','night','cam']){m.uniforms[k]=common[k]}
+    const m=tmat.clone();m.uniforms=THREE.UniformsUtils.clone(tmat.uniforms);m.uniforms.hmap=common.hmap;for(const k of ['sunDir','sunCol','amb','fogCol','fogD','night','cam','lowq']){m.uniforms[k]=common[k]}
     m.uniforms.drop.value=i*0.35+ (i>0?0.5:0)*0+ i*i*0.8;m.uniforms.cell.value=cells[i];
     const me=new THREE.Mesh(g,m);me.frustumCulled=false;me.renderOrder=-5+i;me.userData.cell=cells[i];scene.add(me);W.rings.push(me)}
   // sea
@@ -325,6 +325,7 @@ function updateWorld(camPos,dt){
   {const fd=1/(42000+Math.max(camPos.y,0)*9);W.common.fogD.value=fd;if(scene.fog)scene.fog.density=fd}
   for(const r of W.rings){const c=r.userData.cell;r.position.set(Math.round(camPos.x/c)*c,0,Math.round(camPos.z/c)*c)}
   W.sea.position.set(camPos.x,0,camPos.z);
+  if(W.rings[4])W.rings[4].visible=(W.common.lowq.value<.5)||camPos.y>2500;
   sky.position.copy(camPos);
   sunLight.position.copy(camPos).addScaledVector(ENV.sunDir,400);sunLight.target.position.copy(camPos);
 }
@@ -338,10 +339,10 @@ function initClouds(count){
   for(let i=0;i<count;i++){
     const m=new THREE.SpriteMaterial({map:t,transparent:true,depthWrite:false,opacity:.9,fog:true,color:0xffffff});
     const s=new THREE.Sprite(m);const sc=900+r()*1800;s.scale.set(sc*1.6,sc*.7,1);
-    s.position.set((r()-.5)*40000,1300+r()*1800,(r()-.5)*40000);s.userData.base=s.position.clone();s.userData.k=r();W.cloudGroup.add(s);W.clouds.push(s)}
+    s.position.set((r()-.5)*40000,1300+r()*1800,(r()-.5)*40000);s.userData.base=s.position.clone();s.userData.k=r();s.userData.i=i;W.cloudGroup.add(s);W.clouds.push(s)}
 }
 function updateClouds(camPos,cover){
-  const R=24000;for(const s of W.clouds){const b=s.userData.base;let dx=b.x-camPos.x,dz=b.z-camPos.z;dx=((dx+R)%(2*R)+2*R)%(2*R)-R;dz=((dz+R)%(2*R)+2*R)%(2*R)-R;s.position.set(camPos.x+dx,b.y,camPos.z+dz);
+  const R=24000;for(const s of W.clouds){if(s.userData.i>=(W.cloudMax==null?1e9:W.cloudMax)){s.visible=false;continue}s.visible=true;const b=s.userData.base;let dx=b.x-camPos.x,dz=b.z-camPos.z;dx=((dx+R)%(2*R)+2*R)%(2*R)-R;dz=((dz+R)%(2*R)+2*R)%(2*R)-R;s.position.set(camPos.x+dx,b.y,camPos.z+dz);
     const d=Math.hypot(dx,dz);const fade=1-sstep(R*.7,R,d);s.material.opacity=.92*fade*(s.userData.k<cover?1:0);
     const lit=ENV.night?0.12:(ENV.name==='sunset'?0.9:1);s.material.color.setRGB(ENV.night?.12:(ENV.name==='sunset'?1:1),ENV.night?.14:(ENV.name==='sunset'?.75:1),ENV.night?.2:(ENV.name==='sunset'?.6:1))}
 }
@@ -546,7 +547,7 @@ function buildWorldProps(q){
       if(rawU(x,z)<.35)continue;const y=terrH(x,z);if(y<2)continue;
       const dens=1-rad/c.r;const hgt=6+Math.pow(rr(),2.2)*(18+90*dens*dens*(ci===0?1:.5));const w=14+rr()*22,d=14+rr()*22;
       q4.setFromEuler(new THREE.Euler(0,Math.round(rr()*2)*.0,0));sc.set(w,hgt,d);ps.set(Math.round(x/42)*42+ (rr()-.5)*4,y,Math.round(z/42)*42+(rr()-.5)*4);m4.compose(ps,q4,sc);inst.setMatrixAt(k++,m4)}
-    inst.count=k;inst.instanceMatrix.needsUpdate=true;scene.add(inst);inst.frustumCulled=false;
+    inst.count=k;inst.userData.full=k;(W.inst=W.inst||[]).push(inst);inst.instanceMatrix.needsUpdate=true;scene.add(inst);inst.frustumCulled=false;
     // map repeat via uv scale is baked; ok
   }
   // trees near river/coast farmland
@@ -554,7 +555,7 @@ function buildWorldProps(q){
   const tInst=new THREE.InstancedMesh(tGeo,tMat,q.trees);const m4=new THREE.Matrix4(),q4=new THREE.Quaternion(),sc=new THREE.Vector3(),ps=new THREE.Vector3();let k=0;
   for(let t=0;t<q.trees*6&&k<q.trees;t++){const a=AIRPORTS[t%AIRPORTS.length];const ang=rr()*6.283,rad=1800+rr()*9000;const x=a.x+Math.cos(ang)*rad,z=a.z+Math.sin(ang)*rad;
     if(rawG(x,z)<.5||rawU(x,z)>.2)continue;const y=terrH(x,z);if(y<3)continue;const s=3+rr()*4;sc.set(s*.7,s*1.8,s*.7);ps.set(x,y,z);m4.compose(ps,q4,sc);tInst.setMatrixAt(k++,m4)}
-  tInst.count=k;tInst.frustumCulled=false;scene.add(tInst);
+  tInst.count=k;tInst.userData.full=k;tInst.userData.tree=true;(W.inst=W.inst||[]).push(tInst);tInst.frustumCulled=false;scene.add(tInst);
   // mountains need no props
   W.lightPoints=[];scene.traverse(o=>{if(o.isPoints)W.lightPoints.push(o)});
 }
@@ -769,9 +770,10 @@ class Flight{
 }
 // ===== game core: settings, flight session, camera, hud data =====
 const LS='qaptan_v1';
-const S=Object.assign({q:'med',invY:false,assist:true,sens:1,vol:1,tips:true,ac:0,liv:0,from:0,to:1,time:'day',wx:'clear',start:'rwy'},(()=>{try{return JSON.parse(localStorage.getItem(LS)||'{}')}catch(e){return{}}})());
+const S=Object.assign({q:'norm',invY:false,assist:true,sens:1,vol:1,tips:true,ac:0,liv:0,from:0,to:1,time:'day',wx:'clear',start:'rwy'},(()=>{try{return JSON.parse(localStorage.getItem(LS)||'{}')}catch(e){return{}}})());
 function saveS(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
-const QUAL={low:{pr:1,aa:false,cl:22},med:{pr:1.5,aa:true,cl:40},high:{pr:2,aa:true,cl:60}};
+if(S.q!=='high')S.q='norm';
+const QUAL={norm:{pr:1,pmin:.55,aa:false,cl:12,bld:.4,trees:.35,low:1},high:{pr:1.75,pmin:1.1,aa:false,cl:40,bld:1,trees:1,low:0}};
 const WX={clear:{cover:.25,wind:4,turb:.3,name:'صافي'},cloudy:{cover:.75,wind:7,turb:.7,name:'غائم'},windy:{cover:.5,wind:13,turb:1.5,name:'رياح قوية'}};
 const $=id=>document.getElementById(id);
 let mode='menu',F=null,acObj=null,shadow=null,envRT=null,envScene=null;
@@ -1018,14 +1020,21 @@ function buildSetup(){
   opts('startRow',[['rwy','على المدرج'],['air','في الجو للهبوط']],S.start,v=>{S.start=v;saveS()});
 }
 function buildSettings(){
-  opts('qRow',[['low','منخفضة'],['med','متوسطة'],['high','عالية']],S.q,v=>{S.q=v;saveS();applyQuality()});
+  opts('qRow',[['norm','عادية (أخف)'],['high','عالية']],S.q,v=>{S.q=v;saveS();applyQuality()});
   opts('assRow',[[true,'مساعد الطيران: يعمل'],[false,'مساعد الطيران: متوقف']],S.assist,v=>{S.assist=v;saveS();if(F)F.ctl.assist=v});
   opts('invRow',[[false,'العصا: اسحب لأسفل = أنف لأعلى'],[true,'العصا: اسحب لأعلى = أنف لأعلى']],S.invY,v=>{S.invY=v;saveS()});
   opts('senRow',[[.7,'حساسية منخفضة'],[1,'عادية'],[1.4,'عالية']],S.sens,v=>{S.sens=v;saveS()});
   opts('volRow',[[1,'الصوت يعمل'],[.5,'نصف'],[0,'كتم']],S.vol,v=>{S.vol=v;saveS();audioVol()});
   opts('tipRow',[[true,'إرشادات الطيران'],[false,'بدون إرشادات']],S.tips,v=>{S.tips=v;saveS()});
 }
-function applyQuality(){const q=QUAL[S.q];renderer.setPixelRatio(Math.min(devicePixelRatio||1,q.pr));renderer.setSize(innerWidth,innerHeight,false)}
+let curPR=1;
+function applyQuality(){const q=QUAL[S.q]||QUAL.norm;curPR=Math.min(devicePixelRatio||1,q.pr);renderer.setPixelRatio(curPR);renderer.setSize(innerWidth,innerHeight,false);
+  W.common.lowq.value=q.low;W.cloudMax=q.cl;for(const m of (W.inst||[])){m.count=Math.floor(m.userData.full*(m.userData.tree?q.trees:q.bld))}
+  scene.fog&&0}
+let adT=0,adN=0,adSum=0;
+function adaptRes(dt){const q=QUAL[S.q]||QUAL.norm;if(window.__noadapt||q.low!==1||mode!=='fly')return;adT+=dt;adN++;if(adT<2.5)return;const fps=adN/adT;adT=0;adN=0;
+  const base=Math.min(devicePixelRatio||1,q.pr);let np=curPR;if(fps<28)np=Math.max(q.pmin,curPR-.12);else if(fps>56)np=Math.min(base,curPR+.06);
+  if(Math.abs(np-curPR)>.01){curPR=np;renderer.setPixelRatio(curPR);renderer.setSize(innerWidth,innerHeight,false)}}
 const HELP=`<b>الهدف:</b> أقلع من مطار، حلّق، واهبط في مطار الوجهة.<br>
 <b>على الموبايل:</b> المانع (الشريط الأيسر) للقوة • العصا الدائرية يمين الشاشة: اسحب لأسفل لرفع الأنف ولأعلى لخفضه، يميناً/يساراً للميلان • أزرار الدفة بجانب المانع • الفرامل • العجلات والفلاب والسبويلر • اسحب في وسط الشاشة لتدوير الكاميرا.<br>
 <b>الإقلاع:</b> المانع 100%، حافظ على المنتصف بالدفة، عند سرعة الإقلاع اسحب العصا برفق، ارفع العجلات ثم الفلاب.<br>
@@ -1147,7 +1156,7 @@ function hudUpdate(dt){
   const ai=GM.ai;const g=$('gsw'),l=$('locw');const sh=ai&&ai.ok&&!F.onGround;g.classList.toggle('hide',!sh);l.classList.toggle('hide',!sh);
   if(sh){g.firstChild.style.top=(50+clamp(-ai.gsDev/1.5,-1,1)*44)+'px';l.firstChild.style.left=(52+clamp(ai.locDev/2.5,-1,1)*46)+'px'}
   const gsF=GM.msgT-=0.1;if(GM.msgT<=0&&GM.msg){GM.msg='';$('msg').classList.add('hide')}
-  $('dbg').textContent='v1.1.1 '+(GM.fps||0)+'fps';
+  $('dbg').textContent='v1.1.2 '+(GM.fps||0)+'fps';
 }
 // ---- audio ----
 const AU={ctx:null};
@@ -1190,11 +1199,11 @@ function frame(ts){
   }else{ // menu: slow orbit over airport
     GM.orbitA+=dt*.06;const a=AIRPORTS[S.from];camera.position.set(a.x+Math.cos(GM.orbitA)*420,70,a.z+Math.sin(GM.orbitA)*420);camera.lookAt(a.x,25,a.z);camera.fov=60;camera.updateProjectionMatrix();updateWorld(camera.position,dt);updateClouds(camera.position,.3);
   }
-  renderer.render(scene,camera);
+  renderer.render(scene,camera);adaptRes(dt);
 }
 function boot(){
-  const q=QUAL[S.q]||QUAL.med;
-  W.build();initGfx({aa:q.aa,pr:Math.min(devicePixelRatio||1,q.pr)});initMats();buildWorldProps({bld:3600,trees:6000});initClouds(QUAL.high.cl);
+  const q=QUAL[S.q]||QUAL.norm;
+  W.build();initGfx({aa:false,pr:Math.min(devicePixelRatio||1,q.pr)});initMats();buildWorldProps({bld:3600,trees:6000});initClouds(QUAL.high.cl);applyQuality();
   setTime(S.time);makeEnv();
   // dashboard overlay for cockpit camera
   const dash=document.createElement('div');dash.id='dash';dash.className='hide';dash.style.cssText='position:fixed;left:0;right:0;bottom:0;height:20%;z-index:4;pointer-events:none;background:linear-gradient(0deg,#050607,#0d1014 70%,#0d101400);border-top:2px solid #2a2f36';document.body.appendChild(dash);
@@ -1207,7 +1216,7 @@ function boot(){
   window.__back=()=>{if(mode==='fly'){setMode('pause');return true}if(mode==='pause'){setMode('fly');return true}if(mode==='setP'){setMode('pause');return true}if(mode==='setup'||mode==='set'||mode==='help'||mode==='end'){setMode('menu');return true}return false};
   addEventListener('blur',()=>{if(mode==='fly')setMode('pause')});
   document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='fly')setMode('pause')});
-  window.__game={toggleLand,landUpdate,toggleNav,effWarp,etaMin,cruiseTarget,guideAlt,todDist,S,GM,IN,startFlight,setMode,get F(){return F},get mode(){return mode},step(sec){const n=Math.round(sec*60);for(let i=0;i<n;i++)F.step(1/60);phaseUpdate(sec)},toggleGear,flaps,toggleAP,apAdj,AIRPORTS,AC,approachInfo,camNext,renderer:()=>renderer};
+  window.__game={applyQuality,toggleLand,landUpdate,toggleNav,effWarp,etaMin,cruiseTarget,guideAlt,todDist,S,GM,IN,startFlight,setMode,get F(){return F},get mode(){return mode},step(sec){const n=Math.round(sec*60);for(let i=0;i<n;i++)F.step(1/60);phaseUpdate(sec)},toggleGear,flaps,toggleAP,apAdj,AIRPORTS,AC,approachInfo,camNext,renderer:()=>renderer,scene:()=>scene,camera:()=>camera};
   window.__ready=true;requestAnimationFrame(frame);
 }
 document.getElementById('sMenu').insertAdjacentHTML('afterbegin','<div id="load" style="position:absolute;inset:0;background:#06101c;z-index:50;display:flex;align-items:center;justify-content:center;font-size:20px">جاري تحميل العالم…</div>');
