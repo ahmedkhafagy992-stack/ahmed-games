@@ -73,7 +73,9 @@ function norm(s){return String(s||'').toLowerCase().replace(/[\u064B-\u0652\u064
 function toks(s){return norm(s).split(' ').filter(Boolean).map(t=>t.length>3&&t.startsWith('ال')?t.slice(2):t)}
 function lev(a,b){const m=a.length,n=b.length;if(!m)return n;if(!n)return m;let p=[...Array(n+1).keys()];for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
 function tokEq(a,b){if(a===b)return true;if(a.length<4||b.length<4)return false;return lev(a,b)<=(a.length>6?2:1)}
-const ORD=[['1','واحد','اول','اولي','الاول','a','ا','الف','رقم 1'],['2','اتنين','اثنين','ثاني','تاني','الثاني','التاني','b','ب','باء'],['3','تلاته','ثلاثه','ثالث','تالت','الثالث','التالت','c','ج','جيم'],['4','اربعه','رابع','الرابع','d','د','دال']];
+const ORD=[['1','واحد','واحده','اول','اولي','اوله','الاول','a','ا','الف','رقم 1'],['2','اتنين','اثنين','تنين','ثنين','ثاني','تاني','ثانيه','تانيه','الثاني','التاني','b','ب','باء'],['3','تلاته','تلات','ثلاثه','ثلاث','ثالث','تالت','ثالثه','تالته','الثالث','التالت','c','ج','جيم'],['4','اربعه','اربع','رابع','رابعه','الرابع','d','د','دال']];
+
+function dbg(t){let d=document.getElementById('dbg');if(!d){d=document.createElement('div');d.id='dbg';d.style.cssText='position:fixed;left:6px;bottom:2px;font:12px monospace;color:#8f8;background:rgba(0,0,0,.6);padding:1px 5px;z-index:99;max-width:70vw;pointer-events:none;direction:rtl';document.body.appendChild(d)}d.textContent=t}
 function ordOf(t){const ts=toks(t);for(const w of ts){for(let k=0;k<4;k++)if(ORD[k].includes(w))return k}return -1}
 function matchOpt(tr,opts){let best=-1,bs=0,tie=false;const tt=toks(tr);if(!tt.length)return -1;
  opts.forEach((o,i)=>{const ot=toks(o);if(!ot.length)return;let hit=0;for(const w of ot)if(tt.some(x=>tokEq(w,x)))hit++;let sc=hit/ot.length;if(hit&&ot.length>1)sc+=0.01*hit;
@@ -114,7 +116,7 @@ function listen(ms){
   micSet('listen','🎤 اتكلم دلوقتي...');
   let fin=false;const done=r=>{if(!fin){fin=true;clearTimeout(to);sttRes=null;try{webRec&&webRec.abort()}catch(e){}webRec=null;res(r)}};
   const to=setTimeout(()=>{try{A&&A.stopListen()}catch(e){}done({ok:false,alts:[],err:'timeout'})},ms||9000);
-  if(A){sttRes=done;try{A.listen()}catch(e){done({ok:false,alts:[],err:'bridge'})}}
+  if(A){sttRes=done;setTimeout(()=>{if(fin)return;try{A.listen()}catch(e){done({ok:false,alts:[],err:'bridge'})}},350)}
   else{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return done({ok:false,alts:[],err:'nosupport'});
    try{const r=new SR();webRec=r;r.lang='ar-EG';r.maxAlternatives=5;r.interimResults=false;
     r.onresult=e=>{const alts=[];for(const x of e.results[0])alts.push(x.transcript);done({ok:true,alts,err:''})};
@@ -164,7 +166,7 @@ async function ask(my,mode){
    if(/صديق|اتصال|اتصل|صاحبي|صاحب/.test(n)){useLife(my,'p');return}
    if(/انسحاب|انسحب|اكتفي|كفايه|اخد الفلوس|وقف/.test(n)){withdraw(my);return}
    const optsMasked=q.opts.map((o,i)=>S.removed.includes(i)?'':o);
-   const x=interpret(r.alts,optsMasked);
+   const x=interpret(r.alts,optsMasked);dbg('سمعت: '+r.alts.join(' | ')+' => '+(x?(x.pick!==undefined?'اجابة '+(x.pick+1):x.cmd):'مفهوش'));
    if(x&&x.pick!==undefined){if(S.removed.includes(x.pick)){await say('الإجابة دي اتشالت. اختار من الباقي.');mode='none';continue}chosen(my,x.pick);return}
    if(x&&x.cmd==='repeat'){mode='full';continue}
    if(x&&x.cmd==='menu'){menuFlow();return}
