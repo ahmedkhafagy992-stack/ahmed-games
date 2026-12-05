@@ -1089,6 +1089,31 @@
    "webver": "r1",
    "land": true,
    "note": "نسخة الويب بصور مضغوطة لتخفيف التحميل. نسخة الموبايل والكمبيوتر بالصور الأصلية."
+  },
+  {
+   "slug": "starsstadium",
+   "name": "ملعب النجوم 3D",
+   "cat": "football",
+   "emoji": "🏟️",
+   "hue": 140,
+   "tag": "ملعب النجوم: كرة قدم ثلاثية الأبعاد.",
+   "ver": "r8c",
+   "apk": {
+    "id": "1gno2gw_lkJ42z6jdlOt4V5cJCu2hu3Yl",
+    "file": "Malab-Elngoom-3D-r8c.apk",
+    "mb": 4.6,
+    "at": "2026-12-05"
+   },
+   "pc": {
+    "id": "163ElAznGinUesyIfFuiF_6sUFTtnoRwa",
+    "file": "Malab-Elngoom-3D-r8c.exe",
+    "mb": 3.1,
+    "at": "2026-12-05"
+   },
+   "pcver": "r8c",
+   "web": "play/starsstadium.html",
+   "webver": "r8c",
+   "land": true
   }
  ]
 }
