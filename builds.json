@@ -1139,6 +1139,31 @@
    "web": "play/cairotaxi.html",
    "webver": "r4",
    "land": true
+  },
+  {
+   "slug": "khamasi",
+   "name": "خماسي الشارع",
+   "cat": "sim",
+   "emoji": "⚽",
+   "hue": 35,
+   "tag": "كورة خماسي شعبية في الشارع وسطح العمارة: مهارات، أهازيج، وزحمة جمهور.",
+   "ver": "r1c",
+   "apk": {
+    "id": "1uVHrkg3o-kCosGRvuTo9DS_xtbq8U2Ug",
+    "file": "Khamasi-Elshare3-r1c.apk",
+    "mb": 4.0,
+    "at": "2026-12-05"
+   },
+   "pc": {
+    "id": "1RDXSlKewuzPtyvkvaJtU7T9Or5SdOOLZ",
+    "file": "Khamasi-Elshare3-r1c.exe",
+    "mb": 6.7,
+    "at": "2026-12-05"
+   },
+   "pcver": "r1c",
+   "web": "play/khamasi.html",
+   "webver": "r1c",
+   "land": true
   }
  ]
 }
