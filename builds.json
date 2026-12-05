@@ -1063,6 +1063,32 @@
    "web": "play/apexcrash.html",
    "webver": "r1",
    "land": true
+  },
+  {
+   "slug": "millionaire2",
+   "name": "من سيربح المليون",
+   "cat": "quiz",
+   "emoji": "💰",
+   "hue": 45,
+   "tag": "اختبر ثقافتك على كرسي المليون: 15 سؤالاً متدرجاً بالصوت والصورة.",
+   "ver": "r1",
+   "apk": {
+    "id": "1J-BpUSRo8x2TfXDAr6z5MOwEjMnmsoVz",
+    "file": "Who-Wants-To-Be-A-Millionaire-r1-images.apk",
+    "mb": 9.9,
+    "at": "2026-12-05"
+   },
+   "pc": {
+    "id": "1YL_0KCdlTWa0huk-W15FZdnEGAnDeN8n",
+    "file": "Who-Wants-To-Be-A-Millionaire-r1-images.exe",
+    "mb": 12.2,
+    "at": "2026-12-05"
+   },
+   "pcver": "r1",
+   "web": "play/millionaire2.html",
+   "webver": "r1",
+   "land": true,
+   "note": "نسخة الويب بصور مضغوطة لتخفيف التحميل. نسخة الموبايل والكمبيوتر بالصور الأصلية."
   }
  ]
 }
