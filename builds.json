@@ -1097,22 +1097,47 @@
    "emoji": "🏟️",
    "hue": 140,
    "tag": "ملعب النجوم: كرة قدم ثلاثية الأبعاد.",
-   "ver": "r8c",
+   "ver": "r9b",
    "apk": {
-    "id": "1gno2gw_lkJ42z6jdlOt4V5cJCu2hu3Yl",
-    "file": "Malab-Elngoom-3D-r8c.apk",
-    "mb": 4.6,
+    "id": "1SFrqpFZEg2KARmiBbnG0i7YOEzeVHsfM",
+    "file": "Malab-Elngoom-3D-r9b.apk",
+    "mb": 4.7,
     "at": "2026-12-05"
    },
    "pc": {
-    "id": "163ElAznGinUesyIfFuiF_6sUFTtnoRwa",
-    "file": "Malab-Elngoom-3D-r8c.exe",
-    "mb": 3.1,
+    "id": "1FZdhW8mF5plhRIVkN6nd3PEKvcc32v8n",
+    "file": "Malab-Elngoom-3D-r9b.exe",
+    "mb": 7.2,
     "at": "2026-12-05"
    },
-   "pcver": "r8c",
+   "pcver": "r9b",
    "web": "play/starsstadium.html",
-   "webver": "r8c",
+   "webver": "r9b",
+   "land": true
+  },
+  {
+   "slug": "cairotaxi",
+   "name": "تاكسي القاهرة",
+   "cat": "sim",
+   "emoji": "🚕",
+   "hue": 50,
+   "tag": "سواق تاكسي في شوارع القاهرة: وصّل الركاب في ورديات، وكل مشوار بأجرة.",
+   "ver": "r4",
+   "apk": {
+    "id": "1DEQ3M5RCr2D5tXE7WG2R_KoUFD4aPBBL",
+    "file": "Cairo-Taxi-r4.apk",
+    "mb": 4.2,
+    "at": "2026-12-05"
+   },
+   "pc": {
+    "id": "1HCA8nHlyk_rGkU1hKCDvMib8zpshNS2e",
+    "file": "Cairo-Taxi-r4.exe",
+    "mb": 6.8,
+    "at": "2026-12-05"
+   },
+   "pcver": "r4",
+   "web": "play/cairotaxi.html",
+   "webver": "r4",
    "land": true
   }
  ]
