@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04",
+ "updated": "2026-12-05",
  "games": [
   {
    "slug": "figa",
@@ -986,6 +986,57 @@
    "webver": "1.1.13",
    "land": true,
    "note": "الجديد في 1.1.13: العصا بقت طبيعية (سحب لتحت = نزول، لفوق = صعود) ومن الإعدادات ترجّع نمط الـ yoke القديم. اتحدّثت التلميحات، ومقبض الدفع بيظهر 100% في جري الإقلاع."
+  },
+  {
+   "slug": "wrestling",
+   "name": "ساحة الأبطال",
+   "cat": "arcade",
+   "emoji": "🤼",
+   "hue": 10,
+   "tag": "مصارعة حرة داخل الحلبة: إمساك وإسقاط وضربات قاضية وتثبيت الحكم.",
+   "ver": "r2c",
+   "apk": {
+    "id": "14pq33Wt1IXwpoWQ1Bg-YqTN7eyWg-LCX",
+    "file": "Sahat-Alabtal-Wrestling-r2c-fixed.apk",
+    "mb": 13.3,
+    "at": "2026-12-05"
+   },
+   "pc": {
+    "id": "15gLZ8AwLEiwRoFhW1qnDyRxgmGH-6rtm",
+    "file": "Sahat-Alabtal-Wrestling-r2c.exe",
+    "mb": 15.3,
+    "at": "2026-12-05"
+   },
+   "pcver": "r2c",
+   "web": "play/wrestling.html",
+   "webver": "r2c",
+   "land": true,
+   "note": "نسخة الويب بصور مضغوطة لتخفيف التحميل. نسخة الموبايل والكمبيوتر بالصور الأصلية."
+  },
+  {
+   "slug": "flightsim",
+   "name": "محاكي الطيران",
+   "cat": "sim",
+   "emoji": "🛫",
+   "hue": 200,
+   "tag": "محاكي طيران ثلاثي الأبعاد: اختار الطائرة والمطار، أقلع وحلّق فوق الجبال واهبط في مطار الوصول.",
+   "ver": "r1",
+   "apk": {
+    "id": "15C2ziRUHmy6OmBcCymxwe6wZ_JSnh0bY",
+    "file": "Flight-Simulator-r1.apk",
+    "mb": 4.0,
+    "at": "2026-12-05"
+   },
+   "pc": {
+    "id": "1KRaGlSP2Me02cL8bsWLmwdNawDrsx1O1",
+    "file": "Flight-Simulator-r1.exe",
+    "mb": 6.8,
+    "at": "2026-12-05"
+   },
+   "pcver": "r1",
+   "web": "play/flightsim.html",
+   "webver": "r1",
+   "land": true
   }
  ]
 }
