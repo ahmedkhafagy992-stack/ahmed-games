@@ -1038,6 +1038,31 @@
    "webver": "r2",
    "land": true,
    "note": "الجديد في r2: أزرار تحكم أكبر والخريطة الصغيرة رجعت."
+  },
+  {
+   "slug": "apexcrash",
+   "name": "أبيكس كراش",
+   "cat": "cars",
+   "emoji": "💥",
+   "hue": 15,
+   "tag": "محاكي التصادم الواقعي 3D: سيارات حقيقية وطرق مفتوحة.",
+   "ver": "r1",
+   "apk": {
+    "id": "1LsMTGpibM1eKOy67jZSZl38DLvijsFgB",
+    "file": "Apex-Crash-r1.apk",
+    "mb": 4.0,
+    "at": "2026-12-05"
+   },
+   "pc": {
+    "id": "1L6JgrTQH9oW_hubwZuXdTNol_Rza-C3c",
+    "file": "Apex-Crash-r1.exe",
+    "mb": 6.8,
+    "at": "2026-12-05"
+   },
+   "pcver": "r1",
+   "web": "play/apexcrash.html",
+   "webver": "r1",
+   "land": true
   }
  ]
 }
