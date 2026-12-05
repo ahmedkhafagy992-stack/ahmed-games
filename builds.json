@@ -1164,6 +1164,31 @@
    "web": "play/khamasi.html",
    "webver": "r1c",
    "land": true
+  },
+  {
+   "slug": "taxioctober",
+   "name": "تاكسي أكتوبر",
+   "cat": "sim",
+   "emoji": "🚖",
+   "hue": 200,
+   "tag": "قيادة تاكسي بحرية في القاهرة: كوبري ٦ أكتوبر، قصر النيل، الزمالك والتحرير وكورنيش النيل.",
+   "ver": "r1",
+   "apk": {
+    "id": "1OZkVtgdjL9hsh2bDgT2kr-D1JE9bVDeQ",
+    "file": "Taxi-October-r1.apk",
+    "mb": 4.0,
+    "at": "2026-12-05"
+   },
+   "pc": {
+    "id": "1XKDxj2V_H8AHW9tEStDPJEnWl_CBXOnb",
+    "file": "Taxi-October-r1.exe",
+    "mb": 6.8,
+    "at": "2026-12-05"
+   },
+   "pcver": "r1",
+   "web": "play/taxioctober.html",
+   "webver": "r1",
+   "land": true
   }
  ]
 }
