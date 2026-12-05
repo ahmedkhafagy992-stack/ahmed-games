@@ -1020,23 +1020,24 @@
    "emoji": "🛫",
    "hue": 200,
    "tag": "محاكي طيران ثلاثي الأبعاد: اختار الطائرة والمطار، أقلع وحلّق فوق الجبال واهبط في مطار الوصول.",
-   "ver": "r1",
+   "ver": "r2",
    "apk": {
-    "id": "15C2ziRUHmy6OmBcCymxwe6wZ_JSnh0bY",
-    "file": "Flight-Simulator-r1.apk",
+    "id": "1qV3Nirry6osWB8iuw3YumbZ3Q-ITwfxE",
+    "file": "Flight-Simulator-r2.apk",
     "mb": 4.0,
     "at": "2026-12-05"
    },
    "pc": {
-    "id": "1KRaGlSP2Me02cL8bsWLmwdNawDrsx1O1",
-    "file": "Flight-Simulator-r1.exe",
+    "id": "1FHKniz3o_58gDcUM1yD7o6AtE2seLHje",
+    "file": "Flight-Simulator-r2.exe",
     "mb": 6.8,
     "at": "2026-12-05"
    },
-   "pcver": "r1",
+   "pcver": "r2",
    "web": "play/flightsim.html",
-   "webver": "r1",
-   "land": true
+   "webver": "r2",
+   "land": true,
+   "note": "الجديد في r2: أزرار تحكم أكبر والخريطة الصغيرة رجعت."
   }
  ]
 }
