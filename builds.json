@@ -1214,6 +1214,31 @@
    "web": "play/handballelite.html",
    "webver": "1.1.0",
    "land": true
+  },
+  {
+   "slug": "cairoparkour",
+   "name": "وثب القاهرة",
+   "cat": "arcade",
+   "emoji": "🏃",
+   "hue": 25,
+   "tag": "باركور ثلاثي الأبعاد على أسطح القاهرة الشعبية عند الغروب: مطاردة، ١٦ نقطة، ٣ كاميرات، وتحكم بلمس أو كيبورد أو دراع.",
+   "ver": "1.0.0",
+   "apk": {
+    "id": "1OzjV9dxzAQM6dm7LVBDMlcblRls88VBV",
+    "file": "CairoParkour-1.0.0.apk",
+    "mb": 0.3,
+    "at": "2026-12-06"
+   },
+   "pc": {
+    "id": "1LNlF-avii7t-j7NcFe0gv1EhqwZA7aNR",
+    "file": "CairoParkour-1.0.0.exe",
+    "mb": 5.8,
+    "at": "2026-12-06"
+   },
+   "pcver": "1.0.0",
+   "web": "play/cairoparkour.html",
+   "webver": "1.0.0",
+   "land": true
   }
  ]
 }
