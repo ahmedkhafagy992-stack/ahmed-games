@@ -1191,7 +1191,7 @@
    "land": true
   },
   {
-   "slug": "handball",
+   "slug": "handballelite",
    "name": "كرة اليد إيليت",
    "cat": "football",
    "emoji": "🤾",
@@ -1211,7 +1211,7 @@
     "at": "2026-12-06"
    },
    "pcver": "1.1.0",
-   "web": "play/handball.html",
+   "web": "play/handballelite.html",
    "webver": "1.1.0",
    "land": true
   }
