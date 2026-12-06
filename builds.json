@@ -22,7 +22,7 @@
     "at": "2026-12-04"
    },
    "pcver": "0.7.93",
-   "note": "نسخة الكمبيوتر مقسومة لجزئين (7z): نزّل الجزء 1 (الزرار تحت) والجزء 2 في نفس الفولدر، وفك ضغط الجزء الأول بس. <a href=\"https://drive.google.com/file/d/1ayekIqWFgV3voqBVTlgkTb7lbDnvxCKE/view\" target=\"_blank\" rel=\"noopener\"><b>تحميل الجزء 2 (13.3 ميجا)</b></a>"
+   "note": "<b>نسخة الكمبيوتر مقسومة لجزئين.</b> لازم تنزّل الجزئين في نفس الفولدر من غير ما اسمهم يتغير (من غير (1))، وبعدين كليك يمين على الجزء الأول واختار فك الضغط بـ 7-Zip أو WinRAR.<a class=\"btn pri\" style=\"margin-top:10px\" href=\"https://drive.google.com/file/d/1w-q0YbE9qWH5alR_afStK32yQGjIj3ds/view\" target=\"_blank\" rel=\"noopener\"><span class=\"ic\">💻</span><div><b>الجزء 1 (نزّله الأول)</b><small>Figa-0.7.93-windows-setup.7z.001 · 22 ميجا</small></div></a><a class=\"btn\" style=\"margin-top:10px\" href=\"https://drive.google.com/file/d/1ayekIqWFgV3voqBVTlgkTb7lbDnvxCKE/view\" target=\"_blank\" rel=\"noopener\"><span class=\"ic\">💻</span><div><b>الجزء 2 (لازم معاه)</b><small>Figa-0.7.93-windows-setup.7z.002 · 13.3 ميجا</small></div></a>"
   },
   {
    "slug": "harami",
