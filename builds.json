@@ -1172,22 +1172,47 @@
    "emoji": "🚖",
    "hue": 200,
    "tag": "قيادة تاكسي بحرية في القاهرة: كوبري ٦ أكتوبر، قصر النيل، الزمالك والتحرير وكورنيش النيل.",
-   "ver": "r1",
+   "ver": "r2",
    "apk": {
-    "id": "1OZkVtgdjL9hsh2bDgT2kr-D1JE9bVDeQ",
-    "file": "Taxi-October-r1.apk",
-    "mb": 4.0,
-    "at": "2026-12-05"
+    "id": "1bLgA4sH602qzpwexj38mhupglDWBz7Xd",
+    "file": "Taxi-October-r2.apk",
+    "mb": 3.6,
+    "at": "2026-12-06"
    },
    "pc": {
-    "id": "1XKDxj2V_H8AHW9tEStDPJEnWl_CBXOnb",
-    "file": "Taxi-October-r1.exe",
-    "mb": 6.8,
-    "at": "2026-12-05"
+    "id": "1GxLfc73PZ9j9jvzWJQ8y2hfbBBXEByMn",
+    "file": "Taxi-October-r2.exe",
+    "mb": 5.8,
+    "at": "2026-12-06"
    },
-   "pcver": "r1",
+   "pcver": "r2",
    "web": "play/taxioctober.html",
-   "webver": "r1",
+   "webver": "r2",
+   "land": true
+  },
+  {
+   "slug": "handball",
+   "name": "كرة اليد إيليت",
+   "cat": "football",
+   "emoji": "🤾",
+   "hue": 215,
+   "tag": "كرة يد ثلاثية الأبعاد داخل الصالة: منتخبات وأندية، لاعبين بحركة واقعية، وتكتيك ذكي بتحكم لمس أو كيبورد أو دراع.",
+   "ver": "1.1.0",
+   "apk": {
+    "id": "12JAy635alVKdlfUK-0zCVyX301pgQShr",
+    "file": "HandballElitePro-1.1.0.apk",
+    "mb": 0.3,
+    "at": "2026-12-06"
+   },
+   "pc": {
+    "id": "1GisUzl2zfz8HTeOg9pwteNGGJPIGkYrY",
+    "file": "HandballElitePro-1.1.0.exe",
+    "mb": 5.8,
+    "at": "2026-12-06"
+   },
+   "pcver": "1.1.0",
+   "web": "play/handball.html",
+   "webver": "1.1.0",
    "land": true
   }
  ]
