@@ -1247,12 +1247,12 @@
    "emoji": "⚽",
    "hue": 150,
    "tag": "لعبة كورة 3D بنسخة تجريبية، بتحكم لمس أو كيبورد أو دراع.",
-   "ver": "1.4.0-exp13",
+   "ver": "1.4.0-kora",
    "apk": {
-    "id": "1PVD2etbFwpQryFGUCziDaUZPnBxmndc9",
-    "file": "MasarXP-1.4.0-exp13.apk",
+    "id": "10UXujQGBXUc03CTH5rgyry542JDruSyU",
+    "file": "Kora-exp13-padtest2.apk",
     "mb": 7.5,
-    "at": "2026-12-07"
+    "at": "2026-12-08"
    },
    "pc": {
     "id": "101zHtIwA5hec3RKNDaVnMPrVzQxo2gUX",
