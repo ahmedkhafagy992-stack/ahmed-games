@@ -1239,6 +1239,29 @@
    "web": "play/cairoparkour.html",
    "webver": "1.0.0",
    "land": true
+  },
+  {
+   "slug": "masar",
+   "name": "مسار الكورة",
+   "cat": "football",
+   "emoji": "⚽",
+   "hue": 150,
+   "tag": "لعبة كورة 3D بنسخة تجريبية، بتحكم لمس أو كيبورد أو دراع.",
+   "ver": "1.4.0-exp12",
+   "apk": {
+    "id": "1vzXEaI_AedvHHa9vjGVAu9bN9LJ-dgHW",
+    "file": "MasarXP-1.4.0-exp12.apk",
+    "mb": 7.5,
+    "at": "2026-12-07"
+   },
+   "pc": {
+    "id": "1ivJk7Y7PMC20Q1zPWllhpTWeMvy2I-FV",
+    "file": "MasarXP-1.4.0-exp12.exe",
+    "mb": 15.1,
+    "at": "2026-12-07"
+   },
+   "pcver": "1.4.0-exp12",
+   "land": true
   }
  ]
 }
