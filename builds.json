@@ -1264,6 +1264,18 @@
    "land": true,
    "web": "play/koranew.html",
    "webver": "1.5.1"
+  },
+  {
+   "slug": "geminiorig",
+   "name": "كورة جيميناي الأصلية",
+   "cat": "football",
+   "emoji": "⚽",
+   "hue": 275,
+   "tag": "نسخة جيميناي الأصلية بدون أي تعديل (animation-flow-3): كورة 3D للعب من المتصفح فقط حالياً، بتحكم لمس أو كيبورد أو دراع.",
+   "ver": "flow-3",
+   "web": "play/geminiorig.html",
+   "webver": "flow-3",
+   "land": true
   }
  ]
 }
