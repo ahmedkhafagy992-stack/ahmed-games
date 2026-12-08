@@ -1,0 +1,1290 @@
+{
+ "updated": "2026-12-05",
+ "games": [
+  {
+   "slug": "figa",
+   "name": "فيجا",
+   "cat": "football",
+   "emoji": "⚽",
+   "hue": 145,
+   "tag": "لعبة كورة 3D بإحساس eFootball: 37 فريق، ماتشات لحد 20 دقيقة، تعليق عربي وجمهور.",
+   "ver": "0.7.93",
+   "apk": {
+    "id": "1VqN7RLdn02pPNnimaMu2VrYiuWo2UuPl",
+    "file": "Figa-0.7.93.apk",
+    "mb": 24.3,
+    "at": "2026-12-04"
+   },
+   "pc": {
+    "id": "1w-q0YbE9qWH5alR_afStK32yQGjIj3ds",
+    "file": "Figa-0.7.93-windows-setup.7z.001",
+    "mb": 22.0,
+    "at": "2026-12-04"
+   },
+   "pcver": "0.7.93",
+   "note": "<b>نسخة الكمبيوتر مقسومة لجزئين.</b> لازم تنزّل الجزئين في نفس الفولدر من غير ما اسمهم يتغير (من غير (1))، وبعدين كليك يمين على الجزء الأول واختار فك الضغط بـ <bdi>7-Zip</bdi> أو <bdi>WinRAR</bdi>.<a class=\"btn pri\" style=\"margin-top:10px\" href=\"https://drive.google.com/file/d/1w-q0YbE9qWH5alR_afStK32yQGjIj3ds/view\" target=\"_blank\" rel=\"noopener\"><span class=\"ic\">💻</span><div><b>الجزء 1 (نزّله الأول)</b><small>Figa-0.7.93-windows-setup.7z.001 · 22 ميجا</small></div></a><a class=\"btn\" style=\"margin-top:10px\" href=\"https://drive.google.com/file/d/1ayekIqWFgV3voqBVTlgkTb7lbDnvxCKE/view\" target=\"_blank\" rel=\"noopener\"><span class=\"ic\">💻</span><div><b>الجزء 2 (لازم معاه)</b><small>Figa-0.7.93-windows-setup.7z.002 · 13.3 ميجا</small></div></a>"
+  },
+  {
+   "slug": "harami",
+   "name": "حرامي عربيات 2",
+   "cat": "cars",
+   "emoji": "🚓",
+   "hue": 190,
+   "tag": "النسخة 2 من حرامي عربيات: مدينة مفتوحة وعربيات وحرية حركة.",
+   "ver": "0.4.0",
+   "apk": {
+    "id": "1jVwVlfb8EgMm9eAfIRbLNcuJUO5DLecm",
+    "file": "HaramiCars2-0.4.0.apk",
+    "mb": 0.2,
+    "at": "2026-12-04"
+   },
+   "pc": {
+    "id": "1H5Jk2gDt2J0RX4RvqxePANXDMzwiIPYg",
+    "file": "HaramiCars2-PC-0.4.0.zip",
+    "mb": 0.2,
+    "at": "2026-12-04"
+   },
+   "pcver": "0.4.0",
+   "web": "play/harami.html",
+   "webver": "0.4.0",
+   "land": true
+  },
+  {
+   "slug": "harafish",
+   "name": "كورة الحارة (حرفيش)",
+   "cat": "football",
+   "emoji": "🥅",
+   "hue": 30,
+   "tag": "كورة شارع بملاعب كتير وتدريب فردي وتسديدة قوية وسلايد.",
+   "ver": "0.3.6",
+   "apk": {
+    "id": "1Qc6RNWx3wHcnXEI_OGJZhVgu5PbmfJaZ",
+    "file": "KooraHara-0.3.6.apk",
+    "mb": 26.0,
+    "at": "2026-11-29"
+   },
+   "pc": {
+    "id": "1gNkmVs5IfXWcTyqPw5kbFppSk-8iVn_D",
+    "file": "KooraHara-0.3.6-pc-setup.7z",
+    "mb": 22.9,
+    "at": "2026-11-29"
+   },
+   "pcver": "0.3.6"
+  },
+  {
+   "slug": "stadium",
+   "name": "الاستاد",
+   "cat": "football",
+   "emoji": "🏟️",
+   "hue": 210,
+   "tag": "ماتش في استاد كامل بأسامي لاعيبة عربي وأرقام حقيقية.",
+   "ver": "0.9.10",
+   "apk": {
+    "id": "17WOYvzY0YImkdJ9Az5DKPsxbLrbPlf59",
+    "file": "StadiumKoora-0.9.10.apk",
+    "mb": 26.2,
+    "at": "2026-11-29"
+   },
+   "pc": {
+    "id": "184KT0udh7Ms8i7coEn29kwknUC-Ej17c",
+    "file": "StadiumKoora-0.9.10-Windows.7z",
+    "mb": 23.1,
+    "at": "2026-11-29"
+   },
+   "pcver": "0.9.10"
+  },
+  {
+   "slug": "handball",
+   "name": "كورة يد",
+   "cat": "football",
+   "emoji": "🤾",
+   "hue": 350,
+   "tag": "كورة يد سريعة بتحكم باللمس وكيبورد.",
+   "ver": "0.2.1",
+   "apk": {
+    "id": "1l5QMrigocVXmntBx2VU5VnED0kY6bdA5",
+    "file": "KooraYad-0.2.1.apk",
+    "mb": 25.4,
+    "at": "2026-12-01"
+   },
+   "pc": {
+    "id": "1f9DiluCN3LqqsTAA3rRnluIrE-PcU9hq",
+    "file": "KooraYad-0.2.1-pc.7z",
+    "mb": 22.2,
+    "at": "2026-12-01"
+   },
+   "pcver": "0.2.1"
+  },
+  {
+   "slug": "basketball",
+   "name": "كورة سلة",
+   "cat": "football",
+   "emoji": "🏀",
+   "hue": 20,
+   "tag": "سلة 3 ضد 3 وتصويب بتوقيت.",
+   "ver": "0.1.7",
+   "apk": {
+    "id": "1fk47u8nwqndC1PY7kgFQWvZDTAtw2eC4",
+    "file": "KoraSalla-0.1.7.apk",
+    "mb": 23.5,
+    "at": "2026-11-28"
+   },
+   "pc": {
+    "id": "1jZWvqazqUM9hOoBkNMZnuXnafbxzdjm3",
+    "file": "KoraSalla-0.1.7-windows-x64.7z",
+    "mb": 18.1,
+    "at": "2026-11-28"
+   },
+   "pcver": "0.1.7"
+  },
+  {
+   "slug": "volleyball",
+   "name": "كرة طائرة",
+   "cat": "football",
+   "emoji": "🏐",
+   "hue": 45,
+   "tag": "طائرة بتمريرات وضرب ساحق وحائط صد.",
+   "ver": "0.1.5",
+   "apk": {
+    "id": "1sb0hwRa2wZdPMKfZB3Wj06iFyhTFdz2L",
+    "file": "VolleyballAhmed-0.1.5.apk",
+    "mb": 23.3,
+    "at": "2026-11-28"
+   },
+   "pc": {
+    "id": "10bYuAKQ8ysIbOAnb2EN1ZmGx5dN1mYpt",
+    "file": "VolleyballAhmed-0.1.5-pc-setup.7z",
+    "mb": 17.8,
+    "at": "2026-11-28"
+   },
+   "pcver": "0.1.5"
+  },
+  {
+   "slug": "hockey",
+   "name": "هوكي جليد",
+   "cat": "football",
+   "emoji": "🏒",
+   "hue": 195,
+   "tag": "هوكي على الجليد بسرعة وتسديد.",
+   "ver": "18",
+   "apk": {
+    "id": "1GZt109XR7JrTxys5chi_G94kfIH42e58",
+    "file": "HockeyAhmed-v18.apk",
+    "mb": 5.6,
+    "at": "2026-12-01"
+   },
+   "pc": {
+    "id": "1yOz-pCWPAjsnuUhfs5re1Ejg8fImJ9KW",
+    "file": "hockey-ahmed-v18-win.zip",
+    "mb": 23.5,
+    "at": "2026-12-01"
+   },
+   "pcver": "18"
+  },
+  {
+   "slug": "tennis",
+   "name": "تنس",
+   "cat": "football",
+   "emoji": "🎾",
+   "hue": 85,
+   "tag": "تنس بملعب حقيقي وضربات متنوعة.",
+   "ver": "0.2.1",
+   "apk": {
+    "id": "1YzXjn4VIVD6_KryHYvJihteeipvdLwvy",
+    "file": "Tennis-0.2.1.apk",
+    "mb": 26.1,
+    "at": "2026-11-29"
+   },
+   "pc": {
+    "id": "19f-Heb2e_KNXv9DjFIOgiztQju-3WHgS",
+    "file": "Tennis-0.2.1-setup.7z",
+    "mb": 23.6,
+    "at": "2026-11-29"
+   },
+   "pcver": "0.2.1"
+  },
+  {
+   "slug": "pingpong",
+   "name": "بينج بونج",
+   "cat": "arcade",
+   "emoji": "🏓",
+   "hue": 160,
+   "tag": "بينج بونج بدوران وسرعة وخصم ذكي.",
+   "ver": "0.3.3",
+   "apk": {
+    "id": "1E0jLekvyzYaXLHt2xbrCmxA94956f_o6",
+    "file": "pingpong-0.3.3.apk",
+    "mb": 23.2,
+    "at": "2026-11-27"
+   },
+   "pc": {
+    "id": "1iefz4YCAepbVWsqOBnBL8Ewwfh_pmu7s",
+    "file": "PingPong-0.3.3-setup.7z",
+    "mb": 20.8,
+    "at": "2026-11-27"
+   },
+   "pcver": "0.3.3"
+  },
+  {
+   "slug": "darts",
+   "name": "سهام",
+   "cat": "arcade",
+   "emoji": "🎯",
+   "hue": 0,
+   "tag": "سهام بتسحب وترمي.",
+   "ver": "0.3.1",
+   "apk": {
+    "id": "17GJ3O1cjkpa5QxLMXU1JmtQEPd15lZyU",
+    "file": "darts-0.3.1-landscape.apk",
+    "mb": 23.0,
+    "at": "2026-11-27"
+   },
+   "pc": {
+    "id": "1C-lr0szcUAaDhCm3AL25vgv5KP2Tau0_",
+    "file": "Darts-0.4.0-setup.7z",
+    "mb": 17.7,
+    "at": "2026-11-27"
+   },
+   "pcver": "0.4.0"
+  },
+  {
+   "slug": "billiards",
+   "name": "بلياردو",
+   "cat": "arcade",
+   "emoji": "🎱",
+   "hue": 150,
+   "tag": "بلياردو 8 كورة بفيزياء واقعية.",
+   "ver": "1.1.0",
+   "apk": {
+    "id": "1_OQkoRry3xwWT7_1ZHJedP_fu5fPAwRF",
+    "file": "Billiards8-1.1.0.apk",
+    "mb": 0.0,
+    "at": "2026-12-01"
+   },
+   "pc": {
+    "id": "1wzU1Ez27pqozMHA4SLkN1tIE9C36sr2S",
+    "file": "Billiards8-PC-1.1.0.zip",
+    "mb": 0.0,
+    "at": "2026-12-01"
+   },
+   "pcver": "1.1.0",
+   "web": "play/billiards.html",
+   "webver": "1.1.0"
+  },
+  {
+   "slug": "minigolf",
+   "name": "ميني جولف",
+   "cat": "arcade",
+   "emoji": "⛳",
+   "hue": 120,
+   "tag": "ميني جولف بحفر وعقبات.",
+   "ver": "1.1.0",
+   "apk": {
+    "id": "1c3aSctCV1NNp8ncynXEw0hFxKT9hUTJn",
+    "file": "MiniGolf-1.1.0.apk",
+    "mb": 0.2,
+    "at": "2026-12-02"
+   },
+   "pc": {
+    "id": "1Oqn5C_ntVswP8kCOqxjTM80FVs2jDtRK",
+    "file": "MiniGolf-PC-1.1.0.zip",
+    "mb": 0.2,
+    "at": "2026-12-02"
+   },
+   "pcver": "1.1.0",
+   "web": "play/minigolf.html",
+   "webver": "1.1.0"
+  },
+  {
+   "slug": "drift",
+   "name": "درفت عربيات",
+   "cat": "cars",
+   "emoji": "🏎️",
+   "hue": 5,
+   "tag": "درفت بعربيات وطرق مفتوحة.",
+   "ver": "0.2.3",
+   "apk": {
+    "id": "19XBQNA1z0Xw6mfHLBkRZRDUwOYWLQbkv",
+    "file": "Drift-0.2.3.apk",
+    "mb": 23.0,
+    "at": "2026-12-01"
+   },
+   "pc": {
+    "id": "14gonZW71NlkjI_gdzBKC__jtTwL-aI2O",
+    "file": "Drift-0.2.3-pc.7z",
+    "mb": 20.5,
+    "at": "2026-12-01"
+   },
+   "pcver": "0.2.3"
+  },
+  {
+   "slug": "cairorace",
+   "name": "سيارات القاهرة",
+   "cat": "cars",
+   "emoji": "🚗",
+   "hue": 215,
+   "tag": "سباق في شوارع القاهرة بمنافسين وزحمة. النسخة 0.3.7 (Cairo Race 3).",
+   "ver": "0.3.7",
+   "apk": {
+    "id": "1aRMb9kBKTryFCuBVM_0EUaLgPdffuJCU",
+    "file": "CairoRace3-0.3.7.apk",
+    "mb": 1.0,
+    "at": "2026-12-04"
+   },
+   "pc": {
+    "id": "1Bn5GFt7DB7t9hJQ6EQvSkSDQtdM44YJ_",
+    "file": "CairoRace3-PC-0.3.7.zip",
+    "mb": 1.0,
+    "at": "2026-12-04"
+   },
+   "pcver": "0.3.7",
+   "web": "play/cairorace.html",
+   "land": true,
+   "webver": "0.3.7",
+   "note": "ملحوظة: الإصدار 0.3.7 تطبيق منفصل (com.ahmed.cairorace3) بيتثبّت جنب النسخة القديمة 0.2.0 من غير ما يمسحها."
+  },
+  {
+   "slug": "carsmoto",
+   "name": "سباق سيارات وموتسيكلات",
+   "cat": "cars",
+   "emoji": "🏍️",
+   "hue": 18,
+   "tag": "سباق عربيات وموتسيكلات. النسخة 1.1.0.",
+   "ver": "1.1.0",
+   "apk": {
+    "id": "1342AIRV_rzd3U9CHgYcAmOFCmr8H5rhp",
+    "file": "CarsMoto-1.1.0.apk",
+    "mb": 0.2,
+    "at": "2026-12-04"
+   },
+   "pc": {
+    "id": "1P5ZoxpxgCYg37ohi8Nn7ZnwxJxasXZhS",
+    "file": "CarsMotoRace-PC-1.1.0.zip",
+    "mb": 0.2,
+    "at": "2026-12-04"
+   },
+   "pcver": "1.1.0",
+   "web": "play/carsmoto.html",
+   "land": true,
+   "webver": "1.1.0"
+  },
+  {
+   "slug": "runhurdles",
+   "name": "جري وحواجز",
+   "cat": "arcade",
+   "emoji": "🏃",
+   "hue": 55,
+   "tag": "جري وقفز فوق الحواجز.",
+   "ver": "0.1.0",
+   "apk": {
+    "id": "1EsRWOemY3nLrrMx7zbpQyt93LzHW4qto",
+    "file": "run-hurdles-0.1.0-r2.apk",
+    "mb": 23.1,
+    "at": "2026-11-26"
+   },
+   "pc": {
+    "id": "1tFH2sndVReGFNLm_KokAgdnSRpZJ2tty",
+    "file": "RunHurdles-0.1.0-setup.7z",
+    "mb": 20.7,
+    "at": "2026-11-27"
+   },
+   "pcver": "0.1.0"
+  },
+  {
+   "slug": "farm",
+   "name": "المزرعة",
+   "cat": "sim",
+   "emoji": "🌾",
+   "hue": 100,
+   "tag": "مزرعة تزرع وتحصد وتبيع.",
+   "ver": "0.2.0",
+   "apk": {
+    "id": "1sdaCC3JFfXFMJnI6PFlpDVLv61uymCNk",
+    "file": "Farm-Figo-0.2.0.apk",
+    "mb": 25.4,
+    "at": "2026-12-02"
+   },
+   "pc": {
+    "id": "16mRlYwF1nsDJTQDeS8Vv_D4ffuXIRDmb",
+    "file": "Farm-Figo-0.2.0-Windows.7z",
+    "mb": 19.9,
+    "at": "2026-12-02"
+   },
+   "pcver": "0.2.0"
+  },
+  {
+   "slug": "city",
+   "name": "بناء المدينة",
+   "cat": "sim",
+   "emoji": "🏙️",
+   "hue": 230,
+   "tag": "ابني مدينتك وطورها.",
+   "ver": "0.1.2",
+   "apk": {
+    "id": "1P8dQWG5VoJgT-SMxcVMLbwku67o-UDsK",
+    "file": "FigoCity-0.1.2-target35.apk",
+    "mb": 0.2,
+    "at": "2026-12-01"
+   },
+   "pc": {
+    "id": "1Czxml_j4v7m2eRLTvUoIe-yA5CS9_Zue",
+    "file": "FigoCity-PC-0.1.0.zip",
+    "mb": 0.2,
+    "at": "2026-12-01"
+   },
+   "pcver": "0.1.0",
+   "web": "play/city.html",
+   "webver": "0.1.2"
+  },
+  {
+   "slug": "falcon",
+   "name": "الطيارة الحربية",
+   "cat": "arcade",
+   "emoji": "✈️",
+   "hue": 200,
+   "tag": "طيارة حربية تضرب وتهرب.",
+   "ver": "0.1.0",
+   "apk": {
+    "id": "1l1XnrRQS0j_w4NzrOcpRHN9eLU1aV7ae",
+    "file": "FalconStrike-0.1.0.apk",
+    "mb": 22.9,
+    "at": "2026-12-01"
+   },
+   "pc": {
+    "id": "1hqdXTtDj9Osl2lHcMIgdL_ekHXTfr7PF",
+    "file": "FalconStrike-PC.7z",
+    "mb": 20.5,
+    "at": "2026-12-01"
+   },
+   "pcver": ""
+  },
+  {
+   "slug": "pizza",
+   "name": "محل البيتزا",
+   "cat": "sim",
+   "emoji": "🍕",
+   "hue": 15,
+   "tag": "شغّل محل بيتزا من العجينة للزبون.",
+   "ver": "0.6.4",
+   "apk": {
+    "id": "1Xq5sBB0241D7dW3VSU2gpYiWjU5CBMDH",
+    "file": "pizza-shop-0.6.4-carry.apk",
+    "mb": 25.3,
+    "at": "2026-11-27"
+   },
+   "pc": {
+    "id": "1tF4omi40GPBKQzfiCpoXi1sh3n8tSsBx",
+    "file": "PizzaShop-0.6.5-setup.7z",
+    "mb": 20.7,
+    "at": "2026-11-27"
+   },
+   "pcver": "0.6.5"
+  },
+  {
+   "slug": "supermarket",
+   "name": "السوبر ماركت",
+   "cat": "sim",
+   "emoji": "🛒",
+   "hue": 130,
+   "tag": "سوبر ماركت بزباين ورفوف وكاشير.",
+   "ver": "0.3.9",
+   "apk": {
+    "id": "1QEPIAxQ2Wx1Y9WUZkiM5CsGKHt3pjsOC",
+    "file": "supermarket-figo-0.3.9.apk",
+    "mb": 26.1,
+    "at": "2026-11-27"
+   },
+   "pc": {
+    "id": "1eyYaheKIYS0gWPXQXTwJVcIeUWXdgKqS",
+    "file": "SupermarketFigo-0.3.9-pc-setup.7z",
+    "mb": 20.1,
+    "at": "2026-11-27"
+   },
+   "pcver": "0.3.9"
+  },
+  {
+   "slug": "domino",
+   "name": "دومينو بلدي",
+   "cat": "cards",
+   "emoji": "🁣",
+   "hue": 270,
+   "tag": "دومينو بلدي ضد الكمبيوتر.",
+   "ver": "1.5.5",
+   "apk": {
+    "id": "1zHn2WngGhidIv-kM0MZtrP3YzAZLLgpl",
+    "file": "DominoBaladi-1.5.5.apk",
+    "mb": 0.1,
+    "at": "2026-12-03"
+   },
+   "pc": {
+    "id": "1eTbLeckgDmjJVP29dLuE_hLIAtNiUior",
+    "file": "DominoBaladi-PC-1.5.5.zip",
+    "mb": 0.0,
+    "at": "2026-12-03"
+   },
+   "pcver": "1.5.5",
+   "web": "play/domino.html",
+   "webver": "1.5.5"
+  },
+  {
+   "slug": "leaguenight",
+   "name": "ليلة الدوري",
+   "cat": "football",
+   "emoji": "📋",
+   "hue": 255,
+   "tag": "رتّب 6 ماتشات وتوقع النتايج قصاد حرفوشة.",
+   "ver": "1.0.0",
+   "apk": {
+    "id": "17Hg6Rw9JPyX9YNbHgmI0z3X51WvrvcA7",
+    "file": "LeagueNight-1.0.0.apk",
+    "mb": 0.1,
+    "at": "2026-12-03"
+   },
+   "pc": {
+    "id": "1GGeRIBfge_jQS7LsyHYmC6yBHByFK7x_",
+    "file": "LeagueNight-PC-1.0.0.zip",
+    "mb": 0.0,
+    "at": "2026-12-03"
+   },
+   "pcver": "1.0.0",
+   "web": "play/leaguenight.html",
+   "webver": "1.0.0"
+  },
+  {
+   "slug": "fantasyduel",
+   "name": "فانتازي ضدي",
+   "cat": "football",
+   "emoji": "🆚",
+   "hue": 285,
+   "tag": "تحدي فانتازي ضد حرفوشة.",
+   "ver": "1.0.0",
+   "apk": {
+    "id": "1WNcMd1kBOmVS4D_cd606enFgqQ2Vlb33",
+    "file": "fantasy-duel-1.0.0.apk",
+    "mb": 0.0,
+    "at": "2026-12-01"
+   },
+   "pc": {
+    "id": "1FxTru65fPkwASFoJItgUAuDRByfsDGt1",
+    "file": "FantasyDuel-PC-1.0.0.zip",
+    "mb": 0.0,
+    "at": "2026-12-01"
+   },
+   "pcver": "1.0.0"
+  },
+  {
+   "slug": "penalty",
+   "name": "ركلات الجزاء",
+   "cat": "football",
+   "emoji": "🧤",
+   "hue": 140,
+   "tag": "ضربات جزاء ضد الحارس.",
+   "ver": "1.1.1",
+   "apk": {
+    "id": "1ZuVPZbEA1iaDXlafZvHEBKaVOcluQfPU",
+    "file": "penalty-shootout-1.1.1.apk",
+    "mb": 0.0,
+    "at": "2026-11-30"
+   },
+   "pc": {
+    "id": "1B0ihoDIXAE3wMPZe5BjvLtbHY5YIxIRX",
+    "file": "penalty-shootout-windows-1.1.1.zip",
+    "mb": 0.0,
+    "at": "2026-11-30"
+   },
+   "pcver": "1.1.1",
+   "web": "play/penalty.html",
+   "land": true,
+   "webver": "1.1.1"
+  },
+  {
+   "slug": "ahlymanager",
+   "name": "مدير الأهلي",
+   "cat": "football",
+   "emoji": "🔴",
+   "hue": 355,
+   "tag": "ادير الأهلي: تشكيل وانتقالات وماتشات.",
+   "ver": "0.2.0",
+   "apk": {
+    "id": "1cjJ-jvWlnTnoubC6zz3rN-lcMZkfKPFA",
+    "file": "ahly-manager-0.2.0.apk",
+    "mb": 0.0,
+    "at": "2026-11-30"
+   },
+   "pc": {
+    "id": "1ejXBRLvU9dq5B67LqZUxMNwAzVd4awXO",
+    "file": "Ahly-Manager-0.2.0-PC-setup.zip",
+    "mb": 0.0,
+    "at": "2026-11-30"
+   },
+   "pcver": "0.2.0",
+   "web": "play/ahlymanager.html",
+   "webver": "0.2.0"
+  },
+  {
+   "slug": "kooraquiz",
+   "name": "كويز الكورة",
+   "cat": "quiz",
+   "emoji": "❓",
+   "hue": 175,
+   "tag": "أسئلة كورة مصري وعالمي.",
+   "ver": "1.1.0",
+   "apk": {
+    "id": "1X1lXFTps7XGEg_wtIjZ2BDSSPH6RTHyN",
+    "file": "Koora-Quiz-1.1.0.apk",
+    "mb": 3.4,
+    "at": "2026-11-30"
+   },
+   "pc": {
+    "id": "1qg6q3UV2Wl0CiiC4xlbl1LFezfoi3MKu",
+    "file": "Koora-Quiz-Windows-1.1.0.zip",
+    "mb": 3.3,
+    "at": "2026-11-30"
+   },
+   "pcver": "1.1.0"
+  },
+  {
+   "slug": "ahlyquiz",
+   "name": "كويز الأهلي",
+   "cat": "quiz",
+   "emoji": "🦅",
+   "hue": 350,
+   "tag": "أسئلة عن الأهلي وتاريخه.",
+   "ver": "1.3",
+   "apk": {
+    "id": "1wVOQKEIm9q6Yzr7I8KeYJQpb7MtgPog3",
+    "file": "AhlyQuiz-v1.3.apk",
+    "mb": 0.0,
+    "at": "2026-11-30"
+   },
+   "pc": {
+    "id": "1GU6GCA-eJpvYmp_SKLHHO8XlqeEWMNGo",
+    "file": "AhlyQuiz-PC-v1.3.zip",
+    "mb": 0.0,
+    "at": "2026-11-30"
+   },
+   "pcver": "1.3",
+   "web": "play/ahlyquiz.html",
+   "webver": "1.3"
+  },
+  {
+   "slug": "guessplayer",
+   "name": "خمّن اللاعب",
+   "cat": "quiz",
+   "emoji": "🕵️",
+   "hue": 240,
+   "tag": "خمّن اللاعب من التلميحات.",
+   "ver": "1.3",
+   "apk": {
+    "id": "1zlP7yCJxvTw9Zrd6ai9a-95LHc06swpu",
+    "file": "GuessPlayer-v1.3.apk",
+    "mb": 0.0,
+    "at": "2026-11-30"
+   },
+   "pc": {
+    "id": "1iIspBbyZbI2PduHgigEzvQeAwIIDkExT",
+    "file": "GuessPlayer-PC-v1.3.zip",
+    "mb": 0.0,
+    "at": "2026-11-30"
+   },
+   "pcver": "1.3",
+   "web": "play/guessplayer.html",
+   "webver": "1.3"
+  },
+  {
+   "slug": "millionaire",
+   "name": "المليونير",
+   "cat": "quiz",
+   "emoji": "💰",
+   "hue": 48,
+   "tag": "مين هيكسب المليون؟",
+   "ver": "1.3",
+   "apk": {
+    "id": "1IdT4WVwbB5Yi2TSqP3w16mNdIxsZuuCQ",
+    "file": "Millionaire-v1.3.apk",
+    "mb": 0.0,
+    "at": "2026-11-30"
+   },
+   "pc": {
+    "id": "1-2eggJn8R-109vjeJuJwHzYPEMmH9jiH",
+    "file": "Millionaire-PC-v1.3.zip",
+    "mb": 0.0,
+    "at": "2026-11-30"
+   },
+   "pcver": "1.3",
+   "web": "play/millionaire.html",
+   "webver": "1.3"
+  },
+  {
+   "slug": "kalimat",
+   "name": "لعبة الكلمات",
+   "cat": "quiz",
+   "emoji": "🔤",
+   "hue": 300,
+   "tag": "كلمات وحروف وتحدي.",
+   "ver": "1.0.1",
+   "apk": {
+    "id": "1slcHzHGfTyKekjE05VmGn-HCzeO77ytp",
+    "file": "kalimat-1.0.1.apk",
+    "mb": 0.3,
+    "at": "2026-11-30"
+   },
+   "pc": {
+    "id": "1s6u-pYEXVjLtlLi77HGAEvG5Uaz9Xj12",
+    "file": "Kalimat-1.0.1-PC-setup.zip",
+    "mb": 0.3,
+    "at": "2026-11-30"
+   },
+   "pcver": "1.0.1",
+   "web": "play/kalimat.html",
+   "webver": "1.0.1"
+  },
+  {
+   "slug": "bankelhaz",
+   "name": "بنك الحظ",
+   "cat": "cards",
+   "emoji": "🏦",
+   "hue": 35,
+   "tag": "بنك الحظ زي الحقيقة: اشتري المدن وابني وجاوب واكسب، ضد الكمبيوتر أو مع صاحبك.",
+   "ver": "1.0.0",
+   "apk": {
+    "id": "1Oex_o0yT9AYZLq3TzTtWZ5pMjql97Im5",
+    "file": "BankElHaz-1.0.0.apk",
+    "mb": 0,
+    "at": "2026-12-03"
+   },
+   "pc": {
+    "id": "1LAP_s4rCuqXavYT1pigPnK3AafKrZD8a",
+    "file": "BankElHaz-PC-1.0.0.zip",
+    "mb": 0,
+    "at": "2026-12-03"
+   },
+   "pcver": "1.0.0"
+  },
+  {
+   "slug": "tarneeb",
+   "name": "طرنيب حرفوشة",
+   "cat": "cards",
+   "emoji": "🃏",
+   "hue": 350,
+   "tag": "كوتشينة بلدي، انت وحرفوشة ضد عنترة وشلمو.",
+   "ver": "1.0.0",
+   "apk": {
+    "id": "1PDaF-C7KWAxZ5YnSaUWLsWC1VrzJJDcE",
+    "file": "TarneebHarafosha-1.0.0.apk",
+    "mb": 0.1,
+    "at": "2026-12-03"
+   },
+   "pc": {
+    "id": "1uZbvlrDPNm_Ubai8AWmbI7xjY2XsmX6g",
+    "file": "TarneebHarafosha-PC-1.0.0.zip",
+    "mb": 0.1,
+    "at": "2026-12-03"
+   },
+   "pcver": "1.0.0",
+   "web": "play/tarneeb.html",
+   "webver": "1.0.0"
+  },
+  {
+   "slug": "spy",
+   "name": "جاسوس",
+   "cat": "quiz",
+   "emoji": "🕵️",
+   "hue": 215,
+   "tag": "لعبة الاستجواب والخداع، اسأل الشخصيات واكشف الجاسوس.",
+   "ver": "1.1.0",
+   "apk": {
+    "id": "1YoiW8gH35B5w6YZD7JnTWnCTeMRIYjgX",
+    "file": "Jasoos-1.1.0.apk",
+    "mb": 0.1,
+    "at": "2026-12-03"
+   },
+   "pc": {
+    "id": "1WDVJBGp4OWy-kQtWZoKmPjqN5XLJ17lK",
+    "file": "Jasoos-PC-1.1.0.zip",
+    "mb": 0.1,
+    "at": "2026-12-03"
+   },
+   "pcver": "1.1.0",
+   "web": "play/spy.html",
+   "webver": "1.1.0"
+  },
+  {
+   "slug": "islandwar",
+   "name": "حرب الجزيرة",
+   "cat": "arcade",
+   "emoji": "🪂",
+   "hue": 150,
+   "tag": "انزل بالمظلة في وسط حرب بين جيشين.",
+   "ver": "1.3.0",
+   "apk": {
+    "id": "11j6VuLqiRuMgtm_miPxSgvRBIV8epwVB",
+    "file": "IslandWar-1.3.0.apk",
+    "mb": 0.2,
+    "at": "2026-12-04"
+   },
+   "pc": {
+    "id": "1v5CsD-hzmvuVS8O1YqHQd4rfv6RmR17_",
+    "file": "IslandWar-PC-1.3.0.zip",
+    "mb": 0.2,
+    "at": "2026-12-04"
+   },
+   "pcver": "1.3.0",
+   "web": "play/islandwar.html",
+   "webver": "1.3.0",
+   "land": true,
+   "note": "الجديد في 1.3.0: أوضاع لعب جديدة. حرب كبيرة، أو 5 جولات بـ5 أسلحة، من لاعب واحد لحد 5 ضد 5."
+  },
+  {
+   "slug": "ringlegends",
+   "name": "أساطير الحلبة",
+   "cat": "arcade",
+   "emoji": "🤼",
+   "hue": 8,
+   "tag": "لعبة مصارعة عربي: انزل الحلبة وواجه خصومك.",
+   "note": "ملحوظة: الشخصيات مرسومة بشكل تخيلي (stylized) ومش لاعيبة حقيقيين.",
+   "ver": "1.3.1",
+   "apk": {
+    "id": "1e4mVWdA_WynsGIuEHNVfic6I-mYSUG37",
+    "file": "RingLegends-1.3.1.apk",
+    "mb": 0.2,
+    "at": "2026-12-04"
+   },
+   "pc": {
+    "id": "1wuk4iQd4k8bI2KjV2Ut--ajZPSzGuHC2",
+    "file": "RingLegends-PC-1.3.1.zip",
+    "mb": 0.4,
+    "at": "2026-12-04"
+   },
+   "pcver": "1.3.1",
+   "web": "play/ringlegends.html",
+   "webver": "1.3.1",
+   "land": true
+  },
+  {
+   "slug": "anagoal",
+   "name": "ANAGOAL (أنا جول)",
+   "cat": "football",
+   "emoji": "📋",
+   "hue": 125,
+   "tag": "سبورة خطط كورة 11 ضد 11: اسحب اللاعبين وارسم التمريرات والجري وشغّل الخطة.",
+   "ver": "1.0.13",
+   "apk": {
+    "id": "19pFzH4hkV8nGnd9hVfhljbRyuRCiHXTE",
+    "file": "anagoal-1.0.13.apk",
+    "mb": 0.2,
+    "at": "2026-11-26"
+   },
+   "pc": {
+    "id": "1yB1_Qe-Dl3xuFl_h3g4QrSNJrnSXLfq5",
+    "file": "ANAGOAL-windows-1.1.6.zip",
+    "mb": 0.3,
+    "at": "2026-11-26"
+   },
+   "pcver": "1.1.6",
+   "web": "play/anagoal.html",
+   "webver": "1.0.13",
+   "land": true
+  },
+  {
+   "slug": "voicequiz",
+   "name": "الكويز الناطق",
+   "cat": "quiz",
+   "emoji": "🎙️",
+   "hue": 275,
+   "tag": "كويز بالصوت: اللعبة بتسألك بصوتها وانت تجاوب بصوتك.",
+   "note": "ملحوظة: اللعبة بتتكلم وتسمع صوتك. التعرف على الصوت ممكن مايشتغلش في المتصفح، فالتطبيق المثبّت هو الطريقة الأساسية. لو مفيش ميكروفون المس الإجابة.",
+   "ver": "1.0.1",
+   "apk": {
+    "id": "1Yrwr6WVK1gZzbyJJaIPJeF97J3rR2wpU",
+    "file": "VoiceQuiz-1.0.1.apk",
+    "mb": 0.1,
+    "at": "2026-12-04"
+   },
+   "pc": {
+    "id": "1Tii2ujJEwa5SCOW-Ew5iheToc8gYzp6N",
+    "file": "VoiceQuiz-PC-1.0.1.zip",
+    "mb": 0.1,
+    "at": "2026-12-04"
+   },
+   "pcver": "1.0.1",
+   "web": "play/voicequiz.html",
+   "webver": "1.0.1",
+   "land": true
+  },
+  {
+   "slug": "voicemillionaire",
+   "name": "مين هيكسب المليون؟ ناطق",
+   "cat": "quiz",
+   "emoji": "💰",
+   "hue": 45,
+   "tag": "مين هيكسب المليون بالصوت: اللعبة بتسألك وانت تجاوب بصوتك.",
+   "note": "ملحوظة: اللعبة بتتكلم وتسمع صوتك. التعرف على الصوت ممكن مايشتغلش في المتصفح، فالتطبيق المثبّت هو الطريقة الأساسية. لو مفيش ميكروفون المس الإجابة.",
+   "ver": "1.0.1",
+   "apk": {
+    "id": "1JBN5GpqYHcb6pifK1OWzusV_9njPvMDn",
+    "file": "VoiceMillionaire-1.0.1.apk",
+    "mb": 0.1,
+    "at": "2026-12-04"
+   },
+   "pc": {
+    "id": "1Y-NQIDXsICEgp6lHLNXkTvmRCqxwM1aq",
+    "file": "VoiceMillionaire-PC-1.0.1.zip",
+    "mb": 0.1,
+    "at": "2026-12-04"
+   },
+   "pcver": "1.0.1",
+   "web": "play/voicemillionaire.html",
+   "webver": "1.0.1",
+   "land": true
+  },
+  {
+   "slug": "matchvoice",
+   "name": "مباريات ناطقة",
+   "cat": "football",
+   "emoji": "📺",
+   "hue": 205,
+   "tag": "اسأل بصوتك عن مباريات النهاردة ونتائج الأهلي وأي دوري، والتطبيق يرد عليك بصوته.",
+   "note": "ملحوظة: المواعيد والنتائج من مصدر مجاني غير رسمي، وتغطية الدوري المصري فيه محدودة. الصوت بيشتغل أفضل في التطبيق المثبّت. التطبيق للتحميل فقط (مفيش تشغيل ويب).",
+   "ver": "1.0.0",
+   "apk": {
+    "id": "1eVBX2ZLUF9PwW_nk6MvyYheg59WbJH03",
+    "file": "MatchVoice-1.0.0.apk",
+    "mb": 0.1,
+    "at": "2026-12-04"
+   },
+   "pc": {
+    "id": "12NmwtrRMoqqVKRHtSzTGPTbGkOcElYUS",
+    "file": "MatchVoice-PC-1.0.0.zip",
+    "mb": 0.1,
+    "at": "2026-12-04"
+   },
+   "pcver": "1.0.0"
+  },
+  {
+   "slug": "tayyar",
+   "name": "طيّار",
+   "cat": "sim",
+   "emoji": "✈️",
+   "hue": 210,
+   "tag": "محاكي طيران مدني: شغّل الطيارة، ارفع العجلات، واتحكم في الفلابس والطيار الآلي.",
+   "ver": "1.1.13",
+   "apk": {
+    "id": "1lRyYjePC-kwuYhHBA7d-z2BmPR4cSbkH",
+    "file": "Tayyar-1.1.13.apk",
+    "mb": 0.2,
+    "at": "2026-12-04"
+   },
+   "pc": {
+    "id": "1w5f0Bg3qXfFH9pS9rgOR1MUVajlFlQxx",
+    "file": "Tayyar-PC-1.1.13.zip",
+    "mb": 0.2,
+    "at": "2026-12-04"
+   },
+   "pcver": "1.1.13",
+   "web": "play/tayyar.html",
+   "webver": "1.1.13",
+   "land": true,
+   "note": "الجديد في 1.1.13: العصا بقت طبيعية (سحب لتحت = نزول، لفوق = صعود) ومن الإعدادات ترجّع نمط الـ yoke القديم. اتحدّثت التلميحات، ومقبض الدفع بيظهر 100% في جري الإقلاع."
+  },
+  {
+   "slug": "wrestling",
+   "name": "ساحة الأبطال",
+   "cat": "arcade",
+   "emoji": "🤼",
+   "hue": 10,
+   "tag": "مصارعة حرة داخل الحلبة: إمساك وإسقاط وضربات قاضية وتثبيت الحكم.",
+   "ver": "r2c",
+   "apk": {
+    "id": "14pq33Wt1IXwpoWQ1Bg-YqTN7eyWg-LCX",
+    "file": "Sahat-Alabtal-Wrestling-r2c-fixed.apk",
+    "mb": 13.3,
+    "at": "2026-12-05"
+   },
+   "pc": {
+    "id": "15gLZ8AwLEiwRoFhW1qnDyRxgmGH-6rtm",
+    "file": "Sahat-Alabtal-Wrestling-r2c.exe",
+    "mb": 15.3,
+    "at": "2026-12-05"
+   },
+   "pcver": "r2c",
+   "web": "play/wrestling.html",
+   "webver": "r2c",
+   "land": true,
+   "note": "نسخة الويب بصور مضغوطة لتخفيف التحميل. نسخة الموبايل والكمبيوتر بالصور الأصلية."
+  },
+  {
+   "slug": "flightsim",
+   "name": "محاكي الطيران",
+   "cat": "sim",
+   "emoji": "🛫",
+   "hue": 200,
+   "tag": "محاكي طيران ثلاثي الأبعاد: اختار الطائرة والمطار، أقلع وحلّق فوق الجبال واهبط في مطار الوصول.",
+   "ver": "r2",
+   "apk": {
+    "id": "1qV3Nirry6osWB8iuw3YumbZ3Q-ITwfxE",
+    "file": "Flight-Simulator-r2.apk",
+    "mb": 4.0,
+    "at": "2026-12-05"
+   },
+   "pc": {
+    "id": "1FHKniz3o_58gDcUM1yD7o6AtE2seLHje",
+    "file": "Flight-Simulator-r2.exe",
+    "mb": 6.8,
+    "at": "2026-12-05"
+   },
+   "pcver": "r2",
+   "web": "play/flightsim.html",
+   "webver": "r2",
+   "land": true,
+   "note": "الجديد في r2: أزرار تحكم أكبر والخريطة الصغيرة رجعت."
+  },
+  {
+   "slug": "apexcrash",
+   "name": "أبيكس كراش",
+   "cat": "cars",
+   "emoji": "💥",
+   "hue": 15,
+   "tag": "محاكي التصادم الواقعي 3D: سيارات حقيقية وطرق مفتوحة.",
+   "ver": "r1",
+   "apk": {
+    "id": "1LsMTGpibM1eKOy67jZSZl38DLvijsFgB",
+    "file": "Apex-Crash-r1.apk",
+    "mb": 4.0,
+    "at": "2026-12-05"
+   },
+   "pc": {
+    "id": "1L6JgrTQH9oW_hubwZuXdTNol_Rza-C3c",
+    "file": "Apex-Crash-r1.exe",
+    "mb": 6.8,
+    "at": "2026-12-05"
+   },
+   "pcver": "r1",
+   "web": "play/apexcrash.html",
+   "webver": "r1",
+   "land": true
+  },
+  {
+   "slug": "millionaire2",
+   "name": "من سيربح المليون",
+   "cat": "quiz",
+   "emoji": "💰",
+   "hue": 45,
+   "tag": "اختبر ثقافتك على كرسي المليون: 15 سؤالاً متدرجاً بالصوت والصورة.",
+   "ver": "r1",
+   "apk": {
+    "id": "1J-BpUSRo8x2TfXDAr6z5MOwEjMnmsoVz",
+    "file": "Who-Wants-To-Be-A-Millionaire-r1-images.apk",
+    "mb": 9.9,
+    "at": "2026-12-05"
+   },
+   "pc": {
+    "id": "1YL_0KCdlTWa0huk-W15FZdnEGAnDeN8n",
+    "file": "Who-Wants-To-Be-A-Millionaire-r1-images.exe",
+    "mb": 12.2,
+    "at": "2026-12-05"
+   },
+   "pcver": "r1",
+   "web": "play/millionaire2.html",
+   "webver": "r1",
+   "land": true,
+   "note": "نسخة الويب بصور مضغوطة لتخفيف التحميل. نسخة الموبايل والكمبيوتر بالصور الأصلية."
+  },
+  {
+   "slug": "starsstadium",
+   "name": "ملعب النجوم 3D",
+   "cat": "football",
+   "emoji": "🏟️",
+   "hue": 140,
+   "tag": "ملعب النجوم: كرة قدم ثلاثية الأبعاد.",
+   "ver": "r16",
+   "apk": {
+    "id": "14X090nCLLUfWOi57087o7ZzTlaj6f4Yg",
+    "file": "Malab-Elngoom-3D-r16.apk",
+    "mb": 5.0,
+    "at": "2026-12-06"
+   },
+   "pc": {
+    "id": "1wE7nrN7eq_zVecYd38Znujgd_VXrDj-x",
+    "file": "Malab-Elngoom-3D-r16.exe",
+    "mb": 8.0,
+    "at": "2026-12-06"
+   },
+   "pcver": "r16",
+   "web": "play/starsstadium.html",
+   "webver": "r16",
+   "land": true
+  },
+  {
+   "slug": "cairotaxi",
+   "name": "تاكسي القاهرة",
+   "cat": "sim",
+   "emoji": "🚕",
+   "hue": 50,
+   "tag": "سواق تاكسي في شوارع القاهرة: وصّل الركاب في ورديات، وكل مشوار بأجرة.",
+   "ver": "r4",
+   "apk": {
+    "id": "1DEQ3M5RCr2D5tXE7WG2R_KoUFD4aPBBL",
+    "file": "Cairo-Taxi-r4.apk",
+    "mb": 4.2,
+    "at": "2026-12-05"
+   },
+   "pc": {
+    "id": "1HCA8nHlyk_rGkU1hKCDvMib8zpshNS2e",
+    "file": "Cairo-Taxi-r4.exe",
+    "mb": 6.8,
+    "at": "2026-12-05"
+   },
+   "pcver": "r4",
+   "web": "play/cairotaxi.html",
+   "webver": "r4",
+   "land": true
+  },
+  {
+   "slug": "khamasi",
+   "name": "خماسي الشارع",
+   "cat": "sim",
+   "emoji": "⚽",
+   "hue": 35,
+   "tag": "كورة خماسي شعبية في الشارع وسطح العمارة: مهارات، أهازيج، وزحمة جمهور.",
+   "ver": "r1c",
+   "apk": {
+    "id": "1uVHrkg3o-kCosGRvuTo9DS_xtbq8U2Ug",
+    "file": "Khamasi-Elshare3-r1c.apk",
+    "mb": 4.0,
+    "at": "2026-12-05"
+   },
+   "pc": {
+    "id": "1RDXSlKewuzPtyvkvaJtU7T9Or5SdOOLZ",
+    "file": "Khamasi-Elshare3-r1c.exe",
+    "mb": 6.7,
+    "at": "2026-12-05"
+   },
+   "pcver": "r1c",
+   "web": "play/khamasi.html",
+   "webver": "r1c",
+   "land": true
+  },
+  {
+   "slug": "taxioctober",
+   "name": "تاكسي أكتوبر",
+   "cat": "sim",
+   "emoji": "🚖",
+   "hue": 200,
+   "tag": "قيادة تاكسي بحرية في القاهرة: كوبري ٦ أكتوبر، قصر النيل، الزمالك والتحرير وكورنيش النيل.",
+   "ver": "r2",
+   "apk": {
+    "id": "1bLgA4sH602qzpwexj38mhupglDWBz7Xd",
+    "file": "Taxi-October-r2.apk",
+    "mb": 3.6,
+    "at": "2026-12-06"
+   },
+   "pc": {
+    "id": "1GxLfc73PZ9j9jvzWJQ8y2hfbBBXEByMn",
+    "file": "Taxi-October-r2.exe",
+    "mb": 5.8,
+    "at": "2026-12-06"
+   },
+   "pcver": "r2",
+   "web": "play/taxioctober.html",
+   "webver": "r2",
+   "land": true
+  },
+  {
+   "slug": "handballelite",
+   "name": "كرة اليد إيليت",
+   "cat": "football",
+   "emoji": "🤾",
+   "hue": 215,
+   "tag": "كرة يد ثلاثية الأبعاد داخل الصالة: منتخبات وأندية، لاعبين بحركة واقعية، وتكتيك ذكي بتحكم لمس أو كيبورد أو دراع.",
+   "ver": "1.1.0",
+   "apk": {
+    "id": "12JAy635alVKdlfUK-0zCVyX301pgQShr",
+    "file": "HandballElitePro-1.1.0.apk",
+    "mb": 0.3,
+    "at": "2026-12-06"
+   },
+   "pc": {
+    "id": "1GisUzl2zfz8HTeOg9pwteNGGJPIGkYrY",
+    "file": "HandballElitePro-1.1.0.exe",
+    "mb": 5.8,
+    "at": "2026-12-06"
+   },
+   "pcver": "1.1.0",
+   "web": "play/handballelite.html",
+   "webver": "1.1.0",
+   "land": true
+  },
+  {
+   "slug": "cairoparkour",
+   "name": "وثب القاهرة",
+   "cat": "arcade",
+   "emoji": "🏃",
+   "hue": 25,
+   "tag": "باركور ثلاثي الأبعاد على أسطح القاهرة الشعبية عند الغروب: مطاردة، ١٦ نقطة، ٣ كاميرات، وتحكم بلمس أو كيبورد أو دراع.",
+   "ver": "1.0.0",
+   "apk": {
+    "id": "1OzjV9dxzAQM6dm7LVBDMlcblRls88VBV",
+    "file": "CairoParkour-1.0.0.apk",
+    "mb": 0.3,
+    "at": "2026-12-06"
+   },
+   "pc": {
+    "id": "1LNlF-avii7t-j7NcFe0gv1EhqwZA7aNR",
+    "file": "CairoParkour-1.0.0.exe",
+    "mb": 5.8,
+    "at": "2026-12-06"
+   },
+   "pcver": "1.0.0",
+   "web": "play/cairoparkour.html",
+   "webver": "1.0.0",
+   "land": true
+  },
+  {
+   "slug": "masar",
+   "name": "مسار الكورة",
+   "cat": "football",
+   "emoji": "⚽",
+   "hue": 150,
+   "tag": "لعبة كورة 3D بنسخة تجريبية، بتحكم لمس أو كيبورد أو دراع.",
+   "ver": "1.4.0-kora2",
+   "apk": {
+    "id": "17g9mpCbwVyeiB3DYCDVsv5uXjJr7Oooe",
+    "file": "Kora-exp13-padtest4.apk",
+    "mb": 7.5,
+    "at": "2026-12-08"
+   },
+   "pc": {
+    "id": "101zHtIwA5hec3RKNDaVnMPrVzQxo2gUX",
+    "file": "MasarXP-1.4.0-exp13.exe",
+    "mb": 15.1,
+    "at": "2026-12-07"
+   },
+   "pcver": "1.4.0-exp13",
+   "land": true
+  },
+  {
+   "slug": "koranew",
+   "name": "كورة الجديدة",
+   "cat": "football",
+   "emoji": "⚽",
+   "hue": 170,
+   "tag": "النسخة الجديدة من كورة: لعبة كورة 3D بتحكم لمس أو كيبورد أو دراع.",
+   "ver": "1.5.1",
+   "apk": {
+    "id": "1NltYBfd05wm4cI9ExCzebH-EPf0pFuN9",
+    "file": "Kora-newzip-v24.apk",
+    "mb": 7.3,
+    "at": "2026-12-08"
+   },
+   "pc": {
+    "id": "1e1Gj2R0KlrOt9m8Jds7S6XS9moxeuwzM",
+    "file": "Kora-newzip-v24.exe",
+    "mb": 12.2,
+    "at": "2026-12-08"
+   },
+   "pcver": "1.5.1",
+   "land": true
+  }
+ ]
+}
