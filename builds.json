@@ -1261,7 +1261,9 @@
     "at": "2026-12-08"
    },
    "pcver": "1.5.1",
-   "land": true
+   "land": true,
+   "web": "play/koranew.html",
+   "webver": "1.5.1"
   }
  ]
 }
