@@ -1270,20 +1270,20 @@
    "emoji": "⚽",
    "hue": 170,
    "tag": "النسخة الجديدة من كورة: لعبة كورة 3D بتحكم لمس أو كيبورد أو دراع.",
-   "ver": "1.5.0",
+   "ver": "1.5.1",
    "apk": {
-    "id": "1q44tWbeFzRt6jXS25zg6K6Jx9F_H82BY",
-    "file": "Kora-newzip-v23.apk",
+    "id": "1NltYBfd05wm4cI9ExCzebH-EPf0pFuN9",
+    "file": "Kora-newzip-v24.apk",
     "mb": 7.3,
     "at": "2026-12-08"
    },
    "pc": {
-    "id": "1JkVmcNf0YTyPmOJf9uC1VPZk1kFnY62l",
-    "file": "Kora-newzip-v23.exe",
+    "id": "1e1Gj2R0KlrOt9m8Jds7S6XS9moxeuwzM",
+    "file": "Kora-newzip-v24.exe",
     "mb": 12.2,
     "at": "2026-12-08"
    },
-   "pcver": "1.5.0",
+   "pcver": "1.5.1",
    "land": true
   }
  ]
