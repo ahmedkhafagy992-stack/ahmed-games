@@ -1272,7 +1272,7 @@
    "emoji": "⚽",
    "hue": 275,
    "tag": "كورة 3D بـ330 فريق للعب من المتصفح أو التحميل، بتحكم لمس أو كيبورد أو دراع. الشاشة الأونلاين للتحديث لا تعمل على الموقع.",
-   "ver": "v8",
+   "ver": "v8b",
    "apk": {
     "id": "1L6FImu9qNeVpNO516JsobqJmw4HrUMKm",
     "file": "Football-Creative8.apk",
@@ -1287,7 +1287,7 @@
    },
    "pcver": "v8",
    "web": "play/footballcreative.html",
-   "webver": "v8",
+   "webver": "v8b",
    "land": true
   }
  ]
