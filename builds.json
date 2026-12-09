@@ -1274,18 +1274,18 @@
    "tag": "كورة 3D بـ330 فريق للعب من المتصفح أو التحميل، بتحكم لمس أو كيبورد أو دراع. الشاشة الأونلاين للتحديث لا تعمل على الموقع.",
    "ver": "v9",
    "apk": {
-    "id": "1L6FImu9qNeVpNO516JsobqJmw4HrUMKm",
-    "file": "Football-Creative8.apk",
+    "id": "1FdU8UpavFTVWYxoc4mXy3B-3nUCNlBcF",
+    "file": "Football-Creative9.apk",
     "mb": 7.4,
     "at": "2026-12-09"
    },
    "pc": {
-    "id": "14L_dUo66cYi5T3WGB7snAwUw10V9Z7QP",
-    "file": "Football-Creative8.exe",
+    "id": "18knfS3femQaTpSqjdlEXIOUHHQ7NDARq",
+    "file": "Football-Creative9.exe",
     "mb": 12.5,
     "at": "2026-12-09"
    },
-   "pcver": "v8",
+   "pcver": "v9",
    "web": "play/footballcreative.html",
    "webver": "v9",
    "land": true
