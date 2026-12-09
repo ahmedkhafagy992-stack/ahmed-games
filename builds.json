@@ -1266,15 +1266,28 @@
    "webver": "1.5.1"
   },
   {
-   "slug": "geminiorig",
-   "name": "كورة جيميناي الأصلية",
+   "slug": "footballcreative",
+   "name": "Football Creative",
    "cat": "football",
    "emoji": "⚽",
    "hue": 275,
-   "tag": "نسخة جيميناي الأصلية بدون أي تعديل (animation-flow-3): كورة 3D للعب من المتصفح فقط حالياً، بتحكم لمس أو كيبورد أو دراع.",
-   "ver": "flow-3",
-   "web": "play/geminiorig.html",
-   "webver": "flow-3",
+   "tag": "كورة 3D بـ330 فريق للعب من المتصفح أو التحميل، بتحكم لمس أو كيبورد أو دراع. الشاشة الأونلاين للتحديث لا تعمل على الموقع.",
+   "ver": "critev",
+   "apk": {
+    "id": "19hvh1goIB1JGp1zX9f9-FPyj7b5EtxlY",
+    "file": "football-critev.apk",
+    "mb": 7.4,
+    "at": "2026-12-09"
+   },
+   "pc": {
+    "id": "102dY4OltcRCH5SRnxZXtsIIZ00ImCtRQ",
+    "file": "football-critev.exe",
+    "mb": 12.3,
+    "at": "2026-12-09"
+   },
+   "pcver": "critev",
+   "web": "play/footballcreative.html",
+   "webver": "critev",
    "land": true
   }
  ]
