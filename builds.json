@@ -1271,23 +1271,23 @@
    "cat": "football",
    "emoji": "⚽",
    "hue": 275,
-   "tag": "كورة 3D بـ499 فريق للعب من المتصفح أو التحميل، بتحكم لمس أو كيبورد أو دراع. الشاشة الأونلاين للتحديث لا تعمل على الموقع.",
-   "ver": "v13",
+   "tag": "كورة 3D بـ567 فريق للعب من المتصفح أو التحميل، بتحكم لمس أو كيبورد أو دراع. الشاشة الأونلاين للتحديث لا تعمل على الموقع.",
+   "ver": "v14",
    "apk": {
-    "id": "12azA3CV6khFWTr5Xeh4vMNTtCDU8tYUD",
-    "file": "Football-Creative13.apk",
+    "id": "1yLqZZeA0vpB-LcqMhPqxWWlk0Z0YW6-m",
+    "file": "Football-Creative14.apk",
     "mb": 7.4,
     "at": "2026-12-09"
    },
    "pc": {
-    "id": "1EZU5Hj_ym_CnC9MDqfAoQzlUzk8lHG83",
-    "file": "Football-Creative13.exe",
+    "id": "1jUfz9vLn88bWz9N2Bb3O195bCprcRTzd",
+    "file": "Football-Creative14.exe",
     "mb": 12.6,
     "at": "2026-12-09"
    },
-   "pcver": "v13",
+   "pcver": "v14",
    "web": "play/footballcreative.html",
-   "webver": "v13",
+   "webver": "v14",
    "land": true
   }
  ]
