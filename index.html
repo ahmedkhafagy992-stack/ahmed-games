@@ -69,7 +69,7 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;h
 @media(min-width:640px){.dl{grid-template-columns:1fr 1fr}}
 .btn{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:18px;border:1px solid #ffffff1c;background:var(--card2);transition:.2s}
 .btn:hover{border-color:var(--ac)}
-.btn .ic{font-size:30px}
+.btn .ic{font-size:30px}.si{vertical-align:-.14em;flex:none}
 .btn div b{display:block;font-size:17px}
 .btn div small{color:var(--mut);font-size:12px}
 .btn.pri{background:linear-gradient(120deg,#1f9d75,#2a74c9);border-color:transparent}
@@ -99,13 +99,14 @@ const CATS=[["all","الكل"],["football","كورة ورياضة"],["cars","ع�
 const isMobile=/Android|iPhone|Mobile/i.test(navigator.userAgent);
 let DATA=null,state={cat:"all",q:""};
 const $=s=>document.querySelector(s);
-const art=g=>`<div class="art" style="background:linear-gradient(145deg,hsl(${g.hue} 70% 38%),hsl(${(g.hue+40)%360} 65% 16%))"><span class="em">${g.emoji}</span>${g.ver?`<span class="vb">v${g.ver}</span>`:""}</div>`;
+const IP=`<svg class="si" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>`,IM=`<svg class="si" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>`;
+const art=g=>`<div class="art" style="background:linear-gradient(145deg,hsl(${g.hue} 70% 38%),hsl(${(g.hue+40)%360} 65% 16%))"><span class="em">${g.emoji}</span>${g.ver?`<span class="vb">${/^v/i.test(g.ver)?g.ver:"v"+g.ver}</span>`:""}</div>`;
 const link=f=>f&&f.id?`https://drive.google.com/file/d/${f.id}/view`:"#";
-function card(g){return `<a class="gc" href="#/${g.slug}">${art(g)}<div class="bd"><h3>${g.name}</h3><small>${g.tag}</small><div class="plat">${g.web?"<em class=\"pl\">▶ العب</em>":""}${g.apk?"<em>📱 موبايل</em>":""}${g.pc?"<em>💻 ويندوز</em>":""}</div></div></a>`}
+function card(g){return `<a class="gc" href="#/${g.slug}">${art(g)}<div class="bd"><h3>${g.name}</h3><small>${g.tag}</small><div class="plat">${g.web?"<em class=\"pl\">▶ العب</em>":""}${g.apk?"<em>"+IP+" موبايل</em>":""}${g.pc?"<em>"+IM+" ويندوز</em>":""}</div></div></a>`}
 function home(){
  const n=DATA.games.length;
  $("#app").innerHTML=`<section class="hero"><h1>ألعاب <b>أحمد</b></h1><p>كورة وسباقات وكويز وإدارة. كل لعبة ليها صفحة، وفيها أحدث نسخة للموبايل والكمبيوتر.</p>
- <div class="stats"><div class="stat"><b>${n}</b><span>لعبة</span></div><div class="stat"><b>📱 + 💻</b><span>موبايل وويندوز</span></div><div class="stat"><b>مجاني</b><span>بدون إعلانات</span></div></div></section>
+ <div class="stats"><div class="stat"><b>${n}</b><span>لعبة</span></div><div class="stat"><b>${IP} + ${IM}</b><span>موبايل وويندوز</span></div><div class="stat"><b>مجاني</b><span>بدون إعلانات</span></div></div></section>
  <div class="tools"><div class="search"><span>🔎</span><input id="q" placeholder="دوّر على لعبة..." value="${state.q}"></div>
  <div class="chips">${CATS.map(c=>`<button class="chip ${state.cat==c[0]?"on":""}" data-c="${c[0]}">${c[1]}</button>`).join("")}</div></div>
  <div class="grid" id="grid"></div>`;
@@ -124,15 +125,15 @@ function page(s){
  const dv=g.pcver&&g.pcver!=g.ver;
  const dt=[g.apk,g.pc].filter(Boolean).map(x=>x.at).sort().pop();
  const rel=DATA.games.filter(x=>x.cat==g.cat&&x.slug!=g.slug).slice(0,4);
- const A=`<a class="btn ${isMobile?"pri":""} ${g.apk?"":"off"}" href="${link(g.apk)}" target="_blank" rel="noopener"><span class="ic">📱</span><div><b>تحميل للموبايل</b><small>أندرويد · APK${g.apk&&g.apk.mb?` · ${g.apk.mb} ميجا`:""}</small></div></a>`;
- const P=`<a class="btn ${isMobile?"":"pri"} ${g.pc?"":"off"}" href="${link(g.pc)}" target="_blank" rel="noopener"><span class="ic">💻</span><div><b>تحميل للكمبيوتر</b><small>ويندوز${g.pc&&g.pc.file?` · ${g.pc.file.split(".").pop().toUpperCase()}`:""}${g.pc&&g.pc.mb?` · ${g.pc.mb} ميجا`:""}</small></div></a>`;
+ const A=`<a class="btn ${isMobile?"pri":""} ${g.apk?"":"off"}" href="${link(g.apk)}" target="_blank" rel="noopener"><span class="ic">${IP}</span><div><b>تحميل للموبايل</b><small>أندرويد · APK${g.apk&&g.apk.mb?` · ${g.apk.mb} ميجا`:""}</small></div></a>`;
+ const P=`<a class="btn ${isMobile?"":"pri"} ${g.pc?"":"off"}" href="${link(g.pc)}" target="_blank" rel="noopener"><span class="ic">${IM}</span><div><b>تحميل للكمبيوتر</b><small>ويندوز${g.pc&&g.pc.file?` · ${g.pc.file.split(".").pop().toUpperCase()}`:""}${g.pc&&g.pc.mb?` · ${g.pc.mb} ميجا`:""}</small></div></a>`;
  $("#app").innerHTML=`<div class="gp"><a class="back" href="#/">→ كل الألعاب</a>
  <div class="ghero">${art(g)}<div class="ginfo"><h1>${g.name}</h1><p>${g.tag}</p>
  <div class="badges"><span>الإصدار <b>${g.ver||"-"}</b></span>${dv?`<span>نسخة الكمبيوتر <b>${g.pcver}</b></span>`:""}<span>آخر تحديث <b>${dt||"-"}</b></span></div>
  ${g.note?`<div class="note">${g.note}</div>`:""}
  <div class="dl">${g.web?`<a class="btn play" href="play/frame.html?g=${g.slug}${g.land?'&l=1':''}&v=${g.webver||g.ver}" target="_blank" rel="noopener"><span class="ic">▶</span><div><b>العب الآن</b><small>نسخة الويب ${g.webver||g.ver} · زر ملء الشاشة${g.land&&isMobile?" · لف الموبايل بالعرض":""} · لمس وكيبورد</small></div></a>`:""}${isMobile?A+P:P+A}</div></div></div>
- <div class="steps"><div class="box"><h4>📱 تثبيت على الموبايل</h4><ol><li>نزّل ملف الـ APK من الزرار.</li><li>افتحه، ولو ظهر تحذير "مصدر غير معروف" اختار السماح.</li><li>لو Play Protect حذّر اختار "تثبيت على أي حال".</li><li>لو فيه نسخة قديمة، التثبيت بيحدّثها فوقها.</li></ol></div>
- <div class="box"><h4>💻 تشغيل على ويندوز</h4><ol><li>نزّل الملف المضغوط من الزرار.</li><li>فك الضغط (7-Zip لو الملف 7z).</li><li>شغّل ملف التثبيت أو البرنامج اللي جواه.</li><li>لو ظهر تحذير ويندوز اختار "مزيد من المعلومات" ثم "تشغيل على أي حال".</li></ol></div></div>
+ <div class="steps"><div class="box"><h4>${IP} تثبيت على الموبايل</h4><ol><li>نزّل ملف الـ APK من الزرار.</li><li>افتحه، ولو ظهر تحذير "مصدر غير معروف" اختار السماح.</li><li>لو Play Protect حذّر اختار "تثبيت على أي حال".</li><li>لو فيه نسخة قديمة، التثبيت بيحدّثها فوقها.</li></ol></div>
+ <div class="box"><h4>${IM} تشغيل على ويندوز</h4><ol><li>نزّل الملف المضغوط من الزرار.</li><li>فك الضغط (7-Zip لو الملف 7z).</li><li>شغّل ملف التثبيت أو البرنامج اللي جواه.</li><li>لو ظهر تحذير ويندوز اختار "مزيد من المعلومات" ثم "تشغيل على أي حال".</li></ol></div></div>
  ${rel.length?`<h2 class="sec">ألعاب شبهها</h2><div class="grid">${rel.map(card).join("")}</div>`:""}</div>`;
  document.title=g.name+" · ألعاب أحمد";window.scrollTo(0,0);
 }
