@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>مسار الكورة</title><style>html{background:#0b0f17;color:#eee;font:18px system-ui}body{margin:0;min-height:100vh;display:grid;place-items:center}main{padding:1.5rem;text-align:center}</style><main id="status">جارٍ تحميل مسار الكورة…</main>
 <script type="module">
-const expected='761297d1faafc4d428ed0695ffcb76b2eaa73a771873c7de6f95efe734dd65a4';
-const base='./masarkora-103-761297d1/';
+const expected='ef0daf591ed2a18c619630c0df973fa1086772fc5f054220c3682deae215953b';
+const base='./masarkora-104-ef0daf59/';
 try{
  const names=Array.from({length:28},(_,i)=>String(i).padStart(2,'0')+'.txt');
  const parts=await Promise.all(names.map(async n=>{const r=await fetch(base+n);if(!r.ok)throw new Error('fragment '+r.status);const s=await r.text();return Uint8Array.from(atob(s),c=>c.charCodeAt(0))}));
