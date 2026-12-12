@@ -53,6 +53,12 @@ html,body{margin:0;height:100%;background:#0b0f0d;overflow:hidden;font-family:"S
 .btn{padding:6px 24px;font-size:16px}
 .btn.sec{padding:6px 18px;font-size:13px}
 }
+/* Billiards menu only: allow finger scrolling without changing game controls. */
+#menu,#menu *{touch-action:pan-y}
+/* Keep the setup controls clear of the site's left-hand fullscreen panel. */
+@media (orientation:landscape) and (min-width:700px){
+ #menu{padding-left:calc(max(8px,env(safe-area-inset-left)) + 120px)}
+}
 </style></head><body>
 <canvas id="cv"></canvas>
 <div id="hud" class="hide"><div class="card" id="c1"><div class="nm"><span id="n1">أنت</span><span class="gp" id="g1">—</span></div><div class="dots" id="d1"></div></div>
