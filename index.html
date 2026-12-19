@@ -103,8 +103,10 @@ const IP=`<svg class="si" viewBox="0 0 24 24" width="1em" height="1em" fill="non
 const art=g=>`<div class="art" style="background:linear-gradient(145deg,hsl(${g.hue} 70% 38%),hsl(${(g.hue+40)%360} 65% 16%))"><span class="em">${g.emoji}</span>${g.ver?`<span class="vb">${/^v/i.test(g.ver)?g.ver:"v"+g.ver}</span>`:""}</div>`;
 const link=f=>f&&f.id?`https://drive.google.com/file/d/${f.id}/view`:f&&f.url==="masarkora-2026-12-19-r2/af8-windows.html"?f.url:"#";
 function card(g){return `<a class="gc" href="#/${g.slug}">${art(g)}<div class="bd"><h3>${g.name}</h3><small>${g.tag}</small><div class="plat">${g.web?"<em class=\"pl\">▶ العب</em>":""}${g.apk?"<em>"+IP+" موبايل</em>":""}${g.pc?"<em>"+IM+" ويندوز</em>":""}</div></div></a>`}
+const UNLISTED=new Set(["footballcreative","stadium","starsstadium","koranew"]);
+const visibleGames=()=>DATA.games.filter(g=>!UNLISTED.has(g.slug));
 function home(){
- const n=DATA.games.length;
+ const n=visibleGames().length;
  $("#app").innerHTML=`<section class="hero"><h1>ألعاب <b>أحمد</b></h1><p>كورة وسباقات وكويز وإدارة. كل لعبة ليها صفحة، وفيها أحدث نسخة للموبايل والكمبيوتر.</p>
  <div class="stats"><div class="stat"><b>${n}</b><span>لعبة</span></div><div class="stat"><b>${IP} + ${IM}</b><span>موبايل وويندوز</span></div><div class="stat"><b>مجاني</b><span>بدون إعلانات</span></div></div></section>
  <div class="tools"><div class="search"><span>🔎</span><input id="q" placeholder="دوّر على لعبة..." value="${state.q}"></div>
@@ -116,7 +118,7 @@ function home(){
 }
 function grid(){
  const q=state.q.trim().toLowerCase();
- const l=DATA.games.filter(g=>(state.cat=="all"||g.cat==state.cat)&&(!q||(g.name+g.tag+g.slug).toLowerCase().includes(q)));
+ const l=visibleGames().filter(g=>(state.cat=="all"||g.cat==state.cat)&&(!q||(g.name+g.tag+g.slug).toLowerCase().includes(q)));
  $("#grid").innerHTML=l.length?l.map(card).join(""):`<div class="empty">مفيش لعبة بالاسم ده</div>`;
 }
 function page(s){
@@ -124,7 +126,7 @@ function page(s){
  if(!g){location.hash="#/";return}
  const dv=g.pcver&&g.pcver!=g.ver;
  const dt=[g.apk,g.pc].filter(Boolean).map(x=>x.at).sort().pop();
- const rel=DATA.games.filter(x=>x.cat==g.cat&&x.slug!=g.slug).slice(0,4);
+ const rel=visibleGames().filter(x=>x.cat==g.cat&&x.slug!=g.slug).slice(0,4);
  const A=`<a class="btn ${isMobile?"pri":""} ${g.apk?"":"off"}" href="${link(g.apk)}" target="_blank" rel="noopener"><span class="ic">${IP}</span><div><b>تحميل للموبايل</b><small>أندرويد · APK${g.apk&&g.apk.mb?` · ${g.apk.mb} ميجا`:""}</small></div></a>`;
  const P=`<a class="btn ${isMobile?"":"pri"} ${g.pc?"":"off"}" href="${link(g.pc)}" target="_blank" rel="noopener"><span class="ic">${IM}</span><div><b>تحميل للكمبيوتر</b><small>ويندوز${g.pc&&g.pc.file?` · ${g.pc.file.split(".").pop().toUpperCase()}`:""}${g.pc&&g.pc.mb?` · ${g.pc.mb} ميجا`:""}</small></div></a>`;
  $("#app").innerHTML=`<div class="gp"><a class="back" href="#/">→ كل الألعاب</a>
