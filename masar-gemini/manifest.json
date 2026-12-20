@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "product": "masar-gemini11",
+  "app": {
+    "versionCode": 8,
+    "apk": "files/Masar-v8.apk",
+    "windowsSetup": "files/Masar-v8-Setup.exe",
+    "apkSha256": "d2e66f932e46587c9e306869237c40bb69c971d0904063465797299ad9efef22",
+    "windowsSetupSha256": "9f7c7c4814478df1f9cab2b944341eca7f3541261979d1b6c52720f576b55223"
+  }
+}
