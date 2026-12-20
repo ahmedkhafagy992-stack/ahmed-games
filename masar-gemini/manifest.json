@@ -7,5 +7,14 @@
   "windowsSetup": "files/Masar-v9-Setup.exe",
   "apkSha256": "9b2a9b0b76f5645806bac1a2742cc649876813f5b690f5f8aa2de60d71076da4",
   "windowsSetupSha256": "12ee41bfca3d2eab80b6af2ce487d763c8209bf81f51102b2aed5ee8b48ba45d"
- }
+ },
+  "bundle": {
+    "revision": 10,
+    "minShell": 9,
+    "maxShell": 9,
+    "file": "files/Masar-web-r10.zip",
+    "bytes": 20862224,
+    "sha256": "14ba396e774e9bb6f7e8f4358d93b3e36823905ff74f31e9b241a9b29852a1ed",
+    "signature": "hqz3ibnhsutWjCjVJHZ0y1za/V/8roEPqWo7MV/85OXRIVVvhJEZiU/j8DtXRKR78NZvh6FlB8MLRtAc5ls8BNHPyMCshQlr27cKl3H/BDkQujRyvDtBJEMUQ2v4Fb2mk1nHcLhpqvqiAy7/g0jkMRF7JmWErFQxsr9NPMLmbbzgHdSHJ9O25SLf2xREcXmthNbjhVhp+phkiqy/WKSj+HfO4rA0jpzJ3E1XHhfEXlG0Zo2zTGNM1LridJ/IDGAXrhiNI96v5/Z7lQuVCJiuI5IxPrgHfXWxyBsOPjl+/KLxDAgD5GofqSZk1Z0B4T3X9osEcfv//r6bY7HszMUl1abqPlLss8970JED2VEhSFzDgqGBIkhSY/0wi6rrEtwho5H7Nsp4X2bazK7mDlaDSTtEXs4X4s3buxSIFZWbBo9DlqfYo+h+45CxX93re59GAYnxAl9jUoPJiWRhR5lgFoKu3t3xUN1era+MPfi23qfQd9LyfyZNvtlOePK+vWHM"
+  }
 }
